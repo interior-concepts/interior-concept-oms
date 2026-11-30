@@ -150,8 +150,7 @@ const FooterFixed = ({ content }: { content: ShortQuotationContent }) => (
     <View style={{ paddingTop: 2, flexDirection: 'row', justifyContent: 'space-between' }}>
       <View style={{ width: '52%' }}>
         <Text style={[styles.footerText, { color: PRIMARY, fontWeight: 'bold', marginBottom: 3 }]}>Interior Concepts Studio</Text>
-        <Text style={styles.footerText}>TA-174/1, Unit 4A, 3rd Floor(Lift-3) Khonikachroy,</Text>
-        <Text style={styles.footerText}>South Badda Lake View Road, Badda, Dhaka-1212</Text>
+        <Text style={styles.footerText}>174/1, South Badda Lake View Road, Gulshan-1, Dhaka-1212, Bangladesh</Text>
       </View>
       <View style={{ width: '46%', alignItems: 'flex-end', justifyContent: 'flex-end' }}>
         <Text style={styles.footerText}>+880 1334-935530, +880 1334-935531</Text>
