@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { AdvanceTransactionType, TransactionType } from '@/generated/prisma/client'
 import {
   recalculateAdvanceAccount,
   requireAccountsOrAdmin,
@@ -8,6 +9,16 @@ import {
 export const runtime = 'nodejs'
 export const preferredRegion = 'sin1'
 export const dynamic = 'force-dynamic'
+
+function buildFinanceParticular(
+  type: AdvanceTransactionType,
+  userName: string,
+  purpose: string,
+) {
+  return type === 'GIVEN'
+    ? `Advance given to ${userName}: ${purpose}`
+    : `Advance returned by ${userName}: ${purpose}`
+}
 
 export async function PATCH(
   request: NextRequest,
@@ -19,10 +30,13 @@ export async function PATCH(
 
     const { id } = await context.params
     const body = await request.json()
-    const { type, amount, date, paymentMethod, purpose, note } = body
+    const { type, amount, date, financeAccountId, purpose, note } = body
 
     const existing = await prisma.advanceTransaction.findUnique({
       where: { id },
+      include: {
+        user: { select: { id: true, fullName: true } },
+      },
     })
 
     if (!existing) {
@@ -32,7 +46,7 @@ export async function PATCH(
       )
     }
 
-    const nextType = type ?? existing.type
+    const nextType: AdvanceTransactionType = type ?? existing.type
     if (nextType !== 'GIVEN' && nextType !== 'RETURNED') {
       return NextResponse.json(
         { success: false, error: 'Type must be GIVEN or RETURNED' },
@@ -66,17 +80,77 @@ export async function PATCH(
       )
     }
 
+    const targetFinanceAccountId =
+      financeAccountId !== undefined
+        ? financeAccountId
+        : existing.financeAccountId
+
+    let financeAccount: { id: string; name: string } | null = null
+    if (targetFinanceAccountId) {
+      financeAccount = await prisma.financeAccount.findUnique({
+        where: { id: targetFinanceAccountId },
+        select: { id: true, name: true },
+      })
+      if (!financeAccount) {
+        return NextResponse.json(
+          { success: false, error: 'Selected finance account was not found' },
+          { status: 404 },
+        )
+      }
+    }
+
     const result = await prisma.$transaction(async (tx) => {
+      const financeTxType: TransactionType =
+        nextType === 'GIVEN' ? 'OUTFLOW' : 'INFLOW'
+      const financeCategory =
+        nextType === 'GIVEN' ? 'STAFF_ADVANCE' : 'ADVANCE_RETURN'
+      const particular = buildFinanceParticular(
+        nextType,
+        existing.user.fullName,
+        nextPurpose,
+      )
+
+      let nextFinanceTxId = existing.financeTransactionId
+
+      if (existing.financeTransactionId) {
+        await tx.transaction.update({
+          where: { id: existing.financeTransactionId },
+          data: {
+            type: financeTxType,
+            category: financeCategory,
+            particular,
+            amount: parsedAmount,
+            date: nextDate,
+            financeAccountId: financeAccount ? financeAccount.id : null,
+          },
+        })
+      } else if (financeAccount) {
+        const createdFinanceTx = await tx.transaction.create({
+          data: {
+            date: nextDate,
+            type: financeTxType,
+            particular,
+            amount: parsedAmount,
+            recordedById: authResult.actor.id,
+            category: financeCategory,
+            voucherNo: existing.voucherNo,
+            financeAccountId: financeAccount.id,
+          },
+        })
+        nextFinanceTxId = createdFinanceTx.id
+      }
+
       const updatedTx = await tx.advanceTransaction.update({
         where: { id },
         data: {
           type: nextType,
           amount: parsedAmount,
           date: nextDate,
-          paymentMethod:
-            paymentMethod !== undefined
-              ? paymentMethod?.trim() || null
-              : existing.paymentMethod,
+          paymentMethod: financeAccount
+            ? financeAccount.name
+            : existing.paymentMethod,
+          financeAccountId: financeAccount ? financeAccount.id : null,
+          financeTransactionId: nextFinanceTxId,
           purpose: nextPurpose,
           note: note !== undefined ? note?.trim() || null : existing.note,
         },
@@ -86,6 +160,9 @@ export async function PATCH(
           },
           recordedBy: {
             select: { id: true, fullName: true },
+          },
+          financeAccount: {
+            select: { id: true, name: true },
           },
         },
       })
@@ -142,6 +219,12 @@ export async function DELETE(
       await tx.advanceTransaction.delete({
         where: { id },
       })
+
+      if (existing.financeTransactionId) {
+        await tx.transaction.deleteMany({
+          where: { id: existing.financeTransactionId },
+        })
+      }
 
       const recalculated = await recalculateAdvanceAccount(
         tx,

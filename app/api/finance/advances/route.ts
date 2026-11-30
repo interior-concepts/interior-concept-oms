@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { AdvanceTransactionType } from '@/generated/prisma/client'
+import { AdvanceTransactionType, TransactionType } from '@/generated/prisma/client'
 import {
   generateAdvanceVoucherNo,
   recalculateAdvanceAccount,
@@ -10,6 +10,16 @@ import {
 export const runtime = 'nodejs'
 export const preferredRegion = 'sin1'
 export const dynamic = 'force-dynamic'
+
+function buildFinanceParticular(
+  type: AdvanceTransactionType,
+  userName: string,
+  purpose: string,
+) {
+  return type === 'GIVEN'
+    ? `Advance given to ${userName}: ${purpose}`
+    : `Advance returned by ${userName}: ${purpose}`
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -46,66 +56,100 @@ export async function GET(request: NextRequest) {
         { note: { contains: search, mode: 'insensitive' } },
         { voucherNo: { contains: search, mode: 'insensitive' } },
         { paymentMethod: { contains: search, mode: 'insensitive' } },
+        { financeAccount: { name: { contains: search, mode: 'insensitive' } } },
         { user: { fullName: { contains: search, mode: 'insensitive' } } },
       ]
     }
 
-    const [accounts, transactions, users] = await Promise.all([
-      prisma.advanceAccount.findMany({
-        include: {
-          user: {
-            select: {
-              id: true,
-              fullName: true,
-              email: true,
-              phone: true,
-              userDepartments: {
-                select: {
-                  department: { select: { name: true } },
+    const [accounts, transactions, users, rawFinanceAccounts, txGroups] =
+      await Promise.all([
+        prisma.advanceAccount.findMany({
+          include: {
+            user: {
+              select: {
+                id: true,
+                fullName: true,
+                email: true,
+                phone: true,
+                userDepartments: {
+                  select: {
+                    department: { select: { name: true } },
+                  },
                 },
               },
             },
           },
-        },
-        orderBy: [{ balance: 'desc' }, { updatedAt: 'desc' }],
-      }),
-      prisma.advanceTransaction.findMany({
-        where: txWhere,
-        include: {
-          user: {
-            select: {
-              id: true,
-              fullName: true,
-              email: true,
-              phone: true,
+          orderBy: [{ balance: 'desc' }, { updatedAt: 'desc' }],
+        }),
+        prisma.advanceTransaction.findMany({
+          where: txWhere,
+          include: {
+            user: {
+              select: {
+                id: true,
+                fullName: true,
+                email: true,
+                phone: true,
+              },
+            },
+            recordedBy: {
+              select: {
+                id: true,
+                fullName: true,
+              },
+            },
+            financeAccount: {
+              select: {
+                id: true,
+                name: true,
+              },
             },
           },
-          recordedBy: {
-            select: {
-              id: true,
-              fullName: true,
+          orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
+          take: 500,
+        }),
+        prisma.user.findMany({
+          where: { isActive: true },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            userDepartments: {
+              select: {
+                department: { select: { name: true } },
+              },
             },
           },
-        },
-        orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
-        take: 500,
-      }),
-      prisma.user.findMany({
-        where: { isActive: true },
-        select: {
-          id: true,
-          fullName: true,
-          email: true,
-          phone: true,
-          userDepartments: {
-            select: {
-              department: { select: { name: true } },
-            },
-          },
-        },
-        orderBy: { fullName: 'asc' },
-      }),
-    ])
+          orderBy: { fullName: 'asc' },
+        }),
+        prisma.financeAccount.findMany({
+          where: { isActive: true },
+          orderBy: { createdAt: 'asc' },
+        }),
+        prisma.transaction.groupBy({
+          by: ['financeAccountId', 'type'],
+          where: { financeAccountId: { not: null } },
+          _sum: { amount: true },
+        }),
+      ])
+
+    const balanceMap = new Map<string, number>()
+    for (const g of txGroups) {
+      if (!g.financeAccountId) continue
+      const current = balanceMap.get(g.financeAccountId) ?? 0
+      const amt = g._sum.amount ?? 0
+      balanceMap.set(
+        g.financeAccountId,
+        g.type === 'INFLOW' ? current + amt : current - amt,
+      )
+    }
+
+    const financeAccounts = rawFinanceAccounts.map((acc) => ({
+      id: acc.id,
+      name: acc.name,
+      balance: balanceMap.get(acc.id) ?? 0,
+    }))
 
     let totalOutstanding = 0
     let totalGiven = 0
@@ -125,6 +169,7 @@ export async function GET(request: NextRequest) {
         accounts,
         transactions,
         users,
+        financeAccounts,
         summary: {
           totalOutstanding,
           totalGiven,
@@ -145,7 +190,15 @@ export async function POST(request: NextRequest) {
     if (!authResult.ok) return authResult.response
 
     const body = await request.json()
-    const { userId, type, amount, date, paymentMethod, purpose, note } = body
+    const {
+      userId,
+      type,
+      amount,
+      date,
+      financeAccountId,
+      purpose,
+      note,
+    } = body
 
     if (!userId || typeof userId !== 'string') {
       return NextResponse.json(
@@ -157,6 +210,13 @@ export async function POST(request: NextRequest) {
     if (type !== 'GIVEN' && type !== 'RETURNED') {
       return NextResponse.json(
         { success: false, error: 'Type must be GIVEN or RETURNED' },
+        { status: 400 },
+      )
+    }
+
+    if (!financeAccountId || typeof financeAccountId !== 'string') {
+      return NextResponse.json(
+        { success: false, error: 'Account (Cash / Bank / etc.) is required' },
         { status: 400 },
       )
     }
@@ -177,14 +237,27 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const targetUser = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { id: true, fullName: true },
-    })
+    const [targetUser, financeAccount] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, fullName: true },
+      }),
+      prisma.financeAccount.findUnique({
+        where: { id: financeAccountId },
+        select: { id: true, name: true, isActive: true },
+      }),
+    ])
 
     if (!targetUser) {
       return NextResponse.json(
         { success: false, error: 'Selected user was not found' },
+        { status: 404 },
+      )
+    }
+
+    if (!financeAccount || !financeAccount.isActive) {
+      return NextResponse.json(
+        { success: false, error: 'Selected finance account was not found or is inactive' },
         { status: 404 },
       )
     }
@@ -217,6 +290,24 @@ export async function POST(request: NextRequest) {
 
       const voucherNo = await generateAdvanceVoucherNo(tx)
 
+      const financeTxType: TransactionType =
+        type === 'GIVEN' ? 'OUTFLOW' : 'INFLOW'
+      const financeCategory =
+        type === 'GIVEN' ? 'STAFF_ADVANCE' : 'ADVANCE_RETURN'
+
+      const financeTx = await tx.transaction.create({
+        data: {
+          date: txDate,
+          type: financeTxType,
+          particular: buildFinanceParticular(type, targetUser.fullName, trimmedPurpose),
+          amount: parsedAmount,
+          recordedById: authResult.actor.id,
+          category: financeCategory,
+          voucherNo,
+          financeAccountId: financeAccount.id,
+        },
+      })
+
       const createdTx = await tx.advanceTransaction.create({
         data: {
           advanceAccountId: account.id,
@@ -224,10 +315,9 @@ export async function POST(request: NextRequest) {
           type,
           amount: parsedAmount,
           date: txDate,
-          paymentMethod:
-            typeof paymentMethod === 'string' && paymentMethod.trim()
-              ? paymentMethod.trim()
-              : null,
+          paymentMethod: financeAccount.name,
+          financeAccountId: financeAccount.id,
+          financeTransactionId: financeTx.id,
           purpose: trimmedPurpose,
           voucherNo,
           note: typeof note === 'string' && note.trim() ? note.trim() : null,
@@ -239,6 +329,9 @@ export async function POST(request: NextRequest) {
           },
           recordedBy: {
             select: { id: true, fullName: true },
+          },
+          financeAccount: {
+            select: { id: true, name: true },
           },
         },
       })

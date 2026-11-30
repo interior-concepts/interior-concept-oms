@@ -7562,6 +7562,8 @@ export const AdvanceTransactionScalarFieldEnum = {
   purpose: 'purpose',
   voucherNo: 'voucherNo',
   note: 'note',
+  financeAccountId: 'financeAccountId',
+  financeTransactionId: 'financeTransactionId',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

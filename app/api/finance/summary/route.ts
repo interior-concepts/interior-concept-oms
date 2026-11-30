@@ -34,6 +34,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   OFFICE_RENT: "Office Rent",
   SALARY: "Staff Salary",
   SALARY_ADVANCE: "Salary Advance",
+  STAFF_ADVANCE: "Staff Advance",
+  ADVANCE_RETURN: "Advance Return",
   BONUS: "Bonus",
   ELECTRICITY_BILL: "Electricity Bill",
   WATER_BILL: "Water Bill",

@@ -299,6 +299,7 @@ export type TransactionWhereInput = {
   visit?: Prisma.XOR<Prisma.VisitNullableScalarRelationFilter, Prisma.VisitWhereInput> | null
   vendorPayment?: Prisma.XOR<Prisma.VendorPaymentNullableScalarRelationFilter, Prisma.VendorPaymentWhereInput> | null
   stockMovements?: Prisma.StockMovementListRelationFilter
+  advanceTransaction?: Prisma.XOR<Prisma.AdvanceTransactionNullableScalarRelationFilter, Prisma.AdvanceTransactionWhereInput> | null
 }
 
 export type TransactionOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type TransactionOrderByWithRelationInput = {
   visit?: Prisma.VisitOrderByWithRelationInput
   vendorPayment?: Prisma.VendorPaymentOrderByWithRelationInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  advanceTransaction?: Prisma.AdvanceTransactionOrderByWithRelationInput
 }
 
 export type TransactionWhereUniqueInput = Prisma.AtLeast<{
@@ -350,6 +352,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   visit?: Prisma.XOR<Prisma.VisitNullableScalarRelationFilter, Prisma.VisitWhereInput> | null
   vendorPayment?: Prisma.XOR<Prisma.VendorPaymentNullableScalarRelationFilter, Prisma.VendorPaymentWhereInput> | null
   stockMovements?: Prisma.StockMovementListRelationFilter
+  advanceTransaction?: Prisma.XOR<Prisma.AdvanceTransactionNullableScalarRelationFilter, Prisma.AdvanceTransactionWhereInput> | null
 }, "id" | "voucherNo">
 
 export type TransactionOrderByWithAggregationInput = {
@@ -411,6 +414,7 @@ export type TransactionCreateInput = {
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateInput = {
@@ -430,6 +434,7 @@ export type TransactionUncheckedCreateInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUpdateInput = {
@@ -449,6 +454,7 @@ export type TransactionUpdateInput = {
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateInput = {
@@ -468,6 +474,7 @@ export type TransactionUncheckedUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionCreateManyInput = {
@@ -838,6 +845,22 @@ export type TransactionUpdateOneWithoutStockMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TransactionUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.TransactionUpdateWithoutStockMovementsInput>, Prisma.TransactionUncheckedUpdateWithoutStockMovementsInput>
 }
 
+export type TransactionCreateNestedOneWithoutAdvanceTransactionInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedCreateWithoutAdvanceTransactionInput>
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdvanceTransactionInput
+  connect?: Prisma.TransactionWhereUniqueInput
+}
+
+export type TransactionUpdateOneWithoutAdvanceTransactionNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedCreateWithoutAdvanceTransactionInput>
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutAdvanceTransactionInput
+  upsert?: Prisma.TransactionUpsertWithoutAdvanceTransactionInput
+  disconnect?: Prisma.TransactionWhereInput | boolean
+  delete?: Prisma.TransactionWhereInput | boolean
+  connect?: Prisma.TransactionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransactionUpdateToOneWithWhereWithoutAdvanceTransactionInput, Prisma.TransactionUpdateWithoutAdvanceTransactionInput>, Prisma.TransactionUncheckedUpdateWithoutAdvanceTransactionInput>
+}
+
 export type TransactionCreateWithoutLeadInput = {
   id?: string
   date?: Date | string
@@ -854,6 +877,7 @@ export type TransactionCreateWithoutLeadInput = {
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutLeadInput = {
@@ -872,6 +896,7 @@ export type TransactionUncheckedCreateWithoutLeadInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutLeadInput = {
@@ -936,6 +961,7 @@ export type TransactionCreateWithoutCollectedByInput = {
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutCollectedByInput = {
@@ -954,6 +980,7 @@ export type TransactionUncheckedCreateWithoutCollectedByInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutCollectedByInput = {
@@ -982,6 +1009,7 @@ export type TransactionCreateWithoutRecordedByInput = {
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutRecordedByInput = {
@@ -1000,6 +1028,7 @@ export type TransactionUncheckedCreateWithoutRecordedByInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutRecordedByInput = {
@@ -1060,6 +1089,7 @@ export type TransactionCreateWithoutVisitInput = {
   recordedBy: Prisma.UserCreateNestedOneWithoutTransactionsRecordedInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutVisitInput = {
@@ -1078,6 +1108,7 @@ export type TransactionUncheckedCreateWithoutVisitInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutVisitInput = {
@@ -1122,6 +1153,7 @@ export type TransactionCreateWithoutFinanceAccountInput = {
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutFinanceAccountInput = {
@@ -1140,6 +1172,7 @@ export type TransactionUncheckedCreateWithoutFinanceAccountInput = {
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutFinanceAccountInput = {
@@ -1184,6 +1217,7 @@ export type TransactionCreateWithoutVendorPaymentInput = {
   recordedBy: Prisma.UserCreateNestedOneWithoutTransactionsRecordedInput
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutVendorPaymentInput = {
@@ -1202,6 +1236,7 @@ export type TransactionUncheckedCreateWithoutVendorPaymentInput = {
   financeAccountId?: string | null
   imageUrl?: string | null
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutVendorPaymentInput = {
@@ -1236,6 +1271,7 @@ export type TransactionUpdateWithoutVendorPaymentInput = {
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutTransactionsRecordedNestedInput
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutVendorPaymentInput = {
@@ -1254,6 +1290,7 @@ export type TransactionUncheckedUpdateWithoutVendorPaymentInput = {
   financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionCreateWithoutStockMovementsInput = {
@@ -1272,6 +1309,7 @@ export type TransactionCreateWithoutStockMovementsInput = {
   recordedBy: Prisma.UserCreateNestedOneWithoutTransactionsRecordedInput
   visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
   vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionUncheckedCreateWithoutStockMovementsInput = {
@@ -1290,6 +1328,7 @@ export type TransactionUncheckedCreateWithoutStockMovementsInput = {
   financeAccountId?: string | null
   imageUrl?: string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedCreateNestedOneWithoutFinanceTransactionInput
 }
 
 export type TransactionCreateOrConnectWithoutStockMovementsInput = {
@@ -1324,6 +1363,7 @@ export type TransactionUpdateWithoutStockMovementsInput = {
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutTransactionsRecordedNestedInput
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutStockMovementsInput = {
@@ -1342,6 +1382,99 @@ export type TransactionUncheckedUpdateWithoutStockMovementsInput = {
   financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
+}
+
+export type TransactionCreateWithoutAdvanceTransactionInput = {
+  id?: string
+  date?: Date | string
+  type: $Enums.TransactionType
+  particular: string
+  amount: number
+  category: string
+  serialNo?: number
+  voucherNo?: string | null
+  imageUrl?: string | null
+  collectedBy?: Prisma.UserCreateNestedOneWithoutTransactionsCollectedInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutTransactionsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutTransactionsInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutTransactionsRecordedInput
+  visit?: Prisma.VisitCreateNestedOneWithoutVisitPaymentsInput
+  vendorPayment?: Prisma.VendorPaymentCreateNestedOneWithoutTransactionInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutTransactionInput
+}
+
+export type TransactionUncheckedCreateWithoutAdvanceTransactionInput = {
+  id?: string
+  date?: Date | string
+  type: $Enums.TransactionType
+  particular: string
+  amount: number
+  recordedById: string
+  leadId?: string | null
+  category: string
+  serialNo?: number
+  voucherNo?: string | null
+  visitId?: string | null
+  collectedById?: string | null
+  financeAccountId?: string | null
+  imageUrl?: string | null
+  vendorPayment?: Prisma.VendorPaymentUncheckedCreateNestedOneWithoutTransactionInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutTransactionInput
+}
+
+export type TransactionCreateOrConnectWithoutAdvanceTransactionInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedCreateWithoutAdvanceTransactionInput>
+}
+
+export type TransactionUpsertWithoutAdvanceTransactionInput = {
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedUpdateWithoutAdvanceTransactionInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedCreateWithoutAdvanceTransactionInput>
+  where?: Prisma.TransactionWhereInput
+}
+
+export type TransactionUpdateToOneWithWhereWithoutAdvanceTransactionInput = {
+  where?: Prisma.TransactionWhereInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutAdvanceTransactionInput, Prisma.TransactionUncheckedUpdateWithoutAdvanceTransactionInput>
+}
+
+export type TransactionUpdateWithoutAdvanceTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  particular?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  serialNo?: Prisma.IntFieldUpdateOperationsInput | number
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  collectedBy?: Prisma.UserUpdateOneWithoutTransactionsCollectedNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutTransactionsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutTransactionsNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutTransactionsRecordedNestedInput
+  visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
+  vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutAdvanceTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  particular?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  serialNo?: Prisma.IntFieldUpdateOperationsInput | number
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  collectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
 }
 
 export type TransactionCreateManyLeadInput = {
@@ -1376,6 +1509,7 @@ export type TransactionUpdateWithoutLeadInput = {
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutLeadInput = {
@@ -1394,6 +1528,7 @@ export type TransactionUncheckedUpdateWithoutLeadInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateManyWithoutLeadInput = {
@@ -1460,6 +1595,7 @@ export type TransactionUpdateWithoutCollectedByInput = {
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutCollectedByInput = {
@@ -1478,6 +1614,7 @@ export type TransactionUncheckedUpdateWithoutCollectedByInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateManyWithoutCollectedByInput = {
@@ -1512,6 +1649,7 @@ export type TransactionUpdateWithoutRecordedByInput = {
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutRecordedByInput = {
@@ -1530,6 +1668,7 @@ export type TransactionUncheckedUpdateWithoutRecordedByInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateManyWithoutRecordedByInput = {
@@ -1580,6 +1719,7 @@ export type TransactionUpdateWithoutVisitInput = {
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutTransactionsRecordedNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutVisitInput = {
@@ -1598,6 +1738,7 @@ export type TransactionUncheckedUpdateWithoutVisitInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateManyWithoutVisitInput = {
@@ -1648,6 +1789,7 @@ export type TransactionUpdateWithoutFinanceAccountInput = {
   visit?: Prisma.VisitUpdateOneWithoutVisitPaymentsNestedInput
   vendorPayment?: Prisma.VendorPaymentUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutFinanceAccountInput = {
@@ -1666,6 +1808,7 @@ export type TransactionUncheckedUpdateWithoutFinanceAccountInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vendorPayment?: Prisma.VendorPaymentUncheckedUpdateOneWithoutTransactionNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutTransactionNestedInput
+  advanceTransaction?: Prisma.AdvanceTransactionUncheckedUpdateOneWithoutFinanceTransactionNestedInput
 }
 
 export type TransactionUncheckedUpdateManyWithoutFinanceAccountInput = {
@@ -1737,6 +1880,7 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   visit?: boolean | Prisma.Transaction$visitArgs<ExtArgs>
   vendorPayment?: boolean | Prisma.Transaction$vendorPaymentArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Transaction$stockMovementsArgs<ExtArgs>
+  advanceTransaction?: boolean | Prisma.Transaction$advanceTransactionArgs<ExtArgs>
   _count?: boolean | Prisma.TransactionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
@@ -1810,6 +1954,7 @@ export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.Internal
   visit?: boolean | Prisma.Transaction$visitArgs<ExtArgs>
   vendorPayment?: boolean | Prisma.Transaction$vendorPaymentArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Transaction$stockMovementsArgs<ExtArgs>
+  advanceTransaction?: boolean | Prisma.Transaction$advanceTransactionArgs<ExtArgs>
   _count?: boolean | Prisma.TransactionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1837,6 +1982,7 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     visit: Prisma.$VisitPayload<ExtArgs> | null
     vendorPayment: Prisma.$VendorPaymentPayload<ExtArgs> | null
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    advanceTransaction: Prisma.$AdvanceTransactionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2254,6 +2400,7 @@ export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runt
   visit<T extends Prisma.Transaction$visitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$visitArgs<ExtArgs>>): Prisma.Prisma__VisitClient<runtime.Types.Result.GetResult<Prisma.$VisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   vendorPayment<T extends Prisma.Transaction$vendorPaymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$vendorPaymentArgs<ExtArgs>>): Prisma.Prisma__VendorPaymentClient<runtime.Types.Result.GetResult<Prisma.$VendorPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stockMovements<T extends Prisma.Transaction$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  advanceTransaction<T extends Prisma.Transaction$advanceTransactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$advanceTransactionArgs<ExtArgs>>): Prisma.Prisma__AdvanceTransactionClient<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2809,6 +2956,25 @@ export type Transaction$stockMovementsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * Transaction.advanceTransaction
+ */
+export type Transaction$advanceTransactionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdvanceTransaction
+   */
+  select?: Prisma.AdvanceTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdvanceTransaction
+   */
+  omit?: Prisma.AdvanceTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdvanceTransactionInclude<ExtArgs> | null
+  where?: Prisma.AdvanceTransactionWhereInput
 }
 
 /**

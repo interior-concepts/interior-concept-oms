@@ -823,6 +823,7 @@ model FinanceAccount {
   updatedAt    DateTime      @updatedAt
   transactions Transaction[]
   procurementWalletTransactions ProcurementWalletTransaction[]
+  advanceTransactions AdvanceTransaction[]
 }
 
 model Transaction {
@@ -847,6 +848,7 @@ model Transaction {
   visit            Visit?          @relation("VisitPayments", fields: [visitId], references: [id])
   vendorPayment    VendorPayment?
   stockMovements   StockMovement[]
+  advanceTransaction AdvanceTransaction?
 
   @@index([leadId])
   @@index([visitId])
@@ -1953,25 +1955,30 @@ model AdvanceAccount {
 }
 
 model AdvanceTransaction {
-  id               String                 @id @default(cuid())
-  advanceAccountId String
-  advanceAccount   AdvanceAccount         @relation(fields: [advanceAccountId], references: [id], onDelete: Cascade)
-  userId           String
-  user             User                   @relation("AdvanceTransactionUser", fields: [userId], references: [id], onDelete: Cascade)
-  type             AdvanceTransactionType
-  amount           Float
-  date             DateTime               @default(now())
-  paymentMethod    String?
-  purpose          String
-  voucherNo        String?                @unique
-  note             String?
-  recordedById     String
-  recordedBy       User                   @relation("AdvanceTransactionRecorder", fields: [recordedById], references: [id])
-  createdAt        DateTime               @default(now())
-  updatedAt        DateTime               @updatedAt
+  id                   String                 @id @default(cuid())
+  advanceAccountId     String
+  advanceAccount       AdvanceAccount         @relation(fields: [advanceAccountId], references: [id], onDelete: Cascade)
+  userId               String
+  user                 User                   @relation("AdvanceTransactionUser", fields: [userId], references: [id], onDelete: Cascade)
+  type                 AdvanceTransactionType
+  amount               Float
+  date                 DateTime               @default(now())
+  paymentMethod        String?
+  purpose              String
+  voucherNo            String?                @unique
+  note                 String?
+  financeAccountId     String?
+  financeAccount       FinanceAccount?        @relation(fields: [financeAccountId], references: [id], onDelete: SetNull)
+  financeTransactionId String?                @unique
+  financeTransaction   Transaction?           @relation(fields: [financeTransactionId], references: [id], onDelete: SetNull)
+  recordedById         String
+  recordedBy           User                   @relation("AdvanceTransactionRecorder", fields: [recordedById], references: [id])
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
 
   @@index([advanceAccountId])
   @@index([userId])
   @@index([type])
   @@index([date])
+  @@index([financeAccountId])
 }

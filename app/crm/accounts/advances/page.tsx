@@ -65,6 +65,12 @@ type AdvanceAccountRow = {
 
 type AdvanceTxType = 'GIVEN' | 'RETURNED'
 
+type FinanceAccountOption = {
+  id: string
+  name: string
+  balance: number
+}
+
 type AdvanceTransactionRow = {
   id: string
   advanceAccountId: string
@@ -73,6 +79,11 @@ type AdvanceTransactionRow = {
   amount: number
   date: string
   paymentMethod: string | null
+  financeAccountId: string | null
+  financeAccount?: {
+    id: string
+    name: string
+  } | null
   purpose: string
   voucherNo: string | null
   note: string | null
@@ -124,6 +135,7 @@ export default function AdvancesPage() {
   const [accounts, setAccounts] = useState<AdvanceAccountRow[]>([])
   const [transactions, setTransactions] = useState<AdvanceTransactionRow[]>([])
   const [users, setUsers] = useState<AdvanceUser[]>([])
+  const [financeAccounts, setFinanceAccounts] = useState<FinanceAccountOption[]>([])
   const [summary, setSummary] = useState<SummaryData>({
     totalOutstanding: 0,
     totalGiven: 0,
@@ -146,7 +158,7 @@ export default function AdvancesPage() {
   const [formUserId, setFormUserId] = useState('')
   const [formAmount, setFormAmount] = useState('')
   const [formDate, setFormDate] = useState(toInputDate())
-  const [formMethod, setFormMethod] = useState('Cash')
+  const [formFinanceAccountId, setFormFinanceAccountId] = useState('')
   const [formPurpose, setFormPurpose] = useState('')
   const [formNote, setFormNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -173,6 +185,7 @@ export default function AdvancesPage() {
       setAccounts(json.data.accounts || [])
       setTransactions(json.data.transactions || [])
       setUsers(json.data.users || [])
+      setFinanceAccounts(json.data.financeAccounts || [])
       setSummary(
         json.data.summary || {
           totalOutstanding: 0,
@@ -223,7 +236,7 @@ export default function AdvancesPage() {
     setFormUserId(userId || '')
     setFormAmount('')
     setFormDate(toInputDate())
-    setFormMethod('Cash')
+    setFormFinanceAccountId(financeAccounts[0]?.id || '')
     setFormPurpose('')
     setFormNote('')
     setModalOpen(true)
@@ -235,7 +248,7 @@ export default function AdvancesPage() {
     setFormUserId(tx.userId)
     setFormAmount(String(tx.amount))
     setFormDate(toInputDate(tx.date))
-    setFormMethod(tx.paymentMethod || 'Cash')
+    setFormFinanceAccountId(tx.financeAccountId || financeAccounts[0]?.id || '')
     setFormPurpose(tx.purpose)
     setFormNote(tx.note || '')
     setModalOpen(true)
@@ -250,6 +263,10 @@ export default function AdvancesPage() {
     const amt = Number(formAmount)
     if (!Number.isFinite(amt) || amt <= 0) {
       toast.error('Please enter a valid positive amount')
+      return
+    }
+    if (!formFinanceAccountId) {
+      toast.error('Please select a finance account (Cash, Bank, etc.)')
       return
     }
     if (!formPurpose.trim()) {
@@ -272,7 +289,7 @@ export default function AdvancesPage() {
           type: formType,
           amount: amt,
           date: formDate,
-          paymentMethod: formMethod,
+          financeAccountId: formFinanceAccountId,
           purpose: formPurpose.trim(),
           note: formNote.trim(),
         }),
@@ -334,7 +351,7 @@ export default function AdvancesPage() {
     <div className="space-y-6 p-4 md:p-6">
       <CrmPageHeader
         title="Advance Management"
-        subtitle="Track staff advances given and returned without affecting main account or cash/bank balances."
+        subtitle="Track staff advances given and returned, synced directly with your Cash and Bank accounts."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -659,7 +676,7 @@ export default function AdvancesPage() {
                     <th className="px-3 py-2.5 font-medium">Staff Member</th>
                     <th className="px-3 py-2.5 font-medium">Type</th>
                     <th className="px-3 py-2.5 text-right font-medium">Amount</th>
-                    <th className="px-3 py-2.5 font-medium">Method</th>
+                    <th className="px-3 py-2.5 font-medium">Account</th>
                     <th className="px-3 py-2.5 font-medium">Purpose & Note</th>
                     <th className="px-3 py-2.5 font-medium">Recorded By</th>
                     <th className="px-3 py-2.5 text-right font-medium">Actions</th>
@@ -702,7 +719,7 @@ export default function AdvancesPage() {
                         {tx.type === 'GIVEN' ? '-' : '+'} {formatCurrency(tx.amount)}
                       </td>
                       <td className="whitespace-nowrap px-3 py-3 text-xs text-muted-foreground">
-                        {tx.paymentMethod || '—'}
+                        {tx.financeAccount?.name || tx.paymentMethod || '—'}
                       </td>
                       <td className="max-w-xs px-3 py-3">
                         <div className="truncate font-medium" title={tx.purpose}>
@@ -768,7 +785,9 @@ export default function AdvancesPage() {
                   : 'Record Advance Return'}
             </DialogTitle>
             <DialogDescription>
-              Advance entries are tracked separately and do not change your main Cash/Bank or account balances.
+              {formType === 'GIVEN'
+                ? 'Giving an advance deducts the amount from the selected account (Cash, Bank, etc.).'
+                : 'Recording a return adds the amount back to the selected account (Cash, Bank, etc.).'}
             </DialogDescription>
           </DialogHeader>
 
@@ -867,18 +886,24 @@ export default function AdvancesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Payment Method (Informational Only)</Label>
-              <Select value={formMethod} onValueChange={setFormMethod}>
+              <Label>
+                {formType === 'GIVEN'
+                  ? 'Pay From Account (Cash / Bank)'
+                  : 'Return To Account (Cash / Bank)'}
+              </Label>
+              <Select
+                value={formFinanceAccountId}
+                onValueChange={setFormFinanceAccountId}
+              >
                 <SelectTrigger>
-                  <SelectValue />
+                  <SelectValue placeholder="Select an account" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Cash">Cash</SelectItem>
-                  <SelectItem value="Bank Transfer">Bank Transfer</SelectItem>
-                  <SelectItem value="bKash">bKash</SelectItem>
-                  <SelectItem value="Nagad">Nagad</SelectItem>
-                  <SelectItem value="Cheque">Cheque</SelectItem>
-                  <SelectItem value="Other">Other</SelectItem>
+                  {financeAccounts.map((acc) => (
+                    <SelectItem key={acc.id} value={acc.id}>
+                      {acc.name} (Balance: {formatCurrency(acc.balance)})
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

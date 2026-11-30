@@ -184,6 +184,7 @@ export type FinanceAccountWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FinanceAccount"> | Date | string
   transactions?: Prisma.TransactionListRelationFilter
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionListRelationFilter
+  advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
 }
 
 export type FinanceAccountOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type FinanceAccountOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionOrderByRelationAggregateInput
+  advanceTransactions?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
 }
 
 export type FinanceAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +209,7 @@ export type FinanceAccountWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"FinanceAccount"> | Date | string
   transactions?: Prisma.TransactionListRelationFilter
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionListRelationFilter
+  advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
 }, "id" | "name">
 
 export type FinanceAccountOrderByWithAggregationInput = {
@@ -239,6 +242,7 @@ export type FinanceAccountCreateInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutFinanceAccountInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateInput = {
@@ -249,6 +253,7 @@ export type FinanceAccountUncheckedCreateInput = {
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUpdateInput = {
@@ -259,6 +264,7 @@ export type FinanceAccountUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutFinanceAccountNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateInput = {
@@ -269,6 +275,7 @@ export type FinanceAccountUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateManyInput = {
@@ -356,6 +363,22 @@ export type FinanceAccountUpdateOneWithoutProcurementWalletTransactionsNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutProcurementWalletTransactionsInput, Prisma.FinanceAccountUpdateWithoutProcurementWalletTransactionsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInput>
 }
 
+export type FinanceAccountCreateNestedOneWithoutAdvanceTransactionsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutAdvanceTransactionsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountUpdateOneWithoutAdvanceTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutAdvanceTransactionsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutAdvanceTransactionsInput
+  disconnect?: Prisma.FinanceAccountWhereInput | boolean
+  delete?: Prisma.FinanceAccountWhereInput | boolean
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUpdateWithoutAdvanceTransactionsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput>
+}
+
 export type FinanceAccountCreateWithoutTransactionsInput = {
   id?: string
   name: string
@@ -363,6 +386,7 @@ export type FinanceAccountCreateWithoutTransactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutTransactionsInput = {
@@ -372,6 +396,7 @@ export type FinanceAccountUncheckedCreateWithoutTransactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutTransactionsInput = {
@@ -397,6 +422,7 @@ export type FinanceAccountUpdateWithoutTransactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutTransactionsInput = {
@@ -406,6 +432,7 @@ export type FinanceAccountUncheckedUpdateWithoutTransactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateWithoutProcurementWalletTransactionsInput = {
@@ -415,6 +442,7 @@ export type FinanceAccountCreateWithoutProcurementWalletTransactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutProcurementWalletTransactionsInput = {
@@ -424,6 +452,7 @@ export type FinanceAccountUncheckedCreateWithoutProcurementWalletTransactionsInp
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutProcurementWalletTransactionsInput = {
@@ -449,6 +478,7 @@ export type FinanceAccountUpdateWithoutProcurementWalletTransactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInput = {
@@ -458,6 +488,63 @@ export type FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInp
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountCreateWithoutAdvanceTransactionsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutAdvanceTransactionsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput>
+}
+
+export type FinanceAccountUpsertWithoutAdvanceTransactionsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutAdvanceTransactionsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutAdvanceTransactionsInput, Prisma.FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput>
+}
+
+export type FinanceAccountUpdateWithoutAdvanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 
@@ -468,11 +555,13 @@ export type FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInp
 export type FinanceAccountCountOutputType = {
   transactions: number
   procurementWalletTransactions: number
+  advanceTransactions: number
 }
 
 export type FinanceAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | FinanceAccountCountOutputTypeCountTransactionsArgs
   procurementWalletTransactions?: boolean | FinanceAccountCountOutputTypeCountProcurementWalletTransactionsArgs
+  advanceTransactions?: boolean | FinanceAccountCountOutputTypeCountAdvanceTransactionsArgs
 }
 
 /**
@@ -499,6 +588,13 @@ export type FinanceAccountCountOutputTypeCountProcurementWalletTransactionsArgs<
   where?: Prisma.ProcurementWalletTransactionWhereInput
 }
 
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountAdvanceTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdvanceTransactionWhereInput
+}
+
 
 export type FinanceAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -508,6 +604,7 @@ export type FinanceAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   updatedAt?: boolean
   transactions?: boolean | Prisma.FinanceAccount$transactionsArgs<ExtArgs>
   procurementWalletTransactions?: boolean | Prisma.FinanceAccount$procurementWalletTransactionsArgs<ExtArgs>
+  advanceTransactions?: boolean | Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["financeAccount"]>
 
@@ -539,6 +636,7 @@ export type FinanceAccountOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type FinanceAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.FinanceAccount$transactionsArgs<ExtArgs>
   procurementWalletTransactions?: boolean | Prisma.FinanceAccount$procurementWalletTransactionsArgs<ExtArgs>
+  advanceTransactions?: boolean | Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FinanceAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -549,6 +647,7 @@ export type $FinanceAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
     procurementWalletTransactions: Prisma.$ProcurementWalletTransactionPayload<ExtArgs>[]
+    advanceTransactions: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -952,6 +1051,7 @@ export interface Prisma__FinanceAccountClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   transactions<T extends Prisma.FinanceAccount$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   procurementWalletTransactions<T extends Prisma.FinanceAccount$procurementWalletTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$procurementWalletTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProcurementWalletTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  advanceTransactions<T extends Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1419,6 +1519,30 @@ export type FinanceAccount$procurementWalletTransactionsArgs<ExtArgs extends run
   take?: number
   skip?: number
   distinct?: Prisma.ProcurementWalletTransactionScalarFieldEnum | Prisma.ProcurementWalletTransactionScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.advanceTransactions
+ */
+export type FinanceAccount$advanceTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdvanceTransaction
+   */
+  select?: Prisma.AdvanceTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdvanceTransaction
+   */
+  omit?: Prisma.AdvanceTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdvanceTransactionInclude<ExtArgs> | null
+  where?: Prisma.AdvanceTransactionWhereInput
+  orderBy?: Prisma.AdvanceTransactionOrderByWithRelationInput | Prisma.AdvanceTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.AdvanceTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdvanceTransactionScalarFieldEnum | Prisma.AdvanceTransactionScalarFieldEnum[]
 }
 
 /**
