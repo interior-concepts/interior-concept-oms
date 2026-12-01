@@ -36,6 +36,7 @@ export async function PATCH(
       where: { id },
       include: {
         user: { select: { id: true, fullName: true } },
+        staffMember: { select: { id: true, name: true } },
       },
     })
 
@@ -106,7 +107,7 @@ export async function PATCH(
         nextType === 'GIVEN' ? 'STAFF_ADVANCE' : 'ADVANCE_RETURN'
       const particular = buildFinanceParticular(
         nextType,
-        existing.user.fullName,
+        existing.staffMember?.name || existing.user?.fullName || 'Unknown staff',
         nextPurpose,
       )
 
@@ -158,6 +159,7 @@ export async function PATCH(
           user: {
             select: { id: true, fullName: true, email: true, phone: true },
           },
+          staffMember: { select: { id: true, name: true } },
           recordedBy: {
             select: { id: true, fullName: true },
           },
@@ -183,7 +185,16 @@ export async function PATCH(
 
     return NextResponse.json({
       success: true,
-      data: result.updatedTx,
+      data: {
+        ...result.updatedTx,
+        userId: result.updatedTx.staffMemberId || result.updatedTx.userId,
+        user: {
+          id: result.updatedTx.staffMember?.id || result.updatedTx.user?.id || '',
+          fullName: result.updatedTx.staffMember?.name || result.updatedTx.user?.fullName || 'Unknown staff',
+          email: result.updatedTx.user?.email || '',
+          phone: result.updatedTx.user?.phone || '',
+        },
+      },
       account: result.updatedAccount,
     })
   } catch (error: unknown) {

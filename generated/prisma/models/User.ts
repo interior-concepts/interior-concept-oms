@@ -1715,10 +1715,12 @@ export type UserCreateNestedOneWithoutAdvanceAccountInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAdvanceAccountNestedInput = {
+export type UserUpdateOneWithoutAdvanceAccountNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAdvanceAccountInput, Prisma.UserUncheckedCreateWithoutAdvanceAccountInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdvanceAccountInput
   upsert?: Prisma.UserUpsertWithoutAdvanceAccountInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdvanceAccountInput, Prisma.UserUpdateWithoutAdvanceAccountInput>, Prisma.UserUncheckedUpdateWithoutAdvanceAccountInput>
 }
@@ -1735,10 +1737,12 @@ export type UserCreateNestedOneWithoutAdvanceTransactionsRecordedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAdvanceTransactionsNestedInput = {
+export type UserUpdateOneWithoutAdvanceTransactionsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAdvanceTransactionsInput, Prisma.UserUncheckedCreateWithoutAdvanceTransactionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdvanceTransactionsInput
   upsert?: Prisma.UserUpsertWithoutAdvanceTransactionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdvanceTransactionsInput, Prisma.UserUpdateWithoutAdvanceTransactionsInput>, Prisma.UserUncheckedUpdateWithoutAdvanceTransactionsInput>
 }

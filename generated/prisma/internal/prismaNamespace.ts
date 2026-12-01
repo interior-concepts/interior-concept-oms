@@ -461,6 +461,7 @@ export const ModelName = {
   QuotationDailyWorkReport: 'QuotationDailyWorkReport',
   QuotationWorkActivityLog: 'QuotationWorkActivityLog',
   AdvanceAccount: 'AdvanceAccount',
+  AdvanceStaffMember: 'AdvanceStaffMember',
   AdvanceTransaction: 'AdvanceTransaction'
 } as const
 
@@ -477,7 +478,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceTransaction"
+    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceStaffMember" | "advanceTransaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6179,6 +6180,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AdvanceStaffMember: {
+      payload: Prisma.$AdvanceStaffMemberPayload<ExtArgs>
+      fields: Prisma.AdvanceStaffMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdvanceStaffMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdvanceStaffMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.AdvanceStaffMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdvanceStaffMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        findMany: {
+          args: Prisma.AdvanceStaffMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>[]
+        }
+        create: {
+          args: Prisma.AdvanceStaffMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        createMany: {
+          args: Prisma.AdvanceStaffMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdvanceStaffMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.AdvanceStaffMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        update: {
+          args: Prisma.AdvanceStaffMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdvanceStaffMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdvanceStaffMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdvanceStaffMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdvanceStaffMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdvanceStaffMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.AdvanceStaffMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdvanceStaffMember>
+        }
+        groupBy: {
+          args: Prisma.AdvanceStaffMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdvanceStaffMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdvanceStaffMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdvanceStaffMemberCountAggregateOutputType> | number
+        }
+      }
+    }
     AdvanceTransaction: {
       payload: Prisma.$AdvanceTransactionPayload<ExtArgs>
       fields: Prisma.AdvanceTransactionFieldRefs
@@ -7541,6 +7616,7 @@ export type QuotationWorkActivityLogScalarFieldEnum = (typeof QuotationWorkActiv
 export const AdvanceAccountScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  staffMemberId: 'staffMemberId',
   totalGiven: 'totalGiven',
   totalReturned: 'totalReturned',
   balance: 'balance',
@@ -7551,10 +7627,21 @@ export const AdvanceAccountScalarFieldEnum = {
 export type AdvanceAccountScalarFieldEnum = (typeof AdvanceAccountScalarFieldEnum)[keyof typeof AdvanceAccountScalarFieldEnum]
 
 
+export const AdvanceStaffMemberScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdvanceStaffMemberScalarFieldEnum = (typeof AdvanceStaffMemberScalarFieldEnum)[keyof typeof AdvanceStaffMemberScalarFieldEnum]
+
+
 export const AdvanceTransactionScalarFieldEnum = {
   id: 'id',
   advanceAccountId: 'advanceAccountId',
   userId: 'userId',
+  staffMemberId: 'staffMemberId',
   type: 'type',
   amount: 'amount',
   date: 'date',
@@ -8406,6 +8493,7 @@ export type GlobalOmitConfig = {
   quotationDailyWorkReport?: Prisma.QuotationDailyWorkReportOmit
   quotationWorkActivityLog?: Prisma.QuotationWorkActivityLogOmit
   advanceAccount?: Prisma.AdvanceAccountOmit
+  advanceStaffMember?: Prisma.AdvanceStaffMemberOmit
   advanceTransaction?: Prisma.AdvanceTransactionOmit
 }
 

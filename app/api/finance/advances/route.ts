@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('search')?.trim() || ''
 
     const txWhere: Record<string, unknown> = {}
-    if (userId) txWhere.userId = userId
+    if (userId) txWhere.staffMemberId = userId
     if (typeParam && (typeParam === 'GIVEN' || typeParam === 'RETURNED')) {
       txWhere.type = typeParam
     }
@@ -57,41 +57,24 @@ export async function GET(request: NextRequest) {
         { voucherNo: { contains: search, mode: 'insensitive' } },
         { paymentMethod: { contains: search, mode: 'insensitive' } },
         { financeAccount: { name: { contains: search, mode: 'insensitive' } } },
-        { user: { fullName: { contains: search, mode: 'insensitive' } } },
+        { staffMember: { name: { contains: search, mode: 'insensitive' } } },
       ]
     }
 
-    const [accounts, transactions, users, rawFinanceAccounts, txGroups] =
+    const [rawAccounts, rawTransactions, staffMembers, rawFinanceAccounts, txGroups] =
       await Promise.all([
         prisma.advanceAccount.findMany({
           include: {
-            user: {
-              select: {
-                id: true,
-                fullName: true,
-                email: true,
-                phone: true,
-                userDepartments: {
-                  select: {
-                    department: { select: { name: true } },
-                  },
-                },
-              },
-            },
+            staffMember: { select: { id: true, name: true } },
+            user: { select: { id: true, fullName: true, email: true, phone: true } },
           },
           orderBy: [{ balance: 'desc' }, { updatedAt: 'desc' }],
         }),
         prisma.advanceTransaction.findMany({
           where: txWhere,
           include: {
-            user: {
-              select: {
-                id: true,
-                fullName: true,
-                email: true,
-                phone: true,
-              },
-            },
+            staffMember: { select: { id: true, name: true } },
+            user: { select: { id: true, fullName: true, email: true, phone: true } },
             recordedBy: {
               select: {
                 id: true,
@@ -108,21 +91,7 @@ export async function GET(request: NextRequest) {
           orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
           take: 500,
         }),
-        prisma.user.findMany({
-          where: { isActive: true },
-          select: {
-            id: true,
-            fullName: true,
-            email: true,
-            phone: true,
-            userDepartments: {
-              select: {
-                department: { select: { name: true } },
-              },
-            },
-          },
-          orderBy: { fullName: 'asc' },
-        }),
+        prisma.advanceStaffMember.findMany({ orderBy: { name: 'asc' } }),
         prisma.financeAccount.findMany({
           where: { isActive: true },
           orderBy: { createdAt: 'asc' },
@@ -149,6 +118,34 @@ export async function GET(request: NextRequest) {
       id: acc.id,
       name: acc.name,
       balance: balanceMap.get(acc.id) ?? 0,
+    }))
+
+    const accounts = rawAccounts.map((account) => ({
+      ...account,
+      userId: account.staffMemberId || account.userId || '',
+      user: {
+        id: account.staffMember?.id || account.user?.id || '',
+        fullName: account.staffMember?.name || account.user?.fullName || 'Unknown staff',
+        email: account.user?.email || '',
+        phone: account.user?.phone || '',
+      },
+    }))
+    const transactions = rawTransactions.map((transaction) => ({
+      ...transaction,
+      userId: transaction.staffMemberId || transaction.userId || '',
+      user: {
+        id: transaction.staffMember?.id || transaction.user?.id || '',
+        fullName: transaction.staffMember?.name || transaction.user?.fullName || 'Unknown staff',
+        email: transaction.user?.email || '',
+        phone: transaction.user?.phone || '',
+      },
+    }))
+    const users = staffMembers.map((staff) => ({
+      id: staff.id,
+      fullName: staff.name,
+      email: '',
+      phone: '',
+      userDepartments: [],
     }))
 
     let totalOutstanding = 0
@@ -191,7 +188,7 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json()
     const {
-      userId,
+      staffMemberId,
       type,
       amount,
       date,
@@ -200,7 +197,7 @@ export async function POST(request: NextRequest) {
       note,
     } = body
 
-    if (!userId || typeof userId !== 'string') {
+    if (!staffMemberId || typeof staffMemberId !== 'string') {
       return NextResponse.json(
         { success: false, error: 'User is required' },
         { status: 400 },
@@ -237,10 +234,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const [targetUser, financeAccount] = await Promise.all([
-      prisma.user.findUnique({
-        where: { id: userId },
-        select: { id: true, fullName: true },
+    const [targetStaff, financeAccount] = await Promise.all([
+      prisma.advanceStaffMember.findUnique({
+        where: { id: staffMemberId },
+        select: { id: true, name: true },
       }),
       prisma.financeAccount.findUnique({
         where: { id: financeAccountId },
@@ -248,7 +245,7 @@ export async function POST(request: NextRequest) {
       }),
     ])
 
-    if (!targetUser) {
+    if (!targetStaff) {
       return NextResponse.json(
         { success: false, error: 'Selected user was not found' },
         { status: 404 },
@@ -272,9 +269,9 @@ export async function POST(request: NextRequest) {
 
     const result = await prisma.$transaction(async (tx) => {
       const account = await tx.advanceAccount.upsert({
-        where: { userId },
+        where: { staffMemberId },
         create: {
-          userId,
+          staffMemberId,
           totalGiven: 0,
           totalReturned: 0,
           balance: 0,
@@ -284,7 +281,7 @@ export async function POST(request: NextRequest) {
 
       if (type === 'RETURNED' && parsedAmount > account.balance) {
         throw new Error(
-          `Return amount (${parsedAmount.toLocaleString()}) exceeds ${targetUser.fullName}'s current due balance (${account.balance.toLocaleString()})`,
+          `Return amount (${parsedAmount.toLocaleString()}) exceeds ${targetStaff.name}'s current due balance (${account.balance.toLocaleString()})`,
         )
       }
 
@@ -299,7 +296,7 @@ export async function POST(request: NextRequest) {
         data: {
           date: txDate,
           type: financeTxType,
-          particular: buildFinanceParticular(type, targetUser.fullName, trimmedPurpose),
+          particular: buildFinanceParticular(type, targetStaff.name, trimmedPurpose),
           amount: parsedAmount,
           recordedById: authResult.actor.id,
           category: financeCategory,
@@ -311,7 +308,7 @@ export async function POST(request: NextRequest) {
       const createdTx = await tx.advanceTransaction.create({
         data: {
           advanceAccountId: account.id,
-          userId,
+          staffMemberId,
           type,
           amount: parsedAmount,
           date: txDate,
@@ -324,9 +321,8 @@ export async function POST(request: NextRequest) {
           recordedById: authResult.actor.id,
         },
         include: {
-          user: {
-            select: { id: true, fullName: true, email: true, phone: true },
-          },
+          staffMember: { select: { id: true, name: true } },
+          user: { select: { id: true, fullName: true, email: true, phone: true } },
           recordedBy: {
             select: { id: true, fullName: true },
           },
@@ -344,7 +340,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        data: result.createdTx,
+        data: {
+          ...result.createdTx,
+          userId: result.createdTx.staffMemberId,
+          user: {
+            id: result.createdTx.staffMember?.id || '',
+            fullName: result.createdTx.staffMember?.name || '',
+            email: '',
+            phone: '',
+          },
+        },
         account: result.updatedAccount,
       },
       { status: 201 },

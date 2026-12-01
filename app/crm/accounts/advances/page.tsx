@@ -19,7 +19,6 @@ import { CrmPageHeader } from '@/components/crm/shared/page-header'
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
@@ -162,6 +161,8 @@ export default function AdvancesPage() {
   const [formPurpose, setFormPurpose] = useState('')
   const [formNote, setFormNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [newStaffName, setNewStaffName] = useState('')
+  const [addingStaff, setAddingStaff] = useState(false)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const fetchAdvances = useCallback(async () => {
@@ -285,7 +286,7 @@ export default function AdvancesPage() {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userId: formUserId,
+          staffMemberId: formUserId,
           type: formType,
           amount: amt,
           date: formDate,
@@ -312,6 +313,32 @@ export default function AdvancesPage() {
       toast.error(err instanceof Error ? err.message : 'Error saving advance')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const handleAddStaff = async () => {
+    const name = newStaffName.trim()
+    if (!name) {
+      toast.error('Enter a staff member name')
+      return
+    }
+    setAddingStaff(true)
+    try {
+      const res = await fetch('/api/finance/advances/staff', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      })
+      const json = await res.json()
+      if (!res.ok || !json.success) throw new Error(json.error || 'Could not save staff name')
+      setNewStaffName('')
+      await fetchAdvances()
+      setFormUserId(json.data.id)
+      toast.success(json.data.created ? 'Staff name saved' : 'Staff member already exists')
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Could not save staff name')
+    } finally {
+      setAddingStaff(false)
     }
   }
 
@@ -815,13 +842,37 @@ export default function AdvancesPage() {
 
             <div className="space-y-1.5">
               <Label>Staff Member</Label>
+              <div className="flex gap-2">
+                <Input
+                  value={newStaffName}
+                  onChange={(e) => setNewStaffName(e.target.value)}
+                  placeholder="Add a staff name"
+                  aria-label="New staff member name"
+                  disabled={Boolean(editingTx) || addingStaff}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      void handleAddStaff()
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => void handleAddStaff()}
+                  disabled={Boolean(editingTx) || addingStaff || !newStaffName.trim()}
+                >
+                  {addingStaff ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+                  <span className="ml-1">Save Name</span>
+                </Button>
+              </div>
               <Select
                 value={formUserId}
                 onValueChange={setFormUserId}
                 disabled={Boolean(editingTx)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select a staff member" />
+                  <SelectValue placeholder="Select a saved staff name" />
                 </SelectTrigger>
                 <SelectContent>
                   {users.map((u) => {

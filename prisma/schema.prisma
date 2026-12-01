@@ -1942,8 +1942,10 @@ enum AdvanceTransactionType {
 
 model AdvanceAccount {
   id            String               @id @default(cuid())
-  userId        String               @unique
-  user          User                 @relation("AdvanceAccountOwner", fields: [userId], references: [id], onDelete: Cascade)
+  userId        String?              @unique
+  user          User?                @relation("AdvanceAccountOwner", fields: [userId], references: [id], onDelete: Cascade)
+  staffMemberId String?              @unique
+  staffMember   AdvanceStaffMember?  @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
   totalGiven    Float                @default(0)
   totalReturned Float                @default(0)
   balance       Float                @default(0)
@@ -1952,14 +1954,28 @@ model AdvanceAccount {
   transactions  AdvanceTransaction[]
 
   @@index([userId])
+  @@index([staffMemberId])
+}
+
+model AdvanceStaffMember {
+  id           String               @id @default(cuid())
+  name         String
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  account      AdvanceAccount?
+  transactions AdvanceTransaction[]
+
+  @@index([name])
 }
 
 model AdvanceTransaction {
   id                   String                 @id @default(cuid())
   advanceAccountId     String
   advanceAccount       AdvanceAccount         @relation(fields: [advanceAccountId], references: [id], onDelete: Cascade)
-  userId               String
-  user                 User                   @relation("AdvanceTransactionUser", fields: [userId], references: [id], onDelete: Cascade)
+  userId               String?
+  user                 User?                  @relation("AdvanceTransactionUser", fields: [userId], references: [id], onDelete: Cascade)
+  staffMemberId        String?
+  staffMember          AdvanceStaffMember?    @relation(fields: [staffMemberId], references: [id], onDelete: Restrict)
   type                 AdvanceTransactionType
   amount               Float
   date                 DateTime               @default(now())
@@ -1978,6 +1994,7 @@ model AdvanceTransaction {
 
   @@index([advanceAccountId])
   @@index([userId])
+  @@index([staffMemberId])
   @@index([type])
   @@index([date])
   @@index([financeAccountId])

@@ -128,6 +128,7 @@ export const ModelName = {
   QuotationDailyWorkReport: 'QuotationDailyWorkReport',
   QuotationWorkActivityLog: 'QuotationWorkActivityLog',
   AdvanceAccount: 'AdvanceAccount',
+  AdvanceStaffMember: 'AdvanceStaffMember',
   AdvanceTransaction: 'AdvanceTransaction'
 } as const
 
@@ -1396,6 +1397,7 @@ export type QuotationWorkActivityLogScalarFieldEnum = (typeof QuotationWorkActiv
 export const AdvanceAccountScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  staffMemberId: 'staffMemberId',
   totalGiven: 'totalGiven',
   totalReturned: 'totalReturned',
   balance: 'balance',
@@ -1406,10 +1408,21 @@ export const AdvanceAccountScalarFieldEnum = {
 export type AdvanceAccountScalarFieldEnum = (typeof AdvanceAccountScalarFieldEnum)[keyof typeof AdvanceAccountScalarFieldEnum]
 
 
+export const AdvanceStaffMemberScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdvanceStaffMemberScalarFieldEnum = (typeof AdvanceStaffMemberScalarFieldEnum)[keyof typeof AdvanceStaffMemberScalarFieldEnum]
+
+
 export const AdvanceTransactionScalarFieldEnum = {
   id: 'id',
   advanceAccountId: 'advanceAccountId',
   userId: 'userId',
+  staffMemberId: 'staffMemberId',
   type: 'type',
   amount: 'amount',
   date: 'date',
