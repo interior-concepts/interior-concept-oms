@@ -198,6 +198,13 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       toast.error("Enter a valid contract agreement value")
       return
     }
+    // A vendor can be assigned multiple times to the same project, but each
+    // extra agreement needs a work scope so the agreements are distinguishable.
+    const existingForVendor = agreements.filter((a) => a.vendorId === assignForm.vendorId)
+    if (existingForVendor.length > 0 && !assignForm.workScope.trim()) {
+      toast.error("This vendor is already assigned. Enter the work scope for the new work.")
+      return
+    }
 
     setAssignSubmitting(true)
     try {
@@ -416,9 +423,15 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
   const totalAgreementsPaid = agreements.reduce((s, a) => s + a.totalPaid, 0)
   const totalAccountsPayable = agreements.reduce((s, a) => s + a.balance, 0)
 
-  // Unassigned master vendors for dropdown
+  // Vendor dropdown: every active vendor stays selectable, even when already
+  // assigned to this project, because a vendor can have multiple agreements.
+  // Unassigned vendors are listed first for convenience.
   const assignedVendorIds = new Set(agreements.map((a) => a.vendorId))
-  const unassignedVendors = availableVendors.filter((v) => !assignedVendorIds.has(v.id))
+  const vendorOptions = [...availableVendors].sort((a, b) => {
+    const aAssigned = assignedVendorIds.has(a.id) ? 1 : 0
+    const bAssigned = assignedVendorIds.has(b.id) ? 1 : 0
+    return aAssigned - bAssigned || a.vendorName.localeCompare(b.vendorName)
+  })
 
   return (
     <div className="space-y-6">
@@ -507,7 +520,9 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
                         <Badge variant="outline" className="text-xs font-mono">{ag.vendor.vendorId}</Badge>
                         <Badge className="text-xs font-semibold">{ag.vendor.vendorType.replace(/_/g, " ")}</Badge>
                       </div>
-                      {ag.workScope && <p className="text-xs text-muted-foreground">{ag.workScope}</p>}
+                      {ag.workScope && (
+                        <p className="text-xs font-medium text-foreground/80">Work: {ag.workScope}</p>
+                      )}
                     </div>
 
                     {/* Work status selector */}
@@ -680,7 +695,10 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Assign Vendor to Project</DialogTitle>
-            <DialogDescription>Select a vendor from your master list and define the contract agreement value.</DialogDescription>
+            <DialogDescription>
+              Select a vendor from your master list and define the contract agreement value.
+              The same vendor can be assigned multiple times for different work scopes.
+            </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAssignSubmit} className="space-y-4">
             <div className="space-y-2">
@@ -688,17 +706,28 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
               <Select value={assignForm.vendorId} onValueChange={(v) => setAssignForm((f) => ({ ...f, vendorId: v }))}>
                 <SelectTrigger><SelectValue placeholder="Choose a vendor" /></SelectTrigger>
                 <SelectContent>
-                  {unassignedVendors.length === 0 ? (
-                    <SelectItem value="_empty" disabled>All active vendors are already assigned</SelectItem>
+                  {vendorOptions.length === 0 ? (
+                    <SelectItem value="_empty" disabled>No active vendors found</SelectItem>
                   ) : (
-                    unassignedVendors.map((v) => (
+                    vendorOptions.map((v) => (
                       <SelectItem key={v.id} value={v.id}>
                         {v.vendorName} ({v.vendorType.replace(/_/g, " ")}) — {v.vendorId}
+                        {assignedVendorIds.has(v.id) ? " · already assigned" : ""}
                       </SelectItem>
                     ))
                   )}
                 </SelectContent>
               </Select>
+              {assignForm.vendorId && (() => {
+                const existingWorks = agreements.filter((a) => a.vendorId === assignForm.vendorId)
+                if (existingWorks.length === 0) return null
+                return (
+                  <p className="text-xs text-amber-600 dark:text-amber-400">
+                    Already assigned for: {existingWorks.map((a) => a.workScope?.trim() || "Unspecified work").join(", ")}.
+                    This will create a new, separate agreement.
+                  </p>
+                )
+              })()}
             </div>
 
             <div className="space-y-2">
@@ -723,7 +752,12 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
               </div>
 
               <div className="space-y-2">
-                <Label>Work Scope</Label>
+                <Label>
+                  Work Scope
+                  {assignForm.vendorId && assignedVendorIds.has(assignForm.vendorId) && (
+                    <span className="text-destructive"> *</span>
+                  )}
+                </Label>
                 <Input
                   placeholder="e.g. Master Bedroom Carpenter"
                   value={assignForm.workScope}

@@ -110,12 +110,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, data: agreement }, { status: 201 })
   } catch (error: any) {
-    if (error.code === "P2002") {
-      return NextResponse.json(
-        { success: false, error: "An agreement already exists for this vendor on this project" },
-        { status: 400 }
-      )
-    }
     return NextResponse.json({ success: false, error: error.message }, { status: 500 })
   }
 }

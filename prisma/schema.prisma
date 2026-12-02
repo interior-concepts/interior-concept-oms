@@ -1449,8 +1449,7 @@ model VendorAgreement {
   milestones        VendorPaymentMilestone[]
   payments          VendorPayment[]
 
-  @@unique([vendorId, leadId])
-  @@index([vendorId])
+  @@index([vendorId, leadId])
   @@index([leadId])
   @@index([workStatus])
 }

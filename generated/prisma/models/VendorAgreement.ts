@@ -296,7 +296,6 @@ export type VendorAgreementOrderByWithRelationInput = {
 
 export type VendorAgreementWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  vendorId_leadId?: Prisma.VendorAgreementVendorIdLeadIdCompoundUniqueInput
   AND?: Prisma.VendorAgreementWhereInput | Prisma.VendorAgreementWhereInput[]
   OR?: Prisma.VendorAgreementWhereInput[]
   NOT?: Prisma.VendorAgreementWhereInput | Prisma.VendorAgreementWhereInput[]
@@ -315,7 +314,7 @@ export type VendorAgreementWhereUniqueInput = Prisma.AtLeast<{
   revisions?: Prisma.VendorAgreementRevisionListRelationFilter
   milestones?: Prisma.VendorPaymentMilestoneListRelationFilter
   payments?: Prisma.VendorPaymentListRelationFilter
-}, "id" | "vendorId_leadId">
+}, "id">
 
 export type VendorAgreementOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -469,11 +468,6 @@ export type VendorAgreementListRelationFilter = {
 
 export type VendorAgreementOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type VendorAgreementVendorIdLeadIdCompoundUniqueInput = {
-  vendorId: string
-  leadId: string
 }
 
 export type VendorAgreementCountOrderByAggregateInput = {

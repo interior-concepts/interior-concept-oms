@@ -43,6 +43,7 @@ export async function GET() {
         status: string
         primaryPhone: string | null
       }
+      projectIds: Set<string>
       projectCount: number
       totalAgreed: number
       totalPaid: number
@@ -63,6 +64,7 @@ export async function GET() {
           status: v.status,
           primaryPhone: v.primaryPhone,
         },
+        projectIds: new Set<string>(),
         projectCount: 0,
         totalAgreed: 0,
         totalPaid: 0,
@@ -82,6 +84,7 @@ export async function GET() {
         if (ag.vendor) {
           vendorMap.set(ag.vendorId, {
             vendor: ag.vendor,
+            projectIds: new Set<string>(),
             projectCount: 0,
             totalAgreed: 0,
             totalPaid: 0,
@@ -95,7 +98,10 @@ export async function GET() {
       }
 
       const entry = vendorMap.get(ag.vendorId)!
-      entry.projectCount++
+      // Count unique projects, not agreements: a vendor can have several
+      // agreements on the same project for different work scopes.
+      entry.projectIds.add(ag.leadId)
+      entry.projectCount = entry.projectIds.size
       entry.totalAgreed += ag.agreementValue || 0
       entry.totalPaid += totalPaid
       entry.balance += balance
@@ -108,7 +114,13 @@ export async function GET() {
     }
 
     const data = Array.from(vendorMap.values()).map((v) => ({
-      ...v,
+      vendor: v.vendor,
+      projectCount: v.projectCount,
+      totalAgreed: v.totalAgreed,
+      totalPaid: v.totalPaid,
+      balance: v.balance,
+      activeProjects: v.activeProjects,
+      workStatuses: v.workStatuses,
       paidPercent: v.totalAgreed > 0 ? (v.totalPaid / v.totalAgreed) * 100 : 0,
       hasOutstanding: v.balance > 0,
     }))
