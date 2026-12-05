@@ -69,6 +69,7 @@ import {
   ArrowLeftRight,
 } from "lucide-react"
 import { InterAccountTransferDialog } from "@/components/finance/inter-account-transfer-dialog"
+import { ParticularsAutoCorrectInput } from "@/components/finance/particulars-autocorrect-input"
 import { uploadDirectGCSFile } from "@/lib/client-gcs-upload"
 import { downloadMoneyReceiptPDF } from "@/lib/money-receipt-pdf"
 
@@ -1459,10 +1460,11 @@ export default function FinanceDashboard() {
                 <label className="text-xs font-semibold">
                   Particulars / Description {category === "VENDOR_PAYMENT" ? "(Optional Note)" : ""}
                 </label>
-                <Textarea
+                <ParticularsAutoCorrectInput
+                  multiline
                   placeholder={category === "VENDOR_PAYMENT" ? "Optional note (e.g. Stage 1 payment)" : "Details of the payment (e.g. Chowkath purchase, Eid Bonus)"}
                   value={particular}
-                  onChange={(e) => setParticular(e.target.value)}
+                  onChange={setParticular}
                   rows={2}
                   required={category !== "VENDOR_PAYMENT"}
                 />

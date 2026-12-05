@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { ParticularsAutoCorrectInput } from "@/components/finance/particulars-autocorrect-input"
 
 export type TransferAccountOption = {
   id: string
@@ -243,14 +244,14 @@ export function InterAccountTransferDialog({
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium">Particular / Description</label>
-            <Input
+            <ParticularsAutoCorrectInput
               placeholder={
                 fromAccount && toAccount
                   ? `Transfer from ${fromAccount.name} to ${toAccount.name}`
                   : "e.g., Cash deposit to Bank"
               }
               value={particular}
-              onChange={(e) => setParticular(e.target.value)}
+              onChange={setParticular}
             />
           </div>
 
