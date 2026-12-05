@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import {
   Card,
@@ -187,6 +187,10 @@ export default function FinanceDashboard() {
   const [isTransferOpen, setIsTransferOpen] = useState(false)
   const [dbCategories, setDbCategories] = useState<Array<{ id: string; key: string; label: string; type: TransactionCategoryType; isPredefined: boolean }>>([])
   const [dbLabelMap, setDbLabelMap] = useState<Record<string, string>>({})
+  const topScrollRef = useRef<HTMLDivElement | null>(null)
+  const tableScrollRef = useRef<HTMLDivElement | null>(null)
+  const [tableScrollWidth, setTableScrollWidth] = useState(0)
+  const isSyncingScrollRef = useRef(false)
   const [balances, setBalances] = useState({ cash: 0, bank: 0, total: 0 })
   const [loading, setLoading] = useState(true)
   const [activeTxId, setActiveTxId] = useState<string | null>(null)
@@ -1745,10 +1749,51 @@ export default function FinanceDashboard() {
                   <p className="text-sm">No transactions found for this period.</p>
                 </div>
               ) : (
-                <div className="overflow-x-auto border border-border rounded-lg">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="bg-muted/50 border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="space-y-1.5">
+                  {/* Top synchronized horizontal scrollbar */}
+                  <div
+                    ref={topScrollRef}
+                    onScroll={() => {
+                      if (isSyncingScrollRef.current) return
+                      if (topScrollRef.current && tableScrollRef.current) {
+                        isSyncingScrollRef.current = true
+                        tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft
+                        requestAnimationFrame(() => {
+                          isSyncingScrollRef.current = false
+                        })
+                      }
+                    }}
+                    className="overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
+                    style={{ height: 14 }}
+                  >
+                    <div style={{ width: Math.max(tableScrollWidth, 1), height: 1 }} />
+                  </div>
+
+                  <div
+                    ref={(el) => {
+                      tableScrollRef.current = el
+                      if (el) {
+                        const nextWidth = el.scrollWidth
+                        if (nextWidth !== tableScrollWidth) {
+                          setTableScrollWidth(nextWidth)
+                        }
+                      }
+                    }}
+                    onScroll={() => {
+                      if (isSyncingScrollRef.current) return
+                      if (topScrollRef.current && tableScrollRef.current) {
+                        isSyncingScrollRef.current = true
+                        topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft
+                        requestAnimationFrame(() => {
+                          isSyncingScrollRef.current = false
+                        })
+                      }
+                    }}
+                    className="max-h-[70vh] overflow-auto border border-border rounded-lg"
+                  >
+                    <table className="w-full text-left border-collapse">
+                      <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur-sm">
+                        <tr className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         <th className="p-3">S/L</th>
                         <th className="p-3">Voucher No.</th>
                         <th className="p-3">Date</th>
@@ -1873,6 +1918,7 @@ export default function FinanceDashboard() {
                       })}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
             </CardContent>
