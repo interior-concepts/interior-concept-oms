@@ -185,6 +185,8 @@ export default function FinanceDashboard() {
   const [transactions, setTransactions] = useState<any[]>([])
   const [leads, setLeads] = useState<any[]>([])
   const [accounts, setAccounts] = useState<any[]>([])
+  const [allAccounts, setAllAccounts] = useState<any[]>([])
+  const [isAssetsModalOpen, setIsAssetsModalOpen] = useState(false)
   const [isTransferOpen, setIsTransferOpen] = useState(false)
   const [dbCategories, setDbCategories] = useState<Array<{ id: string; key: string; label: string; type: TransactionCategoryType; isPredefined: boolean }>>([])
   const [dbLabelMap, setDbLabelMap] = useState<Record<string, string>>({})
@@ -303,14 +305,19 @@ export default function FinanceDashboard() {
   }, [filterType, filterLeadId, filterCategory, filterAccountId])
 
   // Keep old name as alias for places that still call loadData (e.g. after posting)
-  const loadData = useCallback(() => loadJournalData(datePreset, customStart, customEnd), [loadJournalData, datePreset, customStart, customEnd])
+  const loadData = useCallback(() => {
+    void loadAccounts()
+    return loadJournalData(datePreset, customStart, customEnd)
+  }, [loadJournalData, datePreset, customStart, customEnd])
 
   const loadAccounts = async () => {
     try {
       const res = await fetch('/api/finance/accounts')
       const data = await res.json()
       if (data.success) {
-        const activeAccs = data.data.filter((a: any) => a.isActive)
+        const list = data.data || []
+        setAllAccounts(list)
+        const activeAccs = list.filter((a: any) => a.isActive)
         setAccounts(activeAccs)
         if (activeAccs.length > 0) {
           setAccount((prev) => (prev && prev !== "CASH" ? prev : activeAccs[0].id))
@@ -1605,48 +1612,136 @@ export default function FinanceDashboard() {
       </div>
 
       {/* STATS HEADER */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Link href="/crm/admin/finance/settings/accounts" prefetch={false}>
-          <Card className="hover:ring-2 hover:ring-indigo-500/50 transition-all cursor-pointer bg-gradient-to-br from-indigo-500/10 via-indigo-600/5 to-transparent border border-indigo-500/20 backdrop-blur-md h-full">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-indigo-400">Total Net Assets</CardTitle>
-              <DollarSign className="w-5 h-5 text-indigo-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-extrabold text-foreground">
-                {balances.total.toLocaleString("en-US")} BDT
+      {(() => {
+        const totalAssets =
+          allAccounts.length > 0
+            ? allAccounts.reduce((sum, acc) => sum + (Number(acc.balance) || 0), 0)
+            : balances.total
+        const cashAccount =
+          allAccounts.find((a) => a.name?.trim().toLowerCase() === "cash") ?? allAccounts[0]
+        const bankAccount =
+          allAccounts.find((a) => a.name?.trim().toLowerCase() === "bank") ?? allAccounts[1]
+        const cashDrawerBalance = cashAccount ? Number(cashAccount.balance) || 0 : balances.cash
+        const bankAccountBalance = bankAccount ? Number(bankAccount.balance) || 0 : balances.bank
+
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card
+              role="button"
+              tabIndex={0}
+              onClick={() => setIsAssetsModalOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault()
+                  setIsAssetsModalOpen(true)
+                }
+              }}
+              className="hover:ring-2 hover:ring-indigo-500/50 transition-all cursor-pointer bg-gradient-to-br from-indigo-500/10 via-indigo-600/5 to-transparent border border-indigo-500/20 backdrop-blur-md h-full"
+            >
+              <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-sm font-medium text-indigo-400">Total Assets</CardTitle>
+                <DollarSign className="w-5 h-5 text-indigo-400" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-extrabold text-foreground">
+                  {totalAssets.toLocaleString("en-US")} BDT
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  All {allAccounts.length || ""} accounts combined. Click to view breakdown.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-emerald-500/10 via-emerald-600/5 to-transparent border border-emerald-500/20 backdrop-blur-md">
+              <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-sm font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
+                <Building className="w-5 h-5 text-emerald-400" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-extrabold text-foreground">
+                  {cashDrawerBalance.toLocaleString("en-US")} BDT
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {cashAccount ? `${cashAccount.name} account balance` : "Ready cash available in office vault"}
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-sky-500/10 via-sky-600/5 to-transparent border border-sky-500/20 backdrop-blur-md">
+              <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-sm font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
+                <Building className="w-5 h-5 text-sky-400" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-extrabold text-foreground">
+                  {bankAccountBalance.toLocaleString("en-US")} BDT
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {bankAccount ? `${bankAccount.name} account balance` : "Bank account balance"}
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        )
+      })()}
+
+      {/* TOTAL ASSETS ACCOUNT BREAKDOWN DIALOG */}
+      <Dialog open={isAssetsModalOpen} onOpenChange={setIsAssetsModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-indigo-400" />
+              Total Assets Breakdown
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            {allAccounts.length === 0 ? (
+              <p className="text-sm text-muted-foreground py-4 text-center">No accounts found.</p>
+            ) : (
+              <div className="divide-y divide-border rounded-lg border border-border overflow-hidden">
+                {allAccounts.map((acc) => {
+                  const bal = Number(acc.balance) || 0
+                  return (
+                    <div
+                      key={acc.id}
+                      className="flex items-center justify-between px-4 py-3 bg-card hover:bg-muted/40 transition-colors"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-medium text-sm truncate">{acc.name}</span>
+                        {!acc.isActive && (
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-muted-foreground">
+                            Disabled
+                          </Badge>
+                        )}
+                      </div>
+                      <span
+                        className={`font-semibold text-sm tabular-nums ${
+                          bal < 0 ? "text-rose-500" : "text-foreground"
+                        }`}
+                      >
+                        ৳{bal.toLocaleString("en-US")}
+                      </span>
+                    </div>
+                  )
+                })}
+                <div className="flex items-center justify-between px-4 py-3 bg-muted/60 font-bold">
+                  <span className="text-sm">Total Assets</span>
+                  <span className="text-sm text-indigo-400 tabular-nums">
+                    ৳{allAccounts.reduce((sum, acc) => sum + (Number(acc.balance) || 0), 0).toLocaleString("en-US")}
+                  </span>
+                </div>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Consolidated Cash & Bank valuation. Click to view all accounts.</p>
-            </CardContent>
-          </Card>
-        </Link>
-
-        <Card className="bg-gradient-to-br from-emerald-500/10 via-emerald-600/5 to-transparent border border-emerald-500/20 backdrop-blur-md">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
-            <Building className="w-5 h-5 text-emerald-400" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-extrabold text-foreground">
-              {balances.cash.toLocaleString("en-US")} BDT
+            )}
+            <div className="flex justify-end pt-1">
+              <Link href="/crm/admin/finance/settings/accounts" prefetch={false}>
+                <Button type="button" variant="outline" size="sm">
+                  Manage Accounts
+                </Button>
+              </Link>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Ready cash available in office vault</p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-gradient-to-br from-sky-500/10 via-sky-600/5 to-transparent border border-sky-500/20 backdrop-blur-md">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
-            <Building className="w-5 h-5 text-sky-400" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-extrabold text-foreground">
-              {balances.bank.toLocaleString("en-US")} BDT
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">Eastern Bank & other bank reserves</p>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* TABS MODULE */}
       <Tabs defaultValue="ledger" className="space-y-6">
