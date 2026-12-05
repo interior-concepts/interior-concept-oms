@@ -462,7 +462,8 @@ export const ModelName = {
   QuotationWorkActivityLog: 'QuotationWorkActivityLog',
   AdvanceAccount: 'AdvanceAccount',
   AdvanceStaffMember: 'AdvanceStaffMember',
-  AdvanceTransaction: 'AdvanceTransaction'
+  AdvanceTransaction: 'AdvanceTransaction',
+  InterAccountTransfer: 'InterAccountTransfer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -478,7 +479,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceStaffMember" | "advanceTransaction"
+    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceStaffMember" | "advanceTransaction" | "interAccountTransfer"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6328,6 +6329,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InterAccountTransfer: {
+      payload: Prisma.$InterAccountTransferPayload<ExtArgs>
+      fields: Prisma.InterAccountTransferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InterAccountTransferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InterAccountTransferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        findFirst: {
+          args: Prisma.InterAccountTransferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InterAccountTransferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        findMany: {
+          args: Prisma.InterAccountTransferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>[]
+        }
+        create: {
+          args: Prisma.InterAccountTransferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        createMany: {
+          args: Prisma.InterAccountTransferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InterAccountTransferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>[]
+        }
+        delete: {
+          args: Prisma.InterAccountTransferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        update: {
+          args: Prisma.InterAccountTransferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        deleteMany: {
+          args: Prisma.InterAccountTransferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InterAccountTransferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InterAccountTransferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>[]
+        }
+        upsert: {
+          args: Prisma.InterAccountTransferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterAccountTransferPayload>
+        }
+        aggregate: {
+          args: Prisma.InterAccountTransferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInterAccountTransfer>
+        }
+        groupBy: {
+          args: Prisma.InterAccountTransferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterAccountTransferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InterAccountTransferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterAccountTransferCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7659,6 +7734,26 @@ export const AdvanceTransactionScalarFieldEnum = {
 export type AdvanceTransactionScalarFieldEnum = (typeof AdvanceTransactionScalarFieldEnum)[keyof typeof AdvanceTransactionScalarFieldEnum]
 
 
+export const InterAccountTransferScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  amount: 'amount',
+  fromAccountId: 'fromAccountId',
+  toAccountId: 'toAccountId',
+  particular: 'particular',
+  voucherNo: 'voucherNo',
+  note: 'note',
+  imageUrl: 'imageUrl',
+  outflowTransactionId: 'outflowTransactionId',
+  inflowTransactionId: 'inflowTransactionId',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterAccountTransferScalarFieldEnum = (typeof InterAccountTransferScalarFieldEnum)[keyof typeof InterAccountTransferScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8495,6 +8590,7 @@ export type GlobalOmitConfig = {
   advanceAccount?: Prisma.AdvanceAccountOmit
   advanceStaffMember?: Prisma.AdvanceStaffMemberOmit
   advanceTransaction?: Prisma.AdvanceTransactionOmit
+  interAccountTransfer?: Prisma.InterAccountTransferOmit
 }
 
 /* Types for Logging */

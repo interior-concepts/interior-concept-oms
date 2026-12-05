@@ -55,6 +55,7 @@ export async function GET(request: NextRequest) {
       let totalInflow = 0
 
       transactions.forEach((tx) => {
+        if (tx.category === "INTER_ACCOUNT_TRANSFER") return
         if (tx.type === "INFLOW") {
           totalInflow += tx.amount
         } else {

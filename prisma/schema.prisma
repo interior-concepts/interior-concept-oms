@@ -216,6 +216,7 @@ model User {
   advanceAccount                 AdvanceAccount?            @relation("AdvanceAccountOwner")
   advanceTransactions            AdvanceTransaction[]       @relation("AdvanceTransactionUser")
   advanceTransactionsRecorded    AdvanceTransaction[]       @relation("AdvanceTransactionRecorder")
+  interAccountTransfersRecorded  InterAccountTransfer[]     @relation("InterAccountTransferRecorder")
 }
 
 model DeviceToken {
@@ -824,6 +825,8 @@ model FinanceAccount {
   transactions Transaction[]
   procurementWalletTransactions ProcurementWalletTransaction[]
   advanceTransactions AdvanceTransaction[]
+  transfersFrom       InterAccountTransfer[] @relation("TransferFromAccount")
+  transfersTo         InterAccountTransfer[] @relation("TransferToAccount")
 }
 
 model Transaction {
@@ -849,6 +852,8 @@ model Transaction {
   vendorPayment    VendorPayment?
   stockMovements   StockMovement[]
   advanceTransaction AdvanceTransaction?
+  transferOutflow    InterAccountTransfer? @relation("TransferOutflowTx")
+  transferInflow     InterAccountTransfer? @relation("TransferInflowTx")
 
   @@index([leadId])
   @@index([visitId])
@@ -1997,4 +2002,31 @@ model AdvanceTransaction {
   @@index([type])
   @@index([date])
   @@index([financeAccountId])
+}
+
+model InterAccountTransfer {
+  id                   String         @id @default(cuid())
+  date                 DateTime       @default(now())
+  amount               Float
+  fromAccountId        String
+  fromAccount          FinanceAccount @relation("TransferFromAccount", fields: [fromAccountId], references: [id], onDelete: Restrict)
+  toAccountId          String
+  toAccount            FinanceAccount @relation("TransferToAccount", fields: [toAccountId], references: [id], onDelete: Restrict)
+  particular           String
+  voucherNo            String?        @unique
+  note                 String?
+  imageUrl             String?
+  outflowTransactionId String         @unique
+  outflowTransaction   Transaction    @relation("TransferOutflowTx", fields: [outflowTransactionId], references: [id], onDelete: Cascade)
+  inflowTransactionId  String         @unique
+  inflowTransaction    Transaction    @relation("TransferInflowTx", fields: [inflowTransactionId], references: [id], onDelete: Cascade)
+  recordedById         String
+  recordedBy           User           @relation("InterAccountTransferRecorder", fields: [recordedById], references: [id])
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([date])
+  @@index([fromAccountId])
+  @@index([toAccountId])
+  @@index([recordedById])
 }

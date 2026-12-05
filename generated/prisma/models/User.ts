@@ -289,6 +289,7 @@ export type UserWhereInput = {
   advanceAccount?: Prisma.XOR<Prisma.AdvanceAccountNullableScalarRelationFilter, Prisma.AdvanceAccountWhereInput> | null
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionListRelationFilter
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -362,6 +363,7 @@ export type UserOrderByWithRelationInput = {
   advanceAccount?: Prisma.AdvanceAccountOrderByWithRelationInput
   advanceTransactions?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -438,6 +440,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   advanceAccount?: Prisma.XOR<Prisma.AdvanceAccountNullableScalarRelationFilter, Prisma.AdvanceAccountWhereInput> | null
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionListRelationFilter
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferListRelationFilter
 }, "id" | "email" | "clerkUserId">
 
 export type UserOrderByWithAggregationInput = {
@@ -544,6 +547,7 @@ export type UserCreateInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -616,6 +620,7 @@ export type UserUncheckedCreateInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUpdateInput = {
@@ -688,6 +693,7 @@ export type UserUpdateInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -760,6 +766,7 @@ export type UserUncheckedUpdateInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1755,6 +1762,20 @@ export type UserUpdateOneRequiredWithoutAdvanceTransactionsRecordedNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdvanceTransactionsRecordedInput, Prisma.UserUpdateWithoutAdvanceTransactionsRecordedInput>, Prisma.UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput>
 }
 
+export type UserCreateNestedOneWithoutInterAccountTransfersRecordedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInterAccountTransfersRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutInterAccountTransfersRecordedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInterAccountTransfersRecordedInput
+  upsert?: Prisma.UserUpsertWithoutInterAccountTransfersRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInterAccountTransfersRecordedInput, Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput>, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+}
+
 export type UserCreateWithoutLeadsInput = {
   id?: string
   fullName: string
@@ -1824,6 +1845,7 @@ export type UserCreateWithoutLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadsInput = {
@@ -1895,6 +1917,7 @@ export type UserUncheckedCreateWithoutLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadsInput = {
@@ -1971,6 +1994,7 @@ export type UserCreateWithoutPrimaryOwnedLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
@@ -2042,6 +2066,7 @@ export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPrimaryOwnedLeadsInput = {
@@ -2129,6 +2154,7 @@ export type UserUpdateWithoutLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadsInput = {
@@ -2200,6 +2226,7 @@ export type UserUncheckedUpdateWithoutLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutPrimaryOwnedLeadsInput = {
@@ -2282,6 +2309,7 @@ export type UserUpdateWithoutPrimaryOwnedLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
@@ -2353,6 +2381,7 @@ export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutLeadAssignmentsInput = {
@@ -2424,6 +2453,7 @@ export type UserCreateWithoutLeadAssignmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
@@ -2495,6 +2525,7 @@ export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignmentsInput = {
@@ -2582,6 +2613,7 @@ export type UserUpdateWithoutLeadAssignmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
@@ -2653,6 +2685,7 @@ export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutStatusChangesInput = {
@@ -2724,6 +2757,7 @@ export type UserCreateWithoutStatusChangesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutStatusChangesInput = {
@@ -2795,6 +2829,7 @@ export type UserUncheckedCreateWithoutStatusChangesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutStatusChangesInput = {
@@ -2882,6 +2917,7 @@ export type UserUpdateWithoutStatusChangesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStatusChangesInput = {
@@ -2953,6 +2989,7 @@ export type UserUncheckedUpdateWithoutStatusChangesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutActivitiesInput = {
@@ -3024,6 +3061,7 @@ export type UserCreateWithoutActivitiesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutActivitiesInput = {
@@ -3095,6 +3133,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutActivitiesInput = {
@@ -3182,6 +3221,7 @@ export type UserUpdateWithoutActivitiesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivitiesInput = {
@@ -3253,6 +3293,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFollowUpsInput = {
@@ -3324,6 +3365,7 @@ export type UserCreateWithoutFollowUpsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFollowUpsInput = {
@@ -3395,6 +3437,7 @@ export type UserUncheckedCreateWithoutFollowUpsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFollowUpsInput = {
@@ -3482,6 +3525,7 @@ export type UserUpdateWithoutFollowUpsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFollowUpsInput = {
@@ -3553,6 +3597,7 @@ export type UserUncheckedUpdateWithoutFollowUpsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutNotesInput = {
@@ -3624,6 +3669,7 @@ export type UserCreateWithoutNotesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutNotesInput = {
@@ -3695,6 +3741,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutNotesInput = {
@@ -3782,6 +3829,7 @@ export type UserUpdateWithoutNotesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotesInput = {
@@ -3853,6 +3901,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutApprovedUsersInput = {
@@ -3924,6 +3973,7 @@ export type UserCreateWithoutApprovedUsersInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedUsersInput = {
@@ -3995,6 +4045,7 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedUsersInput = {
@@ -4071,6 +4122,7 @@ export type UserCreateWithoutApprovedByInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedByInput = {
@@ -4142,6 +4194,7 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedByInput = {
@@ -4234,6 +4287,7 @@ export type UserUpdateWithoutApprovedUsersInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedUsersInput = {
@@ -4305,6 +4359,7 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutApprovedByInput = {
@@ -4409,6 +4464,7 @@ export type UserCreateWithoutDeviceTokensInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDeviceTokensInput = {
@@ -4480,6 +4536,7 @@ export type UserUncheckedCreateWithoutDeviceTokensInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDeviceTokensInput = {
@@ -4567,6 +4624,7 @@ export type UserUpdateWithoutDeviceTokensInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeviceTokensInput = {
@@ -4638,6 +4696,7 @@ export type UserUncheckedUpdateWithoutDeviceTokensInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAgreementValueLogsInput = {
@@ -4709,6 +4768,7 @@ export type UserCreateWithoutAgreementValueLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
@@ -4780,6 +4840,7 @@ export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAgreementValueLogsInput = {
@@ -4867,6 +4928,7 @@ export type UserUpdateWithoutAgreementValueLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
@@ -4938,6 +5000,7 @@ export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPhaseTasksAssignedInput = {
@@ -5009,6 +5072,7 @@ export type UserCreateWithoutPhaseTasksAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
@@ -5080,6 +5144,7 @@ export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseTasksAssignedInput = {
@@ -5156,6 +5221,7 @@ export type UserCreateWithoutPhaseTasksCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
@@ -5227,6 +5293,7 @@ export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseTasksCreatedInput = {
@@ -5314,6 +5381,7 @@ export type UserUpdateWithoutPhaseTasksAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
@@ -5385,6 +5453,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutPhaseTasksCreatedInput = {
@@ -5467,6 +5536,7 @@ export type UserUpdateWithoutPhaseTasksCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
@@ -5538,6 +5608,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutJrArchitectRequestsInput = {
@@ -5609,6 +5680,7 @@ export type UserCreateWithoutJrArchitectRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
@@ -5680,6 +5752,7 @@ export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectRequestsInput = {
@@ -5756,6 +5829,7 @@ export type UserCreateWithoutJrArchitectReviewedRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
@@ -5827,6 +5901,7 @@ export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectReviewedRequestsInput = {
@@ -5914,6 +5989,7 @@ export type UserUpdateWithoutJrArchitectRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
@@ -5985,6 +6061,7 @@ export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutJrArchitectReviewedRequestsInput = {
@@ -6067,6 +6144,7 @@ export type UserUpdateWithoutJrArchitectReviewedRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
@@ -6138,6 +6216,7 @@ export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPhaseReviewsInput = {
@@ -6209,6 +6288,7 @@ export type UserCreateWithoutPhaseReviewsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseReviewsInput = {
@@ -6280,6 +6360,7 @@ export type UserUncheckedCreateWithoutPhaseReviewsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseReviewsInput = {
@@ -6367,6 +6448,7 @@ export type UserUpdateWithoutPhaseReviewsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
@@ -6438,6 +6520,7 @@ export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutMeetingEventsCreatedInput = {
@@ -6509,6 +6592,7 @@ export type UserCreateWithoutMeetingEventsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
@@ -6580,6 +6664,7 @@ export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutMeetingEventsCreatedInput = {
@@ -6667,6 +6752,7 @@ export type UserUpdateWithoutMeetingEventsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
@@ -6738,6 +6824,7 @@ export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCadWorkSubmissionsInput = {
@@ -6809,6 +6896,7 @@ export type UserCreateWithoutCadWorkSubmissionsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
@@ -6880,6 +6968,7 @@ export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCadWorkSubmissionsInput = {
@@ -6967,6 +7056,7 @@ export type UserUpdateWithoutCadWorkSubmissionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
@@ -7038,6 +7128,7 @@ export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutQuotationDraftsCreatedInput = {
@@ -7109,6 +7200,7 @@ export type UserCreateWithoutQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
@@ -7180,6 +7272,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDraftsCreatedInput = {
@@ -7256,6 +7349,7 @@ export type UserCreateWithoutQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
@@ -7327,6 +7421,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDraftsUpdatedInput = {
@@ -7414,6 +7509,7 @@ export type UserUpdateWithoutQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
@@ -7485,6 +7581,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutQuotationDraftsUpdatedInput = {
@@ -7567,6 +7664,7 @@ export type UserUpdateWithoutQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
@@ -7638,6 +7736,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7709,6 +7808,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7780,6 +7880,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7856,6 +7957,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -7927,6 +8029,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8014,6 +8117,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -8085,6 +8189,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8167,6 +8272,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8238,6 +8344,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8309,6 +8416,7 @@ export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8380,6 +8488,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8456,6 +8565,7 @@ export type UserCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8527,6 +8637,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8614,6 +8725,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8685,6 +8797,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8767,6 +8880,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8838,6 +8952,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
@@ -8909,6 +9024,7 @@ export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
@@ -8980,6 +9096,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPartialQuotationDraftsCreatedInput = {
@@ -9056,6 +9173,7 @@ export type UserCreateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9127,6 +9245,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9214,6 +9333,7 @@ export type UserUpdateWithoutPartialQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
@@ -9285,6 +9405,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9367,6 +9488,7 @@ export type UserUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9438,6 +9560,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutVisitsAssignedInput = {
@@ -9509,6 +9632,7 @@ export type UserCreateWithoutVisitsAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitsAssignedInput = {
@@ -9580,6 +9704,7 @@ export type UserUncheckedCreateWithoutVisitsAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitsAssignedInput = {
@@ -9656,6 +9781,7 @@ export type UserCreateWithoutVisitsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitsCreatedInput = {
@@ -9727,6 +9853,7 @@ export type UserUncheckedCreateWithoutVisitsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitsCreatedInput = {
@@ -9814,6 +9941,7 @@ export type UserUpdateWithoutVisitsAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
@@ -9885,6 +10013,7 @@ export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutVisitsCreatedInput = {
@@ -9967,6 +10096,7 @@ export type UserUpdateWithoutVisitsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
@@ -10038,6 +10168,7 @@ export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutVisitUpdateRequestsInput = {
@@ -10109,6 +10240,7 @@ export type UserCreateWithoutVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
@@ -10180,6 +10312,7 @@ export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitUpdateRequestsInput = {
@@ -10256,6 +10389,7 @@ export type UserCreateWithoutResolvedVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
@@ -10327,6 +10461,7 @@ export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutResolvedVisitUpdateRequestsInput = {
@@ -10414,6 +10549,7 @@ export type UserUpdateWithoutVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
@@ -10485,6 +10621,7 @@ export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutResolvedVisitUpdateRequestsInput = {
@@ -10567,6 +10704,7 @@ export type UserUpdateWithoutResolvedVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
@@ -10638,6 +10776,7 @@ export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutSupportVisitsAssignedByInput = {
@@ -10709,6 +10848,7 @@ export type UserCreateWithoutSupportVisitsAssignedByInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
@@ -10780,6 +10920,7 @@ export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitsAssignedByInput = {
@@ -10856,6 +10997,7 @@ export type UserCreateWithoutSupportVisitsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitsInput = {
@@ -10927,6 +11069,7 @@ export type UserUncheckedCreateWithoutSupportVisitsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitsInput = {
@@ -11014,6 +11157,7 @@ export type UserUpdateWithoutSupportVisitsAssignedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
@@ -11085,6 +11229,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutSupportVisitsInput = {
@@ -11167,6 +11312,7 @@ export type UserUpdateWithoutSupportVisitsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitsInput = {
@@ -11238,6 +11384,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutSupportVisitResultsInput = {
@@ -11309,6 +11456,7 @@ export type UserCreateWithoutSupportVisitResultsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
@@ -11380,6 +11528,7 @@ export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitResultsInput = {
@@ -11467,6 +11616,7 @@ export type UserUpdateWithoutSupportVisitResultsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
@@ -11538,6 +11688,7 @@ export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutSignupNotificationsInput = {
@@ -11609,6 +11760,7 @@ export type UserCreateWithoutSignupNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutSignupNotificationsInput = {
@@ -11680,6 +11832,7 @@ export type UserUncheckedCreateWithoutSignupNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutSignupNotificationsInput = {
@@ -11756,6 +11909,7 @@ export type UserCreateWithoutNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -11827,6 +11981,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -11914,6 +12069,7 @@ export type UserUpdateWithoutSignupNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
@@ -11985,6 +12141,7 @@ export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutNotificationsInput = {
@@ -12067,6 +12224,7 @@ export type UserUpdateWithoutNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -12138,6 +12296,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutUserRolesInput = {
@@ -12209,6 +12368,7 @@ export type UserCreateWithoutUserRolesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -12280,6 +12440,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -12367,6 +12528,7 @@ export type UserUpdateWithoutUserRolesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -12438,6 +12600,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutUserDepartmentsInput = {
@@ -12509,6 +12672,7 @@ export type UserCreateWithoutUserDepartmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutUserDepartmentsInput = {
@@ -12580,6 +12744,7 @@ export type UserUncheckedCreateWithoutUserDepartmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutUserDepartmentsInput = {
@@ -12667,6 +12832,7 @@ export type UserUpdateWithoutUserDepartmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
@@ -12738,6 +12904,7 @@ export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutTransactionsCollectedInput = {
@@ -12809,6 +12976,7 @@ export type UserCreateWithoutTransactionsCollectedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
@@ -12880,6 +13048,7 @@ export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsCollectedInput = {
@@ -12956,6 +13125,7 @@ export type UserCreateWithoutTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
@@ -13027,6 +13197,7 @@ export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsRecordedInput = {
@@ -13114,6 +13285,7 @@ export type UserUpdateWithoutTransactionsCollectedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
@@ -13185,6 +13357,7 @@ export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutTransactionsRecordedInput = {
@@ -13267,6 +13440,7 @@ export type UserUpdateWithoutTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
@@ -13338,6 +13512,7 @@ export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutConveyanceRequestsInput = {
@@ -13409,6 +13584,7 @@ export type UserCreateWithoutConveyanceRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
@@ -13480,6 +13656,7 @@ export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutConveyanceRequestsInput = {
@@ -13556,6 +13733,7 @@ export type UserCreateWithoutConveyanceReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
@@ -13627,6 +13805,7 @@ export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutConveyanceReviewedInput = {
@@ -13714,6 +13893,7 @@ export type UserUpdateWithoutConveyanceRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
@@ -13785,6 +13965,7 @@ export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutConveyanceReviewedInput = {
@@ -13867,6 +14048,7 @@ export type UserUpdateWithoutConveyanceReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
@@ -13938,6 +14120,7 @@ export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutJrArchitectPerformancesInput = {
@@ -14009,6 +14192,7 @@ export type UserCreateWithoutJrArchitectPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
@@ -14080,6 +14264,7 @@ export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectPerformancesInput = {
@@ -14167,6 +14352,7 @@ export type UserUpdateWithoutJrArchitectPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
@@ -14238,6 +14424,7 @@ export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutQuotationPerformancesInput = {
@@ -14309,6 +14496,7 @@ export type UserCreateWithoutQuotationPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
@@ -14380,6 +14568,7 @@ export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationPerformancesInput = {
@@ -14467,6 +14656,7 @@ export type UserUpdateWithoutQuotationPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
@@ -14538,6 +14728,7 @@ export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
@@ -14609,6 +14800,7 @@ export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
@@ -14680,6 +14872,7 @@ export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitMonthlyAssessmentsInput = {
@@ -14767,6 +14960,7 @@ export type UserUpdateWithoutVisitMonthlyAssessmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
@@ -14838,6 +15032,7 @@ export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -14909,6 +15104,7 @@ export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -14980,6 +15176,7 @@ export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15067,6 +15264,7 @@ export type UserUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15138,6 +15336,7 @@ export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutStockMovementsInput = {
@@ -15209,6 +15408,7 @@ export type UserCreateWithoutStockMovementsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -15280,6 +15480,7 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -15356,6 +15557,7 @@ export type UserCreateWithoutStockReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutStockReceivedInput = {
@@ -15427,6 +15629,7 @@ export type UserUncheckedCreateWithoutStockReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutStockReceivedInput = {
@@ -15514,6 +15717,7 @@ export type UserUpdateWithoutStockMovementsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -15585,6 +15789,7 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutStockReceivedInput = {
@@ -15667,6 +15872,7 @@ export type UserUpdateWithoutStockReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockReceivedInput = {
@@ -15738,6 +15944,7 @@ export type UserUncheckedUpdateWithoutStockReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
@@ -15809,6 +16016,7 @@ export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
@@ -15880,6 +16088,7 @@ export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutMaterialRequisitionsCreatedInput = {
@@ -15967,6 +16176,7 @@ export type UserUpdateWithoutMaterialRequisitionsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
@@ -16038,6 +16248,7 @@ export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16109,6 +16320,7 @@ export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16180,6 +16392,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionAmendmentsRequestedInput = {
@@ -16256,6 +16469,7 @@ export type UserCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16327,6 +16541,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16414,6 +16629,7 @@ export type UserUpdateWithoutRequisitionAmendmentsRequestedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16485,6 +16701,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16567,6 +16784,7 @@ export type UserUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16638,6 +16856,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutProcurementWalletInput = {
@@ -16709,6 +16928,7 @@ export type UserCreateWithoutProcurementWalletInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletInput = {
@@ -16780,6 +17000,7 @@ export type UserUncheckedCreateWithoutProcurementWalletInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletInput = {
@@ -16867,6 +17088,7 @@ export type UserUpdateWithoutProcurementWalletInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletInput = {
@@ -16938,6 +17160,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
@@ -17009,6 +17232,7 @@ export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
@@ -17080,6 +17304,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletTxSubmittedInput = {
@@ -17156,6 +17381,7 @@ export type UserCreateWithoutProcurementWalletTxReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
@@ -17227,6 +17453,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletTxReviewedInput = {
@@ -17314,6 +17541,7 @@ export type UserUpdateWithoutProcurementWalletTxSubmittedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
@@ -17385,6 +17613,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutProcurementWalletTxReviewedInput = {
@@ -17467,6 +17696,7 @@ export type UserUpdateWithoutProcurementWalletTxReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
@@ -17538,6 +17768,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutSiteDeliveriesReceivedInput = {
@@ -17609,6 +17840,7 @@ export type UserCreateWithoutSiteDeliveriesReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
@@ -17680,6 +17912,7 @@ export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutSiteDeliveriesReceivedInput = {
@@ -17767,6 +18000,7 @@ export type UserUpdateWithoutSiteDeliveriesReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
@@ -17838,6 +18072,7 @@ export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutQuotationDailyWorkReportsInput = {
@@ -17909,6 +18144,7 @@ export type UserCreateWithoutQuotationDailyWorkReportsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
@@ -17980,6 +18216,7 @@ export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDailyWorkReportsInput = {
@@ -18067,6 +18304,7 @@ export type UserUpdateWithoutQuotationDailyWorkReportsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
@@ -18138,6 +18376,7 @@ export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutQuotationWorkActivityLogsInput = {
@@ -18209,6 +18448,7 @@ export type UserCreateWithoutQuotationWorkActivityLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
@@ -18280,6 +18520,7 @@ export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationWorkActivityLogsInput = {
@@ -18367,6 +18608,7 @@ export type UserUpdateWithoutQuotationWorkActivityLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
@@ -18438,6 +18680,7 @@ export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAdvanceAccountInput = {
@@ -18509,6 +18752,7 @@ export type UserCreateWithoutAdvanceAccountInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceAccountInput = {
@@ -18580,6 +18824,7 @@ export type UserUncheckedCreateWithoutAdvanceAccountInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceAccountInput = {
@@ -18667,6 +18912,7 @@ export type UserUpdateWithoutAdvanceAccountInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
@@ -18738,6 +18984,7 @@ export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAdvanceTransactionsInput = {
@@ -18809,6 +19056,7 @@ export type UserCreateWithoutAdvanceTransactionsInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
@@ -18880,6 +19128,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceTransactionsInput = {
@@ -18956,6 +19205,7 @@ export type UserCreateWithoutAdvanceTransactionsRecordedInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
@@ -19027,6 +19277,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceTransactionsRecordedInput = {
@@ -19114,6 +19365,7 @@ export type UserUpdateWithoutAdvanceTransactionsInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
@@ -19185,6 +19437,7 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutAdvanceTransactionsRecordedInput = {
@@ -19267,6 +19520,7 @@ export type UserUpdateWithoutAdvanceTransactionsRecordedInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
@@ -19338,6 +19592,311 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
   siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutInterAccountTransfersRecordedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionCreateNestedManyWithoutRecordedByInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutInterAccountTransfersRecordedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionUncheckedCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitUncheckedCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitUncheckedCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutInterAccountTransfersRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+}
+
+export type UserUpsertWithoutInterAccountTransfersRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInterAccountTransfersRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+}
+
+export type UserUpdateWithoutInterAccountTransfersRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyApprovedByInput = {
@@ -19422,6 +19981,7 @@ export type UserUpdateWithoutApprovedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedByInput = {
@@ -19493,6 +20053,7 @@ export type UserUncheckedUpdateWithoutApprovedByInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutApprovedByInput = {
@@ -19570,6 +20131,7 @@ export type UserCountOutputType = {
   siteDeliveriesReceived: number
   advanceTransactions: number
   advanceTransactionsRecorded: number
+  interAccountTransfersRecorded: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -19629,6 +20191,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   siteDeliveriesReceived?: boolean | UserCountOutputTypeCountSiteDeliveriesReceivedArgs
   advanceTransactions?: boolean | UserCountOutputTypeCountAdvanceTransactionsArgs
   advanceTransactionsRecorded?: boolean | UserCountOutputTypeCountAdvanceTransactionsRecordedArgs
+  interAccountTransfersRecorded?: boolean | UserCountOutputTypeCountInterAccountTransfersRecordedArgs
 }
 
 /**
@@ -20033,6 +20596,13 @@ export type UserCountOutputTypeCountAdvanceTransactionsRecordedArgs<ExtArgs exte
   where?: Prisma.AdvanceTransactionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInterAccountTransfersRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InterAccountTransferWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -20105,6 +20675,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   advanceAccount?: boolean | Prisma.User$advanceAccountArgs<ExtArgs>
   advanceTransactions?: boolean | Prisma.User$advanceTransactionsArgs<ExtArgs>
   advanceTransactionsRecorded?: boolean | Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>
+  interAccountTransfersRecorded?: boolean | Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -20213,6 +20784,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   advanceAccount?: boolean | Prisma.User$advanceAccountArgs<ExtArgs>
   advanceTransactions?: boolean | Prisma.User$advanceTransactionsArgs<ExtArgs>
   advanceTransactionsRecorded?: boolean | Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>
+  interAccountTransfersRecorded?: boolean | Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -20284,6 +20856,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     advanceAccount: Prisma.$AdvanceAccountPayload<ExtArgs> | null
     advanceTransactions: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
     advanceTransactionsRecorded: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
+    interAccountTransfersRecorded: Prisma.$InterAccountTransferPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -20750,6 +21323,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   advanceAccount<T extends Prisma.User$advanceAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$advanceAccountArgs<ExtArgs>>): Prisma.Prisma__AdvanceAccountClient<runtime.Types.Result.GetResult<Prisma.$AdvanceAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   advanceTransactions<T extends Prisma.User$advanceTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$advanceTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   advanceTransactionsRecorded<T extends Prisma.User$advanceTransactionsRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  interAccountTransfersRecorded<T extends Prisma.User$interAccountTransfersRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterAccountTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22584,6 +23158,30 @@ export type User$advanceTransactionsRecordedArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.AdvanceTransactionScalarFieldEnum | Prisma.AdvanceTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.interAccountTransfersRecorded
+ */
+export type User$interAccountTransfersRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InterAccountTransfer
+   */
+  select?: Prisma.InterAccountTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InterAccountTransfer
+   */
+  omit?: Prisma.InterAccountTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterAccountTransferInclude<ExtArgs> | null
+  where?: Prisma.InterAccountTransferWhereInput
+  orderBy?: Prisma.InterAccountTransferOrderByWithRelationInput | Prisma.InterAccountTransferOrderByWithRelationInput[]
+  cursor?: Prisma.InterAccountTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InterAccountTransferScalarFieldEnum | Prisma.InterAccountTransferScalarFieldEnum[]
 }
 
 /**

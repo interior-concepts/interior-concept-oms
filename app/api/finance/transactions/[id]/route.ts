@@ -16,6 +16,23 @@ async function getDbUser() {
   })
 }
 
+async function isInterAccountTransferTx(id: string) {
+  const existing = await prisma.transaction.findUnique({
+    where: { id },
+    select: {
+      category: true,
+      transferOutflow: { select: { id: true } },
+      transferInflow: { select: { id: true } },
+    },
+  })
+  return Boolean(
+    existing &&
+      (existing.category === "INTER_ACCOUNT_TRANSFER" ||
+        existing.transferOutflow ||
+        existing.transferInflow)
+  )
+}
+
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -29,6 +46,13 @@ export async function PATCH(
     const { id } = await params
     if (!id) {
       return NextResponse.json({ success: false, error: "Missing transaction ID" }, { status: 400 })
+    }
+
+    if (await isInterAccountTransferTx(id)) {
+      return NextResponse.json(
+        { success: false, error: "Inter-account transfer entries cannot be edited individually. Delete and recreate the transfer in Inter-Account Transfers." },
+        { status: 400 }
+      )
     }
 
     const body = await request.json()
@@ -90,6 +114,13 @@ export async function DELETE(
     const { id } = await params
     if (!id) {
       return NextResponse.json({ success: false, error: "Missing transaction ID" }, { status: 400 })
+    }
+
+    if (await isInterAccountTransferTx(id)) {
+      return NextResponse.json(
+        { success: false, error: "Inter-account transfer entries must be deleted from Inter-Account Transfers so both accounts stay in sync." },
+        { status: 400 }
+      )
     }
 
     await prisma.transaction.delete({

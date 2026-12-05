@@ -129,7 +129,8 @@ export const ModelName = {
   QuotationWorkActivityLog: 'QuotationWorkActivityLog',
   AdvanceAccount: 'AdvanceAccount',
   AdvanceStaffMember: 'AdvanceStaffMember',
-  AdvanceTransaction: 'AdvanceTransaction'
+  AdvanceTransaction: 'AdvanceTransaction',
+  InterAccountTransfer: 'InterAccountTransfer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1438,6 +1439,26 @@ export const AdvanceTransactionScalarFieldEnum = {
 } as const
 
 export type AdvanceTransactionScalarFieldEnum = (typeof AdvanceTransactionScalarFieldEnum)[keyof typeof AdvanceTransactionScalarFieldEnum]
+
+
+export const InterAccountTransferScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  amount: 'amount',
+  fromAccountId: 'fromAccountId',
+  toAccountId: 'toAccountId',
+  particular: 'particular',
+  voucherNo: 'voucherNo',
+  note: 'note',
+  imageUrl: 'imageUrl',
+  outflowTransactionId: 'outflowTransactionId',
+  inflowTransactionId: 'inflowTransactionId',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InterAccountTransferScalarFieldEnum = (typeof InterAccountTransferScalarFieldEnum)[keyof typeof InterAccountTransferScalarFieldEnum]
 
 
 export const SortOrder = {

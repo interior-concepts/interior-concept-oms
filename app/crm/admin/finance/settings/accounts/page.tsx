@@ -75,6 +75,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   CONSULTANCY_FEE: "Consultancy Fee", BANK_INTEREST: "Bank Interest",
   OTHER_INCOME: "Other Income", OTHERS: "Other Expenses",
   OPENING_BALANCE: "Opening Balance",
+  INTER_ACCOUNT_TRANSFER: "Inter-Account Transfer",
 }
 
 function getDefaultMonth() {

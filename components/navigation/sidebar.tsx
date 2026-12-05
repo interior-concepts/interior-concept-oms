@@ -25,6 +25,7 @@ import {
   Wallet,
   Receipt,
   HandCoins,
+  ArrowLeftRight,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/components/theme-provider'
@@ -512,6 +513,11 @@ const navigationGroups: Record<string, NavGroup[]> = {
           href: '/crm/accounts/advances',
         },
         {
+          icon: ArrowLeftRight,
+          label: 'Inter-Account Transfers',
+          href: '/crm/accounts/transfers',
+        },
+        {
           icon: Settings,
           label: 'Finance Settings',
           href: '/crm/admin/finance/settings',
@@ -569,6 +575,7 @@ const navigationGroups: Record<string, NavGroup[]> = {
         { icon: Receipt, label: 'Token Money', href: '/crm/accounts/token-money' },
         { icon: Wallet, label: 'Conveyance Bills', href: '/crm/accounts/conveyance' },
         { icon: HandCoins, label: 'Advances', href: '/crm/accounts/advances' },
+        { icon: ArrowLeftRight, label: 'Inter-Account Transfers', href: '/crm/accounts/transfers' },
         {
           icon: Settings,
           label: 'Finance Settings',

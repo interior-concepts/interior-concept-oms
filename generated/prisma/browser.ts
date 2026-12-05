@@ -412,3 +412,8 @@ export type AdvanceStaffMember = Prisma.AdvanceStaffMemberModel
  * 
  */
 export type AdvanceTransaction = Prisma.AdvanceTransactionModel
+/**
+ * Model InterAccountTransfer
+ * 
+ */
+export type InterAccountTransfer = Prisma.InterAccountTransferModel

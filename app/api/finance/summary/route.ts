@@ -36,6 +36,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   SALARY_ADVANCE: "Salary Advance",
   STAFF_ADVANCE: "Staff Advance",
   ADVANCE_RETURN: "Advance Return",
+  INTER_ACCOUNT_TRANSFER: "Inter-Account Transfer",
   BONUS: "Bonus",
   ELECTRICITY_BILL: "Electricity Bill",
   WATER_BILL: "Water Bill",
@@ -258,27 +259,33 @@ export async function GET(request: NextRequest) {
         }
       }
 
+      const isInternalTransfer = tx.category === "INTER_ACCOUNT_TRANSFER"
+
       if (tx.type === "INFLOW") {
         acct.inflow += tx.amount
-        totalInflow += tx.amount
-        const row = inflowMap.get(groupKey)
-        if (row) {
-          row.amount += tx.amount
-          row.txCount++
-          row.transactions.push(txDetail)
-        } else {
-          inflowMap.set(groupKey, { groupKey, leadId, leadName, amount: tx.amount, txCount: 1, transactions: [txDetail] })
+        if (!isInternalTransfer) {
+          totalInflow += tx.amount
+          const row = inflowMap.get(groupKey)
+          if (row) {
+            row.amount += tx.amount
+            row.txCount++
+            row.transactions.push(txDetail)
+          } else {
+            inflowMap.set(groupKey, { groupKey, leadId, leadName, amount: tx.amount, txCount: 1, transactions: [txDetail] })
+          }
         }
       } else {
         acct.outflow += tx.amount
-        totalOutflow += tx.amount
-        const row = outflowMap.get(groupKey)
-        if (row) {
-          row.amount += tx.amount
-          row.txCount++
-          row.transactions.push(txDetail)
-        } else {
-          outflowMap.set(groupKey, { groupKey, leadId, leadName, amount: tx.amount, txCount: 1, transactions: [txDetail] })
+        if (!isInternalTransfer) {
+          totalOutflow += tx.amount
+          const row = outflowMap.get(groupKey)
+          if (row) {
+            row.amount += tx.amount
+            row.txCount++
+            row.transactions.push(txDetail)
+          } else {
+            outflowMap.set(groupKey, { groupKey, leadId, leadName, amount: tx.amount, txCount: 1, transactions: [txDetail] })
+          }
         }
       }
 
