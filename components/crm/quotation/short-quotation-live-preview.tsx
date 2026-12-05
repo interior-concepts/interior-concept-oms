@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { ShortQuotationPrint } from '@/components/crm/quotation/short-quotation-print'
 import { ShortQuotationDocument } from '@/components/crm/quotation/pdf/ShortQuotationDocument'
+import { PlaygroundShortQuotationDocument } from '@/components/crm/quotation/pdf/PlaygroundShortQuotationDocument'
 import { downloadPdfFromDocument } from '@/components/crm/quotation/pdf/pdf-download'
 import { normalizeShortQuotationContent } from '@/lib/short-quotation-calculations'
 import { loadPlaygroundShortDraft } from '@/lib/quotation-playground-storage'
@@ -136,7 +137,11 @@ export function ShortQuotationLivePreview({
       })
       const safeClientName = (contentForDownload.clientName || 'Quotation').replace(/[^a-z0-9]/gi, '_').toLowerCase()
       await downloadPdfFromDocument(
-        <ShortQuotationDocument content={contentForDownload} />,
+        context === 'playground' ? (
+          <PlaygroundShortQuotationDocument content={contentForDownload} />
+        ) : (
+          <ShortQuotationDocument content={contentForDownload} />
+        ),
         `Short_Quotation_${safeClientName}_${contentForDownload.packageTier}_${contentForDownload.quotationCode}.pdf`,
       )
       toast.success(`PDF downloaded for ${contentForDownload.packageTier} package with code ${contentForDownload.quotationCode}`)

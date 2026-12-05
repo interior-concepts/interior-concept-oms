@@ -11,6 +11,7 @@ import { CollapsibleCard } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { searchShortQuotationNames } from '@/lib/short-quotation-names'
 import { ShortQuotationDocument } from '@/components/crm/quotation/pdf/ShortQuotationDocument'
+import { PlaygroundShortQuotationDocument } from '@/components/crm/quotation/pdf/PlaygroundShortQuotationDocument'
 import { downloadPdfFromDocument } from '@/components/crm/quotation/pdf/pdf-download'
 import { buildDefaultShortQuotationContent } from '@/lib/short-quotation-default'
 import {
@@ -764,7 +765,11 @@ export function ShortQuotationBuilder({
 
       const safeClientName = (contentForDownload.clientName || 'Quotation').replace(/[^a-z0-9]/gi, '_').toLowerCase()
       await downloadPdfFromDocument(
-        <ShortQuotationDocument content={contentForDownload} />,
+        isPlayground ? (
+          <PlaygroundShortQuotationDocument content={contentForDownload} />
+        ) : (
+          <ShortQuotationDocument content={contentForDownload} />
+        ),
         `Short_Quotation_${safeClientName}_${contentForDownload.quotationCode}.pdf`,
       )
       toast.success(`PDF downloaded with quotation code ${contentForDownload.quotationCode}`)

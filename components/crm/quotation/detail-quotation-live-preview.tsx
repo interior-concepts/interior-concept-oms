@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react'
 import { toast } from '@/components/ui/sonner'
 import { DetailQuotationPreview } from '@/components/crm/quotation/detail-quotation-preview'
 import { DetailQuotationDocument } from '@/components/crm/quotation/pdf/DetailQuotationDocument'
+import { PlaygroundDetailQuotationDocument } from '@/components/crm/quotation/pdf/PlaygroundDetailQuotationDocument'
 import { downloadPdfFromDocument } from '@/components/crm/quotation/pdf/pdf-download'
 import {
   buildDetailPreviewUrl,
@@ -137,12 +138,21 @@ export function DetailQuotationLivePreview({
       
       const safeClientName = (payload.clientName || 'Client').replace(/[^a-z0-9]/gi, '_').toLowerCase()
       await downloadPdfFromDocument(
-        <DetailQuotationDocument
-          clientName={payload.clientName}
-          clientAddress={payload.clientAddress}
-          content={contentForDownload}
-          totals={payload.totals}
-        />,
+        context === 'playground' ? (
+          <PlaygroundDetailQuotationDocument
+            clientName={payload.clientName}
+            clientAddress={payload.clientAddress}
+            content={contentForDownload}
+            totals={payload.totals}
+          />
+        ) : (
+          <DetailQuotationDocument
+            clientName={payload.clientName}
+            clientAddress={payload.clientAddress}
+            content={contentForDownload}
+            totals={payload.totals}
+          />
+        ),
         `Detail_Quotation_${safeClientName}_${quotationCode}.pdf`,
       )
       
