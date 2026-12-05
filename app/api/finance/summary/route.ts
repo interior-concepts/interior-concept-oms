@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
+import { getAllCategoryLabelMap } from "@/lib/finance-categories"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
@@ -161,16 +162,19 @@ export async function GET(request: NextRequest) {
       periodWhere.date = dateFilter
     }
 
-    const transactions = await prisma.transaction.findMany({
-      where: periodWhere,
-      include: {
-        financeAccount: { select: { id: true, name: true } },
-        lead:           { select: { id: true, name: true } },
-        recordedBy:     { select: { id: true, fullName: true } },
-        collectedBy:    { select: { id: true, fullName: true } },
-      },
-      orderBy: { date: "asc" },
-    })
+    const [transactions, categoryLabelMap] = await Promise.all([
+      prisma.transaction.findMany({
+        where: periodWhere,
+        include: {
+          financeAccount: { select: { id: true, name: true } },
+          lead:           { select: { id: true, name: true } },
+          recordedBy:     { select: { id: true, fullName: true } },
+          collectedBy:    { select: { id: true, fullName: true } },
+        },
+        orderBy: { date: "asc" },
+      }),
+      getAllCategoryLabelMap(),
+    ])
 
     type TxDetail = {
       id: string
@@ -237,7 +241,7 @@ export async function GET(request: NextRequest) {
         date:          tx.date.toISOString(),
         particular:    tx.particular,
         category:      tx.category,
-        categoryLabel: catLabel(tx.category),
+        categoryLabel: tx.categoryLabel ?? categoryLabelMap[tx.category] ?? catLabel(tx.category),
         amount:        tx.amount,
         accountName,
         voucherNo:     tx.voucherNo ?? null,

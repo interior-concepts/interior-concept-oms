@@ -184,6 +184,8 @@ export default function FinanceDashboard() {
   const [leads, setLeads] = useState<any[]>([])
   const [accounts, setAccounts] = useState<any[]>([])
   const [isTransferOpen, setIsTransferOpen] = useState(false)
+  const [dbCategories, setDbCategories] = useState<Array<{ id: string; key: string; label: string; type: TransactionCategoryType; isPredefined: boolean }>>([])
+  const [dbLabelMap, setDbLabelMap] = useState<Record<string, string>>({})
   const [balances, setBalances] = useState({ cash: 0, bank: 0, total: 0 })
   const [loading, setLoading] = useState(true)
   const [activeTxId, setActiveTxId] = useState<string | null>(null)
@@ -375,23 +377,45 @@ export default function FinanceDashboard() {
     }
   }
 
+  const loadCategories = useCallback(async () => {
+    try {
+      const storedCategories = window.localStorage.getItem(CUSTOM_CATEGORY_STORAGE_KEY)
+      if (storedCategories) {
+        try {
+          const parsedCategories = JSON.parse(storedCategories) as Record<string, Array<{ key?: string; label?: string }>>
+          const legacyItems = [
+            ...(parsedCategories.OUTFLOW || []).map((item) => ({ key: item.key, label: item.label, type: "OUTFLOW" as const })),
+            ...(parsedCategories.INFLOW || []).map((item) => ({ key: item.key, label: item.label, type: "INFLOW" as const })),
+          ]
+          if (legacyItems.length > 0) {
+            await fetch("/api/finance/categories", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ syncLegacy: legacyItems }),
+            })
+          }
+          window.localStorage.removeItem(CUSTOM_CATEGORY_STORAGE_KEY)
+        } catch (error) {
+          console.error("Failed to sync custom finance categories", error)
+        }
+      }
+
+      const res = await fetch("/api/finance/categories")
+      const json = await res.json()
+      if (json.success) {
+        setDbCategories(json.data || [])
+        setDbLabelMap(json.labelMap || {})
+      }
+    } catch (error) {
+      console.error("Failed to load finance categories", error)
+    }
+  }, [])
+
   useEffect(() => {
     void loadJournalData(datePreset, customStart, customEnd)
     void loadVisitTeamMembers()
     void loadAccounts()
-
-    const storedCategories = window.localStorage.getItem(CUSTOM_CATEGORY_STORAGE_KEY)
-    if (storedCategories) {
-      try {
-        const parsedCategories = JSON.parse(storedCategories) as Record<string, Omit<TransactionCategory, "icon">[]>
-        setCustomCategories({
-          OUTFLOW: (parsedCategories.OUTFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-          INFLOW: (parsedCategories.INFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-        })
-      } catch (error) {
-        console.error("Failed to load custom finance categories", error)
-      }
-    }
+    void loadCategories()
   }, [])
 
   useEffect(() => {
@@ -410,9 +434,25 @@ export default function FinanceDashboard() {
     return () => window.clearTimeout(timer)
   }, [visitSearch, isVisitPickerOpen])
 
-  const activeCategories = type === "OUTFLOW"
-    ? [...customCategories.OUTFLOW, ...EXPENSE_CATEGORIES]
-    : [...customCategories.INFLOW, ...INCOME_CATEGORIES]
+  const ICON_BY_KEY = new Map<string, React.ComponentType<{ className?: string }>>(
+    [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].map((c) => [c.key, c.icon])
+  )
+
+  const activeCategories: TransactionCategory[] = dbCategories.length > 0
+    ? dbCategories
+        .filter((c) => c.type === type)
+        .map((c) => ({
+          key: c.key,
+          label: c.label,
+          icon: ICON_BY_KEY.get(c.key) ?? Tag,
+          isCustom: !c.isPredefined,
+        }))
+    : type === "OUTFLOW"
+      ? [...customCategories.OUTFLOW, ...EXPENSE_CATEGORIES]
+      : [...customCategories.INFLOW, ...INCOME_CATEGORIES]
+
+  const resolveTxCategoryLabel = (tx: { category: string; categoryLabel?: string | null }) =>
+    tx.categoryLabel || dbLabelMap[tx.category] || CATEGORY_LABELS[tx.category] || tx.category
 
   const selectedCategory = activeCategories.find((item) => item.key === category)
 
@@ -430,7 +470,14 @@ export default function FinanceDashboard() {
 
   const handleTypeChange = (nextType: TransactionCategoryType) => {
     setType(nextType)
-    setCategory(nextType === "OUTFLOW" ? EXPENSE_CATEGORIES[0].key : INCOME_CATEGORIES[0].key)
+    const nextList = dbCategories.filter((c) => c.type === nextType)
+    setCategory(
+      nextList.length > 0
+        ? nextList[0].key
+        : nextType === "OUTFLOW"
+          ? EXPENSE_CATEGORIES[0].key
+          : INCOME_CATEGORIES[0].key
+    )
     setCategorySearch("")
     // Reset vendor picker state when switching type
     setSelectedVendorId("")
@@ -453,36 +500,32 @@ export default function FinanceDashboard() {
     }
   }
 
-  const handleAddCategory = () => {
+  const handleAddCategory = async () => {
     const trimmedName = newCategoryName.trim()
     if (!trimmedName) {
       toast.error("Please enter a category name")
       return
     }
 
-    const newCategory = {
-      key: formatCustomCategoryKey(trimmedName, type),
-      label: trimmedName,
-      icon: Tag,
-      isCustom: true,
+    try {
+      const res = await fetch("/api/finance/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label: trimmedName, type }),
+      })
+      const json = await res.json()
+      if (!json.success) {
+        toast.error(json.error || "Failed to add category")
+        return
+      }
+      await loadCategories()
+      setCategory(json.data.key)
+      setNewCategoryName("")
+      setIsCategoryOpen(false)
+      toast.success("Category added")
+    } catch {
+      toast.error("Failed to add category")
     }
-
-    if (activeCategories.some((item) => item.key === newCategory.key || item.label.toLowerCase() === trimmedName.toLowerCase())) {
-      toast.error("This category already exists")
-      return
-    }
-
-    const nextCategories = {
-      ...customCategories,
-      [type]: [newCategory, ...customCategories[type]],
-    }
-
-    setCustomCategories(nextCategories)
-    persistCustomCategories(nextCategories)
-    setCategory(newCategory.key)
-    setNewCategoryName("")
-    setIsCategoryOpen(false)
-    toast.success("Category added")
   }
 
   const handleCreateTransaction = async (e: React.FormEvent) => {
@@ -557,6 +600,7 @@ export default function FinanceDashboard() {
       const payload: any = {
         type,
         category,
+        categoryLabel: selectedCategory?.label || category,
         particular,
         amount: parseFloat(amount),
         financeAccountId: account,
@@ -665,7 +709,7 @@ export default function FinanceDashboard() {
       payerAddress: tx.lead?.location || null,
       paymentMethod: tx.category === "SITE_VISIT_PAYMENT" ? "CASH" : "BANK_TRANSFER",
       referenceNo: tx.voucherNo || (tx.serialNo ? `VCH-${tx.serialNo}` : undefined),
-      purpose: CATEGORY_LABELS[tx.category] || tx.particular,
+      purpose: resolveTxCategoryLabel(tx) || tx.particular,
       amount: tx.amount,
     })
   }
@@ -757,7 +801,7 @@ export default function FinanceDashboard() {
       if (mode === "PROJECT") {
         key = tx.lead?.name || "Office"
       } else {
-        key = CATEGORY_LABELS[tx.category] || tx.category || "—"
+        key = resolveTxCategoryLabel(tx) || "—"
       }
       if (!groups[key]) groups[key] = { inflow: 0, outflow: 0 }
       if (tx.type === "INFLOW") groups[key].inflow += tx.amount
@@ -979,18 +1023,7 @@ export default function FinanceDashboard() {
                   <Dialog open={isCategoryOpen} onOpenChange={(open) => {
                     setIsCategoryOpen(open)
                     if (open) {
-                      const storedCategories = window.localStorage.getItem(CUSTOM_CATEGORY_STORAGE_KEY)
-                      if (storedCategories) {
-                        try {
-                          const parsedCategories = JSON.parse(storedCategories) as Record<string, Omit<TransactionCategory, "icon">[]>
-                          setCustomCategories({
-                            OUTFLOW: (parsedCategories.OUTFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-                            INFLOW: (parsedCategories.INFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-                          })
-                        } catch (error) {
-                          console.error("Failed to sync custom categories", error)
-                        }
-                      }
+                      void loadCategories()
                     }
                   }}>
                     <DialogTrigger asChild>
@@ -1763,7 +1796,7 @@ export default function FinanceDashboard() {
                                 )}
                               </td>
                               <td className="p-3 text-xs">
-                                {CATEGORY_LABELS[tx.category] || tx.category}
+                                {resolveTxCategoryLabel(tx)}
                               </td>
                               <td className="p-3 text-xs">
                                 <Badge variant="outline">{tx.financeAccount?.name || "Unknown Account"}</Badge>

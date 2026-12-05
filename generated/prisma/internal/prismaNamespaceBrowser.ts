@@ -130,7 +130,8 @@ export const ModelName = {
   AdvanceAccount: 'AdvanceAccount',
   AdvanceStaffMember: 'AdvanceStaffMember',
   AdvanceTransaction: 'AdvanceTransaction',
-  InterAccountTransfer: 'InterAccountTransfer'
+  InterAccountTransfer: 'InterAccountTransfer',
+  FinanceCategory: 'FinanceCategory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -804,6 +805,7 @@ export const TransactionScalarFieldEnum = {
   recordedById: 'recordedById',
   leadId: 'leadId',
   category: 'category',
+  categoryLabel: 'categoryLabel',
   serialNo: 'serialNo',
   voucherNo: 'voucherNo',
   visitId: 'visitId',
@@ -1459,6 +1461,21 @@ export const InterAccountTransferScalarFieldEnum = {
 } as const
 
 export type InterAccountTransferScalarFieldEnum = (typeof InterAccountTransferScalarFieldEnum)[keyof typeof InterAccountTransferScalarFieldEnum]
+
+
+export const FinanceCategoryScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  label: 'label',
+  type: 'type',
+  isPredefined: 'isPredefined',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceCategoryScalarFieldEnum = (typeof FinanceCategoryScalarFieldEnum)[keyof typeof FinanceCategoryScalarFieldEnum]
 
 
 export const SortOrder = {

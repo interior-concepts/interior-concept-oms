@@ -45,6 +45,7 @@ export type TransactionMinAggregateOutputType = {
   recordedById: string | null
   leadId: string | null
   category: string | null
+  categoryLabel: string | null
   serialNo: number | null
   voucherNo: string | null
   visitId: string | null
@@ -62,6 +63,7 @@ export type TransactionMaxAggregateOutputType = {
   recordedById: string | null
   leadId: string | null
   category: string | null
+  categoryLabel: string | null
   serialNo: number | null
   voucherNo: string | null
   visitId: string | null
@@ -79,6 +81,7 @@ export type TransactionCountAggregateOutputType = {
   recordedById: number
   leadId: number
   category: number
+  categoryLabel: number
   serialNo: number
   voucherNo: number
   visitId: number
@@ -108,6 +111,7 @@ export type TransactionMinAggregateInputType = {
   recordedById?: true
   leadId?: true
   category?: true
+  categoryLabel?: true
   serialNo?: true
   voucherNo?: true
   visitId?: true
@@ -125,6 +129,7 @@ export type TransactionMaxAggregateInputType = {
   recordedById?: true
   leadId?: true
   category?: true
+  categoryLabel?: true
   serialNo?: true
   voucherNo?: true
   visitId?: true
@@ -142,6 +147,7 @@ export type TransactionCountAggregateInputType = {
   recordedById?: true
   leadId?: true
   category?: true
+  categoryLabel?: true
   serialNo?: true
   voucherNo?: true
   visitId?: true
@@ -246,6 +252,7 @@ export type TransactionGroupByOutputType = {
   recordedById: string
   leadId: string | null
   category: string
+  categoryLabel: string | null
   serialNo: number
   voucherNo: string | null
   visitId: string | null
@@ -286,6 +293,7 @@ export type TransactionWhereInput = {
   recordedById?: Prisma.StringFilter<"Transaction"> | string
   leadId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   category?: Prisma.StringFilter<"Transaction"> | string
+  categoryLabel?: Prisma.StringNullableFilter<"Transaction"> | string | null
   serialNo?: Prisma.IntFilter<"Transaction"> | number
   voucherNo?: Prisma.StringNullableFilter<"Transaction"> | string | null
   visitId?: Prisma.StringNullableFilter<"Transaction"> | string | null
@@ -313,6 +321,7 @@ export type TransactionOrderByWithRelationInput = {
   recordedById?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrder
+  categoryLabel?: Prisma.SortOrderInput | Prisma.SortOrder
   serialNo?: Prisma.SortOrder
   voucherNo?: Prisma.SortOrderInput | Prisma.SortOrder
   visitId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +353,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   recordedById?: Prisma.StringFilter<"Transaction"> | string
   leadId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   category?: Prisma.StringFilter<"Transaction"> | string
+  categoryLabel?: Prisma.StringNullableFilter<"Transaction"> | string | null
   serialNo?: Prisma.IntFilter<"Transaction"> | number
   visitId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   collectedById?: Prisma.StringNullableFilter<"Transaction"> | string | null
@@ -370,6 +380,7 @@ export type TransactionOrderByWithAggregationInput = {
   recordedById?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrder
+  categoryLabel?: Prisma.SortOrderInput | Prisma.SortOrder
   serialNo?: Prisma.SortOrder
   voucherNo?: Prisma.SortOrderInput | Prisma.SortOrder
   visitId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,6 +406,7 @@ export type TransactionScalarWhereWithAggregatesInput = {
   recordedById?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   leadId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   category?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
+  categoryLabel?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   serialNo?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   voucherNo?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   visitId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
@@ -410,6 +422,7 @@ export type TransactionCreateInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -434,6 +447,7 @@ export type TransactionUncheckedCreateInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -454,6 +468,7 @@ export type TransactionUpdateInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -478,6 +493,7 @@ export type TransactionUncheckedUpdateInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -500,6 +516,7 @@ export type TransactionCreateManyInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -515,6 +532,7 @@ export type TransactionUpdateManyMutationInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -529,6 +547,7 @@ export type TransactionUncheckedUpdateManyInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -556,6 +575,7 @@ export type TransactionCountOrderByAggregateInput = {
   recordedById?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  categoryLabel?: Prisma.SortOrder
   serialNo?: Prisma.SortOrder
   voucherNo?: Prisma.SortOrder
   visitId?: Prisma.SortOrder
@@ -578,6 +598,7 @@ export type TransactionMaxOrderByAggregateInput = {
   recordedById?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  categoryLabel?: Prisma.SortOrder
   serialNo?: Prisma.SortOrder
   voucherNo?: Prisma.SortOrder
   visitId?: Prisma.SortOrder
@@ -595,6 +616,7 @@ export type TransactionMinOrderByAggregateInput = {
   recordedById?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  categoryLabel?: Prisma.SortOrder
   serialNo?: Prisma.SortOrder
   voucherNo?: Prisma.SortOrder
   visitId?: Prisma.SortOrder
@@ -915,6 +937,7 @@ export type TransactionCreateWithoutLeadInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -937,6 +960,7 @@ export type TransactionUncheckedCreateWithoutLeadInput = {
   amount: number
   recordedById: string
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -988,6 +1012,7 @@ export type TransactionScalarWhereInput = {
   recordedById?: Prisma.StringFilter<"Transaction"> | string
   leadId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   category?: Prisma.StringFilter<"Transaction"> | string
+  categoryLabel?: Prisma.StringNullableFilter<"Transaction"> | string | null
   serialNo?: Prisma.IntFilter<"Transaction"> | number
   voucherNo?: Prisma.StringNullableFilter<"Transaction"> | string | null
   visitId?: Prisma.StringNullableFilter<"Transaction"> | string | null
@@ -1003,6 +1028,7 @@ export type TransactionCreateWithoutCollectedByInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1026,6 +1052,7 @@ export type TransactionUncheckedCreateWithoutCollectedByInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1055,6 +1082,7 @@ export type TransactionCreateWithoutRecordedByInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1077,6 +1105,7 @@ export type TransactionUncheckedCreateWithoutRecordedByInput = {
   amount: number
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1139,6 +1168,7 @@ export type TransactionCreateWithoutVisitInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1162,6 +1192,7 @@ export type TransactionUncheckedCreateWithoutVisitInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   collectedById?: string | null
@@ -1207,6 +1238,7 @@ export type TransactionCreateWithoutFinanceAccountInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1230,6 +1262,7 @@ export type TransactionUncheckedCreateWithoutFinanceAccountInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1275,6 +1308,7 @@ export type TransactionCreateWithoutVendorPaymentInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1298,6 +1332,7 @@ export type TransactionUncheckedCreateWithoutVendorPaymentInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1333,6 +1368,7 @@ export type TransactionUpdateWithoutVendorPaymentInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1356,6 +1392,7 @@ export type TransactionUncheckedUpdateWithoutVendorPaymentInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1375,6 +1412,7 @@ export type TransactionCreateWithoutStockMovementsInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1398,6 +1436,7 @@ export type TransactionUncheckedCreateWithoutStockMovementsInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1433,6 +1472,7 @@ export type TransactionUpdateWithoutStockMovementsInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1456,6 +1496,7 @@ export type TransactionUncheckedUpdateWithoutStockMovementsInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1475,6 +1516,7 @@ export type TransactionCreateWithoutAdvanceTransactionInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1498,6 +1540,7 @@ export type TransactionUncheckedCreateWithoutAdvanceTransactionInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1533,6 +1576,7 @@ export type TransactionUpdateWithoutAdvanceTransactionInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1556,6 +1600,7 @@ export type TransactionUncheckedUpdateWithoutAdvanceTransactionInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1575,6 +1620,7 @@ export type TransactionCreateWithoutTransferOutflowInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1598,6 +1644,7 @@ export type TransactionUncheckedCreateWithoutTransferOutflowInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1622,6 +1669,7 @@ export type TransactionCreateWithoutTransferInflowInput = {
   particular: string
   amount: number
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   imageUrl?: string | null
@@ -1645,6 +1693,7 @@ export type TransactionUncheckedCreateWithoutTransferInflowInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1680,6 +1729,7 @@ export type TransactionUpdateWithoutTransferOutflowInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1703,6 +1753,7 @@ export type TransactionUncheckedUpdateWithoutTransferOutflowInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1733,6 +1784,7 @@ export type TransactionUpdateWithoutTransferInflowInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1756,6 +1808,7 @@ export type TransactionUncheckedUpdateWithoutTransferInflowInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1776,6 +1829,7 @@ export type TransactionCreateManyLeadInput = {
   amount: number
   recordedById: string
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1791,6 +1845,7 @@ export type TransactionUpdateWithoutLeadInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1813,6 +1868,7 @@ export type TransactionUncheckedUpdateWithoutLeadInput = {
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1834,6 +1890,7 @@ export type TransactionUncheckedUpdateManyWithoutLeadInput = {
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1851,6 +1908,7 @@ export type TransactionCreateManyCollectedByInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1866,6 +1924,7 @@ export type TransactionCreateManyRecordedByInput = {
   amount: number
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -1881,6 +1940,7 @@ export type TransactionUpdateWithoutCollectedByInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1904,6 +1964,7 @@ export type TransactionUncheckedUpdateWithoutCollectedByInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1925,6 +1986,7 @@ export type TransactionUncheckedUpdateManyWithoutCollectedByInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1939,6 +2001,7 @@ export type TransactionUpdateWithoutRecordedByInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1961,6 +2024,7 @@ export type TransactionUncheckedUpdateWithoutRecordedByInput = {
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1982,6 +2046,7 @@ export type TransactionUncheckedUpdateManyWithoutRecordedByInput = {
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1999,6 +2064,7 @@ export type TransactionCreateManyVisitInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   collectedById?: string | null
@@ -2013,6 +2079,7 @@ export type TransactionUpdateWithoutVisitInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2036,6 +2103,7 @@ export type TransactionUncheckedUpdateWithoutVisitInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   collectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2057,6 +2125,7 @@ export type TransactionUncheckedUpdateManyWithoutVisitInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   collectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2073,6 +2142,7 @@ export type TransactionCreateManyFinanceAccountInput = {
   recordedById: string
   leadId?: string | null
   category: string
+  categoryLabel?: string | null
   serialNo?: number
   voucherNo?: string | null
   visitId?: string | null
@@ -2087,6 +2157,7 @@ export type TransactionUpdateWithoutFinanceAccountInput = {
   particular?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2110,6 +2181,7 @@ export type TransactionUncheckedUpdateWithoutFinanceAccountInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2131,6 +2203,7 @@ export type TransactionUncheckedUpdateManyWithoutFinanceAccountInput = {
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serialNo?: Prisma.IntFieldUpdateOperationsInput | number
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2178,6 +2251,7 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   recordedById?: boolean
   leadId?: boolean
   category?: boolean
+  categoryLabel?: boolean
   serialNo?: boolean
   voucherNo?: boolean
   visitId?: boolean
@@ -2206,6 +2280,7 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   recordedById?: boolean
   leadId?: boolean
   category?: boolean
+  categoryLabel?: boolean
   serialNo?: boolean
   voucherNo?: boolean
   visitId?: boolean
@@ -2228,6 +2303,7 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   recordedById?: boolean
   leadId?: boolean
   category?: boolean
+  categoryLabel?: boolean
   serialNo?: boolean
   voucherNo?: boolean
   visitId?: boolean
@@ -2250,6 +2326,7 @@ export type TransactionSelectScalar = {
   recordedById?: boolean
   leadId?: boolean
   category?: boolean
+  categoryLabel?: boolean
   serialNo?: boolean
   voucherNo?: boolean
   visitId?: boolean
@@ -2258,7 +2335,7 @@ export type TransactionSelectScalar = {
   imageUrl?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "type" | "particular" | "amount" | "recordedById" | "leadId" | "category" | "serialNo" | "voucherNo" | "visitId" | "collectedById" | "financeAccountId" | "imageUrl", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "type" | "particular" | "amount" | "recordedById" | "leadId" | "category" | "categoryLabel" | "serialNo" | "voucherNo" | "visitId" | "collectedById" | "financeAccountId" | "imageUrl", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   collectedBy?: boolean | Prisma.Transaction$collectedByArgs<ExtArgs>
   financeAccount?: boolean | Prisma.Transaction$financeAccountArgs<ExtArgs>
@@ -2310,6 +2387,7 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     recordedById: string
     leadId: string | null
     category: string
+    categoryLabel: string | null
     serialNo: number
     voucherNo: string | null
     visitId: string | null
@@ -2757,6 +2835,7 @@ export interface TransactionFieldRefs {
   readonly recordedById: Prisma.FieldRef<"Transaction", 'String'>
   readonly leadId: Prisma.FieldRef<"Transaction", 'String'>
   readonly category: Prisma.FieldRef<"Transaction", 'String'>
+  readonly categoryLabel: Prisma.FieldRef<"Transaction", 'String'>
   readonly serialNo: Prisma.FieldRef<"Transaction", 'Int'>
   readonly voucherNo: Prisma.FieldRef<"Transaction", 'String'>
   readonly visitId: Prisma.FieldRef<"Transaction", 'String'>

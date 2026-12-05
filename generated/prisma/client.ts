@@ -439,3 +439,8 @@ export type AdvanceTransaction = Prisma.AdvanceTransactionModel
  * 
  */
 export type InterAccountTransfer = Prisma.InterAccountTransferModel
+/**
+ * Model FinanceCategory
+ * 
+ */
+export type FinanceCategory = Prisma.FinanceCategoryModel

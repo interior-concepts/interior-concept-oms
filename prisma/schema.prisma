@@ -838,6 +838,7 @@ model Transaction {
   recordedById     String
   leadId           String?
   category         String
+  categoryLabel    String?
   serialNo         Int             @default(autoincrement())
   voucherNo        String?         @unique
   visitId          String?
@@ -2029,4 +2030,18 @@ model InterAccountTransfer {
   @@index([fromAccountId])
   @@index([toAccountId])
   @@index([recordedById])
+}
+
+model FinanceCategory {
+  id           String          @id @default(cuid())
+  key          String          @unique
+  label        String
+  type         TransactionType
+  isPredefined Boolean         @default(false)
+  isActive     Boolean         @default(true)
+  sortOrder    Int             @default(0)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([type, isActive])
 }

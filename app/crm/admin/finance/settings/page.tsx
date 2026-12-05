@@ -73,37 +73,17 @@ import { DEFAULT_VENDOR_TYPES, formatVendorType } from "@/lib/vendor-utils"
 
 // ─── Category types ───────────────────────────────────────────────────────────
 type TransactionCategoryType = "OUTFLOW" | "INFLOW"
-type TransactionCategory = {
+type DbFinanceCategory = {
+  id: string
   key: string
   label: string
-  icon: any
-  isCustom?: boolean
+  type: TransactionCategoryType
+  isPredefined: boolean
+  isActive: boolean
+  sortOrder: number
 }
 
-const EXPENSE_CATEGORIES: TransactionCategory[] = [
-  { key: "OFFICE_RENT", label: "Office Rent", icon: Building },
-  { key: "UTILITIES", label: "Utilities", icon: Receipt },
-  { key: "SALARY", label: "Employee Salary", icon: DollarSign },
-  { key: "MARKETING", label: "Marketing / Ads", icon: PieChart },
-  { key: "SITE_VISIT", label: "Site Visit Expenses", icon: Calendar },
-  { key: "CONVEYANCE", label: "Conveyance", icon: Briefcase },
-  { key: "CIVIL_WORK", label: "Civil Work", icon: Wrench },
-  { key: "OTHERS", label: "Other Expenses", icon: Tag },
-]
-
-const INCOME_CATEGORIES: TransactionCategory[] = [
-  { key: "CLIENT_PAYMENT", label: "Client Payment", icon: Wallet },
-  { key: "PROJECT_ADVANCE", label: "Project Advance", icon: HandCoins },
-  { key: "DESIGN_FEE", label: "Design Fee", icon: FileText },
-  { key: "CONSULTANCY_FEE", label: "Consultancy Fee", icon: Briefcase },
-  { key: "BANK_INTEREST", label: "Bank Interest", icon: Landmark },
-  { key: "OTHER_INCOME", label: "Other Income", icon: TrendingUp },
-]
-
 const CUSTOM_CATEGORY_STORAGE_KEY = "finance-custom-transaction-categories"
-
-const formatCustomCategoryKey = (name: string, type: TransactionCategoryType) =>
-  `CUSTOM_${type}_${name.trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`
 
 // ─── Vendor types ─────────────────────────────────────────────────────────────
 type VendorTypeOption = {
@@ -196,10 +176,12 @@ const VENDOR_EMPTY: VendorFormState = {
 export default function FinanceSettingsPage() {
   const [activeTab, setActiveTab] = useState<TransactionCategoryType>("OUTFLOW")
   const [newCategoryName, setNewCategoryName] = useState("")
-  const [customCategories, setCustomCategories] = useState<Record<TransactionCategoryType, TransactionCategory[]>>({
-    OUTFLOW: [],
-    INFLOW: [],
-  })
+  const [categories, setCategories] = useState<DbFinanceCategory[]>([])
+  const [categoriesLoading, setCategoriesLoading] = useState(true)
+  const [categorySaving, setCategorySaving] = useState(false)
+  const [editingCategory, setEditingCategory] = useState<DbFinanceCategory | null>(null)
+  const [editCategoryLabel, setEditCategoryLabel] = useState("")
+  const [editCategoryType, setEditCategoryType] = useState<TransactionCategoryType>("OUTFLOW")
 
   // Vendor state
   const [vendors, setVendors] = useState<Vendor[]>([])
@@ -214,52 +196,126 @@ export default function FinanceSettingsPage() {
   const [deleteVendorId, setDeleteVendorId] = useState<string | null>(null)
   const [vendorForm, setVendorForm] = useState<VendorFormState>(VENDOR_EMPTY)
 
-  // ── Custom categories ──────────────────────────────────────────────────────
-  useEffect(() => {
-    const stored = window.localStorage.getItem(CUSTOM_CATEGORY_STORAGE_KEY)
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored) as Record<string, Omit<TransactionCategory, "icon">[]>
-        setCustomCategories({
-          OUTFLOW: (parsed.OUTFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-          INFLOW: (parsed.INFLOW || []).map((item) => ({ ...item, icon: Tag, isCustom: true })),
-        })
-      } catch {}
+  // ── Categories (DB-backed) ──────────────────────────────────────────────────
+  const fetchCategories = useCallback(async () => {
+    setCategoriesLoading(true)
+    try {
+      // One-time migration of legacy localStorage custom categories into DB
+      const stored = window.localStorage.getItem(CUSTOM_CATEGORY_STORAGE_KEY)
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored) as Record<string, Array<{ key?: string; label?: string }>>
+          const legacyItems = [
+            ...(parsed.OUTFLOW || []).map((i) => ({ key: i.key, label: i.label, type: "OUTFLOW" as const })),
+            ...(parsed.INFLOW || []).map((i) => ({ key: i.key, label: i.label, type: "INFLOW" as const })),
+          ]
+          if (legacyItems.length > 0) {
+            await fetch("/api/finance/categories", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ syncLegacy: legacyItems }),
+            })
+          }
+          window.localStorage.removeItem(CUSTOM_CATEGORY_STORAGE_KEY)
+        } catch {}
+      }
+
+      const res = await fetch("/api/finance/categories")
+      const json = await res.json()
+      if (json.success) {
+        setCategories(json.data || [])
+      } else {
+        toast.error(json.error || "Failed to load categories")
+      }
+    } catch {
+      toast.error("Failed to load categories")
+    } finally {
+      setCategoriesLoading(false)
     }
   }, [])
 
-  const saveCustomCategories = (next: Record<TransactionCategoryType, TransactionCategory[]>) => {
-    const serializable = {
-      OUTFLOW: next.OUTFLOW.map(({ key, label, isCustom }) => ({ key, label, isCustom })),
-      INFLOW: next.INFLOW.map(({ key, label, isCustom }) => ({ key, label, isCustom })),
-    }
-    window.localStorage.setItem(CUSTOM_CATEGORY_STORAGE_KEY, JSON.stringify(serializable))
-    setCustomCategories(next)
-  }
+  useEffect(() => {
+    fetchCategories()
+  }, [fetchCategories])
 
-  const handleAddCategory = (e: React.FormEvent) => {
+  const handleAddCategory = async (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = newCategoryName.trim()
-    if (!trimmed) { toast.error("Please enter a category name"); return }
-    const key = formatCustomCategoryKey(trimmed, activeTab)
-    const defaults = activeTab === "OUTFLOW" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES
-    const currentCustoms = customCategories[activeTab]
-    if (
-      defaults.some((item) => item.key === key || item.label.toLowerCase() === trimmed.toLowerCase()) ||
-      currentCustoms.some((item) => item.key === key || item.label.toLowerCase() === trimmed.toLowerCase())
-    ) { toast.error("This category name already exists."); return }
-    const newCat: TransactionCategory = { key, label: trimmed, icon: Tag, isCustom: true }
-    saveCustomCategories({ ...customCategories, [activeTab]: [newCat, ...currentCustoms] })
-    setNewCategoryName("")
-    toast.success("Category added successfully!")
+    if (!trimmed) {
+      toast.error("Please enter a category name")
+      return
+    }
+    setCategorySaving(true)
+    try {
+      const res = await fetch("/api/finance/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label: trimmed, type: activeTab }),
+      })
+      const json = await res.json()
+      if (!json.success) {
+        toast.error(json.error || "Failed to add category")
+        return
+      }
+      setNewCategoryName("")
+      toast.success("Category added successfully!")
+      fetchCategories()
+    } catch {
+      toast.error("Failed to add category")
+    } finally {
+      setCategorySaving(false)
+    }
   }
 
-  const handleDeleteCategory = (keyToDelete: string) => {
-    saveCustomCategories({
-      ...customCategories,
-      [activeTab]: customCategories[activeTab].filter((item) => item.key !== keyToDelete),
-    })
-    toast.success("Category deleted successfully.")
+  const openEditCategoryModal = (cat: DbFinanceCategory) => {
+    setEditingCategory(cat)
+    setEditCategoryLabel(cat.label)
+    setEditCategoryType(cat.type)
+  }
+
+  const handleSaveEditCategory = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!editingCategory) return
+    const trimmed = editCategoryLabel.trim()
+    if (!trimmed) {
+      toast.error("Category name is required")
+      return
+    }
+    setCategorySaving(true)
+    try {
+      const res = await fetch(`/api/finance/categories/${editingCategory.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label: trimmed, type: editCategoryType }),
+      })
+      const json = await res.json()
+      if (!json.success) {
+        toast.error(json.error || "Failed to update category")
+        return
+      }
+      toast.success("Category updated for future transactions")
+      setEditingCategory(null)
+      fetchCategories()
+    } catch {
+      toast.error("Failed to update category")
+    } finally {
+      setCategorySaving(false)
+    }
+  }
+
+  const handleDeleteCategory = async (id: string) => {
+    try {
+      const res = await fetch(`/api/finance/categories/${id}`, { method: "DELETE" })
+      const json = await res.json()
+      if (!json.success) {
+        toast.error(json.error || "Failed to delete category")
+        return
+      }
+      toast.success("Category removed from future transactions (historical records preserved)")
+      fetchCategories()
+    } catch {
+      toast.error("Failed to delete category")
+    }
   }
 
   // ── Vendors ────────────────────────────────────────────────────────────────
@@ -506,11 +562,11 @@ export default function FinanceSettingsPage() {
         </TabsList>
 
         <TabsContent value="OUTFLOW" className="space-y-6">
-          {renderCategoryManagement(EXPENSE_CATEGORIES, customCategories.OUTFLOW, "Expense")}
+          {renderCategoryManagement("OUTFLOW", "Expense")}
         </TabsContent>
 
         <TabsContent value="INFLOW" className="space-y-6">
-          {renderCategoryManagement(INCOME_CATEGORIES, customCategories.INFLOW, "Income")}
+          {renderCategoryManagement("INFLOW", "Income")}
         </TabsContent>
 
         <TabsContent value="VENDORS" className="space-y-6">
@@ -895,7 +951,11 @@ export default function FinanceSettingsPage() {
   )
 
   // ── Category Management renderer ───────────────────────────────────────────
-  function renderCategoryManagement(defaults: TransactionCategory[], customs: TransactionCategory[], label: string) {
+  function renderCategoryManagement(catType: TransactionCategoryType, label: string) {
+    const typed = categories.filter((c) => c.type === catType)
+    const customs = typed.filter((c) => !c.isPredefined)
+    const defaults = typed.filter((c) => c.isPredefined)
+
     return (
       <div className="grid gap-6 md:grid-cols-3">
         <Card className="md:col-span-1 h-fit border border-border">
@@ -907,14 +967,15 @@ export default function FinanceSettingsPage() {
             <form onSubmit={handleAddCategory} className="space-y-4">
               <div className="space-y-2">
                 <Input
-                  placeholder={`Category name, e.g. Office Snacks`}
+                  placeholder="Category name, e.g. Office Snacks"
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
-                  maxLength={30}
+                  maxLength={50}
                 />
               </div>
-              <Button type="submit" className="w-full gap-2">
-                <PlusCircle className="w-4 h-4" /> Add Category
+              <Button type="submit" className="w-full gap-2" disabled={categorySaving}>
+                {categorySaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlusCircle className="w-4 h-4" />}
+                Add Category
               </Button>
             </form>
           </CardContent>
@@ -922,52 +983,121 @@ export default function FinanceSettingsPage() {
 
         <Card className="md:col-span-2 border border-border">
           <CardHeader>
-            <CardTitle>Current Categories</CardTitle>
-            <CardDescription>View default system categories and manage your custom ones.</CardDescription>
+            <CardTitle>Current {label} Categories</CardTitle>
+            <CardDescription>
+              Edit any predefined or custom category. Edits apply only to future transactions and never alter historical records.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div>
-              <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-                Custom Categories
-                <Badge variant="secondary">{customs.length}</Badge>
-              </h3>
-              {customs.length === 0 ? (
-                <div className="text-center py-6 border border-dashed rounded-lg text-sm text-muted-foreground">
-                  No custom categories added yet. Use the panel on the left to add one.
-                </div>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {customs.map((item) => (
-                    <div key={item.key} className="flex items-center justify-between p-3 rounded-lg border border-border bg-card hover:bg-muted/30 transition">
-                      <div className="flex items-center gap-3">
-                        <div className="p-2 rounded bg-muted/60 text-muted-foreground"><Tag className="w-4 h-4" /></div>
-                        <span className="font-medium text-sm">{item.label}</span>
-                      </div>
-                      <Button size="icon" variant="ghost" className="text-destructive hover:bg-destructive/10" onClick={() => handleDeleteCategory(item.key)}>
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-            <hr className="border-border/60" />
-            <div>
-              <h3 className="text-sm font-semibold mb-3 text-muted-foreground">System Default Categories (Read-Only)</h3>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {defaults.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <div key={item.key} className="flex items-center gap-3 p-3 rounded-lg border border-border/50 bg-muted/20 opacity-80">
-                      <div className="p-2 rounded bg-muted text-muted-foreground"><Icon className="w-4 h-4" /></div>
-                      <span className="text-sm font-medium text-muted-foreground">{item.label}</span>
-                    </div>
-                  )
-                })}
+            {categoriesLoading ? (
+              <div className="py-8 flex items-center justify-center text-muted-foreground gap-2 text-sm">
+                <Loader2 className="w-4 h-4 animate-spin" /> Loading categories...
               </div>
-            </div>
+            ) : (
+              <>
+                <div>
+                  <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                    Custom Categories
+                    <Badge variant="secondary">{customs.length}</Badge>
+                  </h3>
+                  {customs.length === 0 ? (
+                    <div className="text-center py-6 border border-dashed rounded-lg text-sm text-muted-foreground">
+                      No custom categories added yet. Use the panel on the left to add one.
+                    </div>
+                  ) : (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {customs.map((item) => (
+                        <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border border-border bg-card hover:bg-muted/30 transition">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="p-2 rounded bg-muted/60 text-muted-foreground shrink-0"><Tag className="w-4 h-4" /></div>
+                            <span className="font-medium text-sm truncate">{item.label}</span>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <Button size="icon" variant="ghost" onClick={() => openEditCategoryModal(item)} title="Edit category">
+                              <Pencil className="w-4 h-4" />
+                            </Button>
+                            <Button size="icon" variant="ghost" className="text-destructive hover:bg-destructive/10" onClick={() => handleDeleteCategory(item.id)} title="Remove category">
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <hr className="border-border/60" />
+                <div>
+                  <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                    Predefined Categories
+                    <Badge variant="outline">{defaults.length}</Badge>
+                  </h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {defaults.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border border-border bg-muted/20 hover:bg-muted/40 transition">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="p-2 rounded bg-muted text-muted-foreground shrink-0"><Tag className="w-4 h-4" /></div>
+                          <span className="text-sm font-medium truncate">{item.label}</span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <Button size="icon" variant="ghost" onClick={() => openEditCategoryModal(item)} title="Edit category">
+                            <Pencil className="w-4 h-4" />
+                          </Button>
+                          <Button size="icon" variant="ghost" className="text-destructive hover:bg-destructive/10" onClick={() => handleDeleteCategory(item.id)} title="Remove from future transactions">
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
           </CardContent>
         </Card>
+
+        {/* Edit Category Dialog */}
+        <Dialog open={Boolean(editingCategory)} onOpenChange={(open) => !open && setEditingCategory(null)}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit {editingCategory?.isPredefined ? "Predefined" : "Custom"} Category</DialogTitle>
+            </DialogHeader>
+            <form onSubmit={handleSaveEditCategory} className="space-y-4">
+              <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300">
+                Changes apply only to <strong>future transactions</strong>. Previously recorded transactions will retain their original category name and type.
+              </div>
+              <div className="space-y-1.5">
+                <Label>Category Name</Label>
+                <Input
+                  value={editCategoryLabel}
+                  onChange={(e) => setEditCategoryLabel(e.target.value)}
+                  maxLength={50}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Category Type</Label>
+                <Select value={editCategoryType} onValueChange={(v) => setEditCategoryType(v as TransactionCategoryType)}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="OUTFLOW">Expense (Outflow)</SelectItem>
+                    <SelectItem value="INFLOW">Income (Inflow)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setEditingCategory(null)} disabled={categorySaving}>
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={categorySaving}>
+                  {categorySaving && <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />}
+                  Save Changes
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </div>
     )
   }

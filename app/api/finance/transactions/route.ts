@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
 import { TransactionType } from "@/generated/prisma/client"
+import { DEFAULT_CATEGORY_LABELS } from "@/lib/finance-categories"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
@@ -149,6 +150,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json() as {
       type: string
       category: string
+      categoryLabel?: string
       particular: string
       amount: number
       financeAccountId: string
@@ -158,7 +160,7 @@ export async function POST(request: NextRequest) {
       date?: string
       imageUrl?: string
     }
-    const { type, category, particular, amount, financeAccountId, leadId, visitId, collectedById, date, imageUrl } = body
+    const { type, category, categoryLabel, particular, amount, financeAccountId, leadId, visitId, collectedById, date, imageUrl } = body
 
     if (!type || !category || !particular || typeof amount !== "number" || !financeAccountId) {
       return NextResponse.json(
@@ -177,10 +179,20 @@ export async function POST(request: NextRequest) {
       if (visit) resolvedLeadId = visit.leadId
     }
 
+    let resolvedCategoryLabel = categoryLabel?.trim() || null
+    if (!resolvedCategoryLabel) {
+      const dbCat = await prisma.financeCategory.findUnique({
+        where: { key: category },
+        select: { label: true },
+      })
+      resolvedCategoryLabel = dbCat?.label ?? DEFAULT_CATEGORY_LABELS[category] ?? category
+    }
+
     const transaction = await prisma.transaction.create({
       data: {
         type: type as any,
         category,
+        categoryLabel: resolvedCategoryLabel,
         particular,
         amount,
         financeAccountId,
