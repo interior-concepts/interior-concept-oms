@@ -36,7 +36,11 @@ export async function GET(request: NextRequest) {
 
     // Build the where clause for filtering transactions
     const where: Record<string, unknown> = {}
-    if (leadId) where.leadId = leadId
+    if (leadId === "__unallocated__") {
+      where.leadId = null
+    } else if (leadId) {
+      where.leadId = leadId
+    }
     if (type) where.type = type
     if (category) where.category = category
     if (financeAccountId) where.financeAccountId = financeAccountId

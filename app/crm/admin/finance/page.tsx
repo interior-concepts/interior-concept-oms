@@ -67,6 +67,7 @@ import {
   Trash2,
   Warehouse,
   ArrowLeftRight,
+  X,
 } from "lucide-react"
 import { InterAccountTransferDialog } from "@/components/finance/inter-account-transfer-dialog"
 import { ParticularsAutoCorrectInput } from "@/components/finance/particulars-autocorrect-input"
@@ -251,6 +252,8 @@ export default function FinanceDashboard() {
   // Filter States
   const [filterLeadId, setFilterLeadId] = useState<string>("all")
   const [filterType, setFilterType] = useState<string>("all")
+  const [filterCategory, setFilterCategory] = useState<string>("all")
+  const [filterAccountId, setFilterAccountId] = useState<string>("all")
   const [searchTerm, setSearchTerm] = useState("")
 
   // Image Upload States
@@ -259,13 +262,30 @@ export default function FinanceDashboard() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [lightboxImage, setLightboxImage] = useState<string | null>(null)
 
-  const loadJournalData = useCallback(async (preset: DatePreset, cStart: string, cEnd: string) => {
+  const loadJournalData = useCallback(async (
+    preset: DatePreset,
+    cStart: string,
+    cEnd: string,
+    overrides?: {
+      type?: string
+      leadId?: string
+      category?: string
+      financeAccountId?: string
+    }
+  ) => {
     setLoading(true)
     try {
       const { start, end } = getDateRange(preset, cStart, cEnd)
+      const activeType = overrides?.type ?? filterType
+      const activeLeadId = overrides?.leadId ?? filterLeadId
+      const activeCategory = overrides?.category ?? filterCategory
+      const activeAccountId = overrides?.financeAccountId ?? filterAccountId
+
       const params = new URLSearchParams({ startDate: start, endDate: end })
-      if (filterType !== "all") params.set("type", filterType)
-      if (filterLeadId !== "all") params.set("leadId", filterLeadId)
+      if (activeType !== "all") params.set("type", activeType)
+      if (activeLeadId !== "all") params.set("leadId", activeLeadId)
+      if (activeCategory !== "all") params.set("category", activeCategory)
+      if (activeAccountId !== "all") params.set("financeAccountId", activeAccountId)
 
       // Load transactions
       const txRes = await fetch(`/api/finance/transactions?${params.toString()}`)
@@ -280,7 +300,7 @@ export default function FinanceDashboard() {
     } finally {
       setLoading(false)
     }
-  }, [filterType, filterLeadId])
+  }, [filterType, filterLeadId, filterCategory, filterAccountId])
 
   // Keep old name as alias for places that still call loadData (e.g. after posting)
   const loadData = useCallback(() => loadJournalData(datePreset, customStart, customEnd), [loadJournalData, datePreset, customStart, customEnd])
@@ -421,6 +441,7 @@ export default function FinanceDashboard() {
     void loadVisitTeamMembers()
     void loadAccounts()
     void loadCategories()
+    void loadFinanceLeads()
   }, [])
 
   useEffect(() => {
@@ -458,6 +479,49 @@ export default function FinanceDashboard() {
 
   const resolveTxCategoryLabel = (tx: { category: string; categoryLabel?: string | null }) =>
     tx.categoryLabel || dbLabelMap[tx.category] || CATEGORY_LABELS[tx.category] || tx.category
+
+  const filterProjectOptions = React.useMemo(() => {
+    const map = new Map<string, string>()
+    for (const lead of financeLeads) {
+      if (lead?.id && lead?.name) map.set(lead.id, lead.name)
+    }
+    for (const tx of transactions) {
+      if (tx?.lead?.id && tx?.lead?.name && !map.has(tx.lead.id)) {
+        map.set(tx.lead.id, tx.lead.name)
+      }
+    }
+    return Array.from(map.entries())
+      .map(([id, name]) => ({ id, name }))
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }, [financeLeads, transactions])
+
+  const filterCategoryOptions = React.useMemo(() => {
+    const baseList: Array<{ key: string; label: string; type?: TransactionCategoryType }> =
+      dbCategories.length > 0
+        ? dbCategories.map((c) => ({ key: c.key, label: c.label, type: c.type }))
+        : [
+            ...EXPENSE_CATEGORIES.map((c) => ({ key: c.key, label: c.label, type: "OUTFLOW" as const })),
+            ...INCOME_CATEGORIES.map((c) => ({ key: c.key, label: c.label, type: "INFLOW" as const })),
+          ]
+
+    const filtered =
+      filterType === "INFLOW" || filterType === "OUTFLOW"
+        ? baseList.filter((c) => c.type === filterType)
+        : baseList
+
+    const seen = new Set<string>()
+    const result: Array<{ key: string; label: string }> = []
+    for (const item of filtered) {
+      if (!seen.has(item.key)) {
+        seen.add(item.key)
+        result.push({ key: item.key, label: item.label })
+      }
+    }
+    if (!seen.has("INTER_ACCOUNT_TRANSFER") && filterType === "all") {
+      result.push({ key: "INTER_ACCOUNT_TRANSFER", label: "Inter-Account Transfer" })
+    }
+    return result.sort((a, b) => a.label.localeCompare(b.label))
+  }, [dbCategories, filterType])
 
   const selectedCategory = activeCategories.find((item) => item.key === category)
 
@@ -1688,8 +1752,26 @@ export default function FinanceDashboard() {
                 <Select
                   value={filterType}
                   onValueChange={(v) => {
+                    let nextCategory = filterCategory
+                    if (nextCategory !== "all" && (v === "INFLOW" || v === "OUTFLOW")) {
+                      const source =
+                        dbCategories.length > 0
+                          ? dbCategories
+                          : [
+                              ...EXPENSE_CATEGORIES.map((c) => ({ key: c.key, type: "OUTFLOW" as const })),
+                              ...INCOME_CATEGORIES.map((c) => ({ key: c.key, type: "INFLOW" as const })),
+                            ]
+                      const stillValid = source.some((c) => c.key === nextCategory && c.type === v)
+                      if (!stillValid) {
+                        nextCategory = "all"
+                        setFilterCategory("all")
+                      }
+                    }
                     setFilterType(v)
-                    void loadJournalData(datePreset, customStart, customEnd)
+                    void loadJournalData(datePreset, customStart, customEnd, {
+                      type: v,
+                      category: nextCategory,
+                    })
                   }}
                 >
                   <SelectTrigger className="h-8 w-32 text-xs">
@@ -1701,6 +1783,99 @@ export default function FinanceDashboard() {
                     <SelectItem value="OUTFLOW">Outflow Only</SelectItem>
                   </SelectContent>
                 </Select>
+
+                {/* Project filter */}
+                <Select
+                  value={filterLeadId}
+                  onValueChange={(v) => {
+                    setFilterLeadId(v)
+                    void loadJournalData(datePreset, customStart, customEnd, { leadId: v })
+                  }}
+                >
+                  <SelectTrigger className="h-8 w-44 text-xs">
+                    <SelectValue placeholder="All Projects" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Projects</SelectItem>
+                    <SelectItem value="__unallocated__">Office / Unallocated</SelectItem>
+                    {filterProjectOptions.map((proj) => (
+                      <SelectItem key={proj.id} value={proj.id}>
+                        {proj.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                {/* Category filter */}
+                <Select
+                  value={filterCategory}
+                  onValueChange={(v) => {
+                    setFilterCategory(v)
+                    void loadJournalData(datePreset, customStart, customEnd, { category: v })
+                  }}
+                >
+                  <SelectTrigger className="h-8 w-44 text-xs">
+                    <SelectValue placeholder="All Categories" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Categories</SelectItem>
+                    {filterCategoryOptions.map((cat) => (
+                      <SelectItem key={cat.key} value={cat.key}>
+                        {cat.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                {/* Account filter */}
+                <Select
+                  value={filterAccountId}
+                  onValueChange={(v) => {
+                    setFilterAccountId(v)
+                    void loadJournalData(datePreset, customStart, customEnd, { financeAccountId: v })
+                  }}
+                >
+                  <SelectTrigger className="h-8 w-40 text-xs">
+                    <SelectValue placeholder="All Accounts" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Accounts</SelectItem>
+                    {accounts.map((acc) => (
+                      <SelectItem key={acc.id} value={acc.id}>
+                        {acc.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                {(filterType !== "all" ||
+                  filterLeadId !== "all" ||
+                  filterCategory !== "all" ||
+                  filterAccountId !== "all" ||
+                  searchTerm !== "") && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground gap-1"
+                    onClick={() => {
+                      setFilterType("all")
+                      setFilterLeadId("all")
+                      setFilterCategory("all")
+                      setFilterAccountId("all")
+                      setSearchTerm("")
+                      void loadJournalData(datePreset, customStart, customEnd, {
+                        type: "all",
+                        leadId: "all",
+                        category: "all",
+                        financeAccountId: "all",
+                      })
+                    }}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    Clear
+                  </Button>
+                )}
               </div>
             </CardHeader>
 
