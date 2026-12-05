@@ -66,7 +66,9 @@ import {
   Pencil,
   Trash2,
   Warehouse,
+  ArrowLeftRight,
 } from "lucide-react"
+import { InterAccountTransferDialog } from "@/components/finance/inter-account-transfer-dialog"
 import { uploadDirectGCSFile } from "@/lib/client-gcs-upload"
 import { downloadMoneyReceiptPDF } from "@/lib/money-receipt-pdf"
 
@@ -134,7 +136,7 @@ const INCOME_CATEGORIES: TransactionCategory[] = [
 
 const CATEGORY_LABELS: Record<string, string> = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].reduce(
   (labels, item) => ({ ...labels, [item.key]: item.label }),
-  {} as Record<string, string>
+  { INTER_ACCOUNT_TRANSFER: "Inter-Account Transfer" } as Record<string, string>
 )
 
 const CUSTOM_CATEGORY_STORAGE_KEY = "finance-custom-transaction-categories"
@@ -181,6 +183,7 @@ export default function FinanceDashboard() {
   const [transactions, setTransactions] = useState<any[]>([])
   const [leads, setLeads] = useState<any[]>([])
   const [accounts, setAccounts] = useState<any[]>([])
+  const [isTransferOpen, setIsTransferOpen] = useState(false)
   const [balances, setBalances] = useState({ cash: 0, bank: 0, total: 0 })
   const [loading, setLoading] = useState(true)
   const [activeTxId, setActiveTxId] = useState<string | null>(null)
@@ -878,7 +881,7 @@ export default function FinanceDashboard() {
           <p className="text-muted-foreground mt-1">Manage cash flow, project budgets, and office overheads.</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Link href="/crm/admin/finance/stock" prefetch={false}>
             <Button size="lg" variant="outline" className="gap-2">
               <Warehouse className="w-5 h-5 text-emerald-600" /> Stock & Office Goods
@@ -889,6 +892,29 @@ export default function FinanceDashboard() {
               <Users className="w-5 h-5 text-primary" /> Vendor AP Dashboard
             </Button>
           </Link>
+          <Button
+            size="lg"
+            variant="outline"
+            className="gap-2"
+            onClick={() => {
+              if (accounts.length < 2) {
+                toast.error("You need at least 2 active finance accounts to transfer balances")
+                return
+              }
+              setIsTransferOpen(true)
+            }}
+          >
+            <ArrowLeftRight className="w-5 h-5 text-blue-600" /> Inter-Account Transfer
+          </Button>
+          <InterAccountTransferDialog
+            open={isTransferOpen}
+            onOpenChange={setIsTransferOpen}
+            accounts={accounts}
+            onSuccess={() => {
+              void loadAccounts()
+              void loadData()
+            }}
+          />
 
           {/* LOG TRANSACTION TRIGGER */}
         <Dialog open={isLogOpen} onOpenChange={(open) => {
