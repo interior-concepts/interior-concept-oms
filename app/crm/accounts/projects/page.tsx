@@ -248,7 +248,7 @@ export default function AccountsProjectsPage() {
         }
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-7">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-7">
         {/* ── Unified Architectural KPI Ledger Strip ──────────── */}
         <motion.section
           aria-label="Financial Summary"
@@ -471,7 +471,7 @@ export default function AccountsProjectsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch pb-8"
+                className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6 items-stretch pb-8"
               >
                 {filteredProjects.map((project, index) => {
                   const pct =
