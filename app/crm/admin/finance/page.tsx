@@ -2063,47 +2063,51 @@ export default function FinanceDashboard() {
                     className="max-h-[70vh] overflow-auto border border-border rounded-lg"
                   >
                     <table className="w-full text-left border-collapse">
-                      <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur-sm">
+                      <thead className="sticky top-0 z-20 bg-muted shadow-sm">
                         <tr className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                        <th className="p-3">S/L</th>
-                        <th className="p-3">Voucher No.</th>
-                        <th className="p-3">Date</th>
-                        <th className="p-3">Particulars</th>
-                        <th className="p-3">Allocated Project</th>
-                        <th className="p-3">Category</th>
-                        <th className="p-3">Account</th>
-                        <th className="p-3">Recorder</th>
-                        <th className="p-3 text-center">Receipt</th>
-                        <th className="p-3 text-right">Inflow (BDT)</th>
-                        <th className="p-3 text-right">Outflow (BDT)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border text-sm">
-                      <tr className="bg-muted/60 border-b-2 border-border font-semibold">
-                        <td colSpan={9} className="p-3 text-xs uppercase tracking-wider text-muted-foreground">
-                          Total ({filteredTransactions.length}{" "}
-                          {filteredTransactions.length === 1 ? "transaction" : "transactions"})
-                          <span className="ml-3 font-normal normal-case">
-                            Net:{" "}
-                            <span
-                              className={
-                                netProfit >= 0
-                                  ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                                  : "text-rose-600 dark:text-rose-400 font-semibold"
-                              }
-                            >
-                              {netProfit >= 0 ? "+" : ""}
-                              {netProfit.toLocaleString()} BDT
+                          <th className="p-3">S/L</th>
+                          <th className="p-3">Voucher No.</th>
+                          <th className="p-3">Date</th>
+                          <th className="p-3">Particulars</th>
+                          <th className="p-3">Allocated Project</th>
+                          <th className="p-3">Category</th>
+                          <th className="p-3">Account</th>
+                          <th className="p-3">Recorder</th>
+                          <th className="p-3 text-center">Receipt</th>
+                          <th className="p-3 text-right sticky right-[135px] z-30 w-[135px] min-w-[135px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                            Inflow (BDT)
+                          </th>
+                          <th className="p-3 text-right sticky right-0 z-30 w-[135px] min-w-[135px] bg-muted">
+                            Outflow (BDT)
+                          </th>
+                        </tr>
+                        <tr className="bg-muted/95 border-b-2 border-border font-semibold text-sm">
+                          <td colSpan={9} className="p-3 text-xs uppercase tracking-wider text-muted-foreground">
+                            Total ({filteredTransactions.length}{" "}
+                            {filteredTransactions.length === 1 ? "transaction" : "transactions"})
+                            <span className="ml-3 font-normal normal-case">
+                              Net:{" "}
+                              <span
+                                className={
+                                  netProfit >= 0
+                                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                                    : "text-rose-600 dark:text-rose-400 font-semibold"
+                                }
+                              >
+                                {netProfit >= 0 ? "+" : ""}
+                                {netProfit.toLocaleString()} BDT
+                              </span>
                             </span>
-                          </span>
-                        </td>
-                        <td className="p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
-                          {totalInflow.toLocaleString()} BDT
-                        </td>
-                        <td className="p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
-                          {totalOutflow.toLocaleString()} BDT
-                        </td>
-                      </tr>
+                          </td>
+                          <td className="p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[135px] z-30 w-[135px] min-w-[135px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                            {totalInflow.toLocaleString()} BDT
+                          </td>
+                          <td className="p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[135px] min-w-[135px] bg-muted">
+                            {totalOutflow.toLocaleString()} BDT
+                          </td>
+                        </tr>
+                      </thead>
+                    <tbody className="divide-y divide-border text-sm">
                       {filteredTransactions.map((tx, idx) => {
                         const isActive = activeTxId === tx.id
                         const isDeletingThis = isDeleting === tx.id
@@ -2161,10 +2165,10 @@ export default function FinanceDashboard() {
                                   </div>
                                 )}
                               </td>
-                              <td className="p-3 text-right font-bold text-emerald-500">
+                              <td className={`p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[135px] z-10 w-[135px] min-w-[135px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] ${isActive ? "bg-card" : "bg-card"}`}>
                                 {tx.type === "INFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
                               </td>
-                              <td className="p-3 text-right font-bold text-rose-500">
+                              <td className="p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[135px] min-w-[135px] bg-card">
                                 {tx.type === "OUTFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
                               </td>
                             </tr>
