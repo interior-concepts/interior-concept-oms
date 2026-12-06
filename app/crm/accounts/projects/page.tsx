@@ -56,19 +56,19 @@ type Stats = {
 const STATUS_META: Record<string, { label: string; badgeClass: string }> = {
   FULL_PAID: {
     label: 'Full Paid',
-    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-0',
   },
   PARTIAL_PAID: {
     label: 'Partial Paid',
-    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25',
+    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-0',
   },
   PROCESSING: {
     label: 'Processing',
-    badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25',
+    badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-0',
   },
   PENDING: {
     label: 'Pending',
-    badgeClass: 'bg-muted text-muted-foreground border-border',
+    badgeClass: 'bg-black/5 dark:bg-white/10 text-muted-foreground border-0',
   },
 }
 
@@ -339,9 +339,9 @@ export default function AccountsProjectsPage() {
         {/* ── Unified Filter & View Toolbar ───────────────────── */}
         <section
           aria-label="Project filters and view controls"
-          className="pb-4 border-b border-border flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+          className="pb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
         >
-          <div className="flex flex-wrap items-center gap-2.5 flex-1">
+          <div className="flex flex-wrap items-center gap-3 flex-1">
             {/* Inset Search */}
             <label className="relative flex items-center w-full sm:w-64">
               <span className="sr-only">Search projects</span>
@@ -351,7 +351,7 @@ export default function AccountsProjectsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search client, location, or CRM..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-muted/40 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors neu-inset"
+                className="w-full pl-9 pr-3 py-2 rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:ring-1 focus:ring-primary/50 focus:outline-none transition-all neu-inset"
               />
             </label>
 
@@ -359,7 +359,7 @@ export default function AccountsProjectsPage() {
             <div
               role="group"
               aria-label="Filter by payment status"
-              className="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border neu-inset"
+              className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl neu-inset"
             >
               {filterOptions.map((opt) => {
                 const active = statusFilter === opt.key
@@ -368,9 +368,9 @@ export default function AccountsProjectsPage() {
                     key={opt.key}
                     type="button"
                     onClick={() => setStatusFilter(opt.key)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       active
-                        ? 'bg-card text-foreground surface-3d-sm'
+                        ? 'text-foreground surface-3d-sm'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -381,7 +381,7 @@ export default function AccountsProjectsPage() {
             </div>
 
             {/* Raised Month Selector */}
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-foreground surface-3d-sm">
+            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-foreground surface-3d-sm">
               <CalendarRange className="w-4 h-4 text-muted-foreground" />
               <span className="text-xs font-medium text-muted-foreground">Month:</span>
               <input
@@ -407,7 +407,7 @@ export default function AccountsProjectsPage() {
           <div
             role="group"
             aria-label="View mode"
-            className="inline-flex items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border self-start lg:self-auto neu-inset"
+            className="inline-flex items-center gap-1.5 p-1.5 rounded-xl self-start lg:self-auto neu-inset"
           >
             <button
               type="button"
@@ -440,12 +440,12 @@ export default function AccountsProjectsPage() {
 
         {/* ── Content Area ────────────────────────────────────── */}
         {loading ? (
-          <div className="flex h-60 flex-col items-center justify-center gap-2 text-muted-foreground bg-card border border-border rounded-xl surface-3d">
+          <div className="flex h-60 flex-col items-center justify-center gap-2 text-muted-foreground rounded-2xl surface-3d">
             <Loader2 className="h-6 w-6 animate-spin" />
             <p className="text-sm">Loading projects...</p>
           </div>
         ) : filteredProjects.length === 0 ? (
-          <div className="flex h-52 flex-col items-center justify-center gap-2 text-muted-foreground bg-card border border-border rounded-xl surface-3d">
+          <div className="flex h-52 flex-col items-center justify-center gap-2 text-muted-foreground rounded-2xl surface-3d">
             <p className="text-sm font-medium">No matching projects found.</p>
             {(searchQuery || statusFilter !== 'ALL' || selectedMonth) && (
               <button
@@ -511,7 +511,7 @@ export default function AccountsProjectsPage() {
                                   onValueChange={(value) => handleStatusChange(project.id, value)}
                                 >
                                   <SelectTrigger
-                                    className={`h-6 px-2.5 py-0 rounded-full text-xs font-medium border w-auto gap-1 ${statusMeta.badgeClass}`}
+                                    className={`h-6 px-2.5 py-0 rounded-full text-xs font-medium border-0 shadow-none w-auto gap-1 ${statusMeta.badgeClass}`}
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
@@ -662,7 +662,7 @@ export default function AccountsProjectsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22 }}
-                className="bg-card border border-border rounded-xl overflow-hidden surface-3d mb-8"
+                className="rounded-2xl overflow-hidden surface-3d mb-8"
               >
                 <div className="overflow-x-auto">
                   <Table>
@@ -707,7 +707,7 @@ export default function AccountsProjectsPage() {
                                   onValueChange={(value) => handleStatusChange(project.id, value)}
                                 >
                                   <SelectTrigger
-                                    className={`h-7 px-2.5 rounded-full text-xs font-medium border w-[125px] ${statusMeta.badgeClass}`}
+                                    className={`h-7 px-2.5 rounded-full text-xs font-medium border-0 shadow-none w-[125px] ${statusMeta.badgeClass}`}
                                   >
                                     <SelectValue />
                                   </SelectTrigger>

@@ -155,7 +155,7 @@
 
 .surface-3d {
   background-color: #eef1f6;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: none;
   box-shadow:
     8px 8px 18px #cfd5e2,
     -8px -8px 18px #ffffff;
@@ -163,7 +163,7 @@
 
 .dark .surface-3d {
   background-color: #1b1f27;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: none;
   box-shadow:
     8px 8px 18px #11141a,
     -8px -8px 18px #252b36;
@@ -171,7 +171,7 @@
 
 .surface-3d-sm {
   background-color: #eef1f6;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: none;
   box-shadow:
     4px 4px 10px #d0d6e3,
     -4px -4px 10px #ffffff;
@@ -179,7 +179,7 @@
 
 .dark .surface-3d-sm {
   background-color: #1b1f27;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: none;
   box-shadow:
     4px 4px 10px #11141a,
     -4px -4px 10px #252b36;
@@ -219,7 +219,7 @@
 
 .neu-inset {
   background-color: #e9edf4;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: none;
   box-shadow:
     inset 4px 4px 9px #cfd5e2,
     inset -4px -4px 9px #ffffff;
@@ -227,7 +227,7 @@
 
 .dark .neu-inset {
   background-color: #181c23;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  border: none;
   box-shadow:
     inset 4px 4px 9px #101318,
     inset -4px -4px 9px #232934;
