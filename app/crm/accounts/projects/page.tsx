@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { motion, AnimatePresence } from 'motion/react'
 import { CrmPageHeader } from '@/components/crm/shared/page-header'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -21,9 +21,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { toast } from '@/components/ui/sonner'
-import { LayoutGrid, Loader2, TableIcon, TrendingUp, TrendingDown, Wallet } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import {
+  ArrowRight,
+  CalendarRange,
+  Download,
+  LayoutGrid,
+  Loader2,
+  MapPin,
+  Search,
+  TableIcon,
+} from 'lucide-react'
 
 type ProjectData = {
   id: string
@@ -46,35 +53,27 @@ type Stats = {
   totalAgreementValue: number
 }
 
-function StatCard({
-  title,
-  value,
-  icon,
-  colorClass,
-  subtext,
-}: {
-  title: string
-  value: number
-  icon: React.ReactNode
-  colorClass: string
-  subtext?: string
-}) {
-  return (
-    <Card className="flex-1 min-w-[180px]">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <div className={`h-8 w-8 rounded-full flex items-center justify-center ${colorClass}`}>
-          {icon}
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className={`text-2xl font-bold tabular-nums ${colorClass.replace('bg-', 'text-').replace('/20', '')}`}>
-          ৳{value.toLocaleString()}
-        </div>
-        {subtext && <p className="text-xs text-muted-foreground mt-1">{subtext}</p>}
-      </CardContent>
-    </Card>
-  )
+const STATUS_META: Record<string, { label: string; badgeClass: string }> = {
+  FULL_PAID: {
+    label: 'Full Paid',
+    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+  },
+  PARTIAL_PAID: {
+    label: 'Partial Paid',
+    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25',
+  },
+  PROCESSING: {
+    label: 'Processing',
+    badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25',
+  },
+  PENDING: {
+    label: 'Pending',
+    badgeClass: 'bg-muted text-muted-foreground border-border',
+  },
+}
+
+function getStatusMeta(status: string | null) {
+  return STATUS_META[status || 'PENDING'] ?? STATUS_META.PENDING
 }
 
 export default function AccountsProjectsPage() {
@@ -83,8 +82,10 @@ export default function AccountsProjectsPage() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const [updatingId, setUpdatingId] = useState<string | null>(null)
-  const [viewMode, setViewMode] = useState<'table' | 'card'>('table')
+  const [viewMode, setViewMode] = useState<'table' | 'card'>('card')
   const [selectedMonth, setSelectedMonth] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState<string>('ALL')
 
   const fetchProjects = async () => {
     setLoading(true)
@@ -133,339 +134,634 @@ export default function AccountsProjectsPage() {
     }
   }
 
+  const statusCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      ALL: projects.length,
+      PARTIAL_PAID: 0,
+      FULL_PAID: 0,
+      PENDING: 0,
+      PROCESSING: 0,
+    }
+    for (const p of projects) {
+      const key = p.accountStatus || 'PENDING'
+      counts[key] = (counts[key] || 0) + 1
+    }
+    return counts
+  }, [projects])
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return projects.filter((p) => {
+      if (statusFilter !== 'ALL' && (p.accountStatus || 'PENDING') !== statusFilter) {
+        return false
+      }
+      if (!q) return true
+      return (
+        p.name.toLowerCase().includes(q) ||
+        (p.location || '').toLowerCase().includes(q) ||
+        p.srCrmName.toLowerCase().includes(q) ||
+        p.agreementType.replace(/_/g, ' ').toLowerCase().includes(q)
+      )
+    })
+  }, [projects, statusFilter, searchQuery])
+
+  const handleExportCsv = () => {
+    if (filteredProjects.length === 0) {
+      toast.error('No projects to export')
+      return
+    }
+    const headers = [
+      'Client Name',
+      'Location',
+      'Agreement Type',
+      'Sr. CRM',
+      'Status',
+      'Contract Value (BDT)',
+      'Paid (BDT)',
+      'Due (BDT)',
+      'Outflow (BDT)',
+      'Net Profit (BDT)',
+    ]
+    const escapeCsv = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`
+    const rows = filteredProjects.map((p) => [
+      p.name,
+      p.location || 'N/A',
+      p.agreementType.replace(/_/g, ' '),
+      p.srCrmName,
+      getStatusMeta(p.accountStatus).label,
+      p.agreementValue,
+      p.paid,
+      p.due,
+      p.totalOutflow,
+      p.profitMargin,
+    ])
+    const csv = [headers.map(escapeCsv).join(','), ...rows.map((r) => r.map(escapeCsv).join(','))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `projects-report${selectedMonth ? `-${selectedMonth}` : ''}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+    toast.success('Projects report exported')
+  }
+
+  const receivedPct =
+    stats && stats.totalAgreementValue > 0
+      ? ((stats.totalReceived / stats.totalAgreementValue) * 100).toFixed(1)
+      : '0.0'
+
+  const payablePct =
+    stats && stats.totalReceived > 0
+      ? ((stats.totalPayable / stats.totalReceived) * 100).toFixed(1)
+      : '0.0'
+
+  const pendingReceivableCount = projects.filter((p) => p.due > 0).length
+
+  const filterOptions = [
+    { key: 'ALL', label: `All (${statusCounts.ALL})` },
+    { key: 'PARTIAL_PAID', label: `Partial Paid (${statusCounts.PARTIAL_PAID})` },
+    { key: 'FULL_PAID', label: `Full Paid (${statusCounts.FULL_PAID})` },
+    ...(statusCounts.PROCESSING > 0
+      ? [{ key: 'PROCESSING', label: `Processing (${statusCounts.PROCESSING})` }]
+      : []),
+    ...(statusCounts.PENDING > 0
+      ? [{ key: 'PENDING', label: `Pending (${statusCounts.PENDING})` }]
+      : []),
+  ]
+
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-muted/25">
       <CrmPageHeader
         title="Projects"
         subtitle="Overview of all confirmed projects and their financial status."
+        actions={
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={loading || filteredProjects.length === 0}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-card border border-border text-foreground text-sm font-medium hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all surface-3d-sm disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Export Report</span>
+          </button>
+        }
       />
-      <div className="flex flex-col gap-4 p-4 md:gap-8 md:p-8 w-full flex-1">
 
-        {/* ── Financial Stats ───────────────────────────────── */}
-        <div className="flex flex-wrap gap-4">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+        {/* ── Unified Architectural KPI Ledger Strip ──────────── */}
+        <motion.section
+          aria-label="Financial Summary"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="bg-card border border-border rounded-xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border surface-3d overflow-hidden"
+        >
           {loading && !stats ? (
             [1, 2, 3].map((i) => (
-              <Card key={i} className="flex-1 min-w-[180px]">
-                <CardHeader className="pb-2">
-                  <div className="h-4 w-28 rounded bg-muted animate-pulse" />
-                </CardHeader>
-                <CardContent>
-                  <div className="h-8 w-32 rounded bg-muted animate-pulse" />
-                </CardContent>
-              </Card>
+              <div key={i} className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <div className="h-4 w-32 rounded bg-muted animate-pulse" />
+                <div className="h-8 w-40 rounded bg-muted animate-pulse" />
+                <div className="h-3 w-48 rounded bg-muted animate-pulse" />
+              </div>
             ))
           ) : stats ? (
             <>
-              <StatCard
-                title="Account Received"
-                value={stats.totalReceived}
-                icon={<TrendingUp className="h-4 w-4 text-emerald-600" />}
-                colorClass="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                subtext="Total payments collected"
-              />
-              <StatCard
-                title="Account Receivable"
-                value={stats.totalReceivable}
-                icon={<Wallet className="h-4 w-4 text-amber-600" />}
-                colorClass="bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                subtext="Remaining to collect from clients"
-              />
-              <StatCard
-                title="Account Payable"
-                value={stats.totalPayable}
-                icon={<TrendingDown className="h-4 w-4 text-rose-600" />}
-                colorClass="bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                subtext="Total outflow across all projects"
-              />
+              {/* KPI 1: Account Received */}
+              <article className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <header className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <h2 className="text-sm font-medium text-muted-foreground">Account Received</h2>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-medium tabular-nums">
+                    {receivedPct}% collected
+                  </span>
+                </header>
+                <div className="flex flex-col gap-1">
+                  <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                    <span className="text-muted-foreground font-semibold mr-0.5">৳</span>
+                    {stats.totalReceived.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Total payments collected across confirmed projects
+                  </p>
+                </div>
+              </article>
+
+              {/* KPI 2: Account Receivable */}
+              <article className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <header className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" aria-hidden="true" />
+                    <h2 className="text-sm font-medium text-muted-foreground">Account Receivable</h2>
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground tabular-nums">
+                    {pendingReceivableCount} pending
+                  </span>
+                </header>
+                <div className="flex flex-col gap-1">
+                  <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                    <span className="text-muted-foreground font-semibold mr-0.5">৳</span>
+                    {stats.totalReceivable.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Remaining balance to collect from clients
+                  </p>
+                </div>
+              </article>
+
+              {/* KPI 3: Account Payable */}
+              <article className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <header className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500" aria-hidden="true" />
+                    <h2 className="text-sm font-medium text-muted-foreground">Account Payable</h2>
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground tabular-nums">
+                    {payablePct}% of received
+                  </span>
+                </header>
+                <div className="flex flex-col gap-1">
+                  <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                    <span className="text-muted-foreground font-semibold mr-0.5">৳</span>
+                    {stats.totalPayable.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Total project outflow and vendor payables
+                  </p>
+                </div>
+              </article>
             </>
           ) : null}
-        </div>
+        </motion.section>
 
-        {/* ── Toolbar ───────────────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-4 border-b pb-4">
-          <div className="flex items-center space-x-2 rounded-md border p-1 w-fit">
-            <Button
-              variant={viewMode === 'table' ? 'secondary' : 'ghost'}
-              size="sm"
-              onClick={() => setViewMode('table')}
-              className="h-8"
+        {/* ── Unified Filter & View Toolbar ───────────────────── */}
+        <section
+          aria-label="Project filters and view controls"
+          className="pb-4 border-b border-border flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+        >
+          <div className="flex flex-wrap items-center gap-2.5 flex-1">
+            {/* Inset Search */}
+            <label className="relative flex items-center w-full sm:w-64">
+              <span className="sr-only">Search projects</span>
+              <Search className="w-4 h-4 text-muted-foreground absolute left-3 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search client, location, or CRM..."
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-muted/40 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors neu-inset"
+              />
+            </label>
+
+            {/* Inset Status Filter Pills */}
+            <div
+              role="group"
+              aria-label="Filter by payment status"
+              className="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border neu-inset"
             >
-              <TableIcon className="mr-2 h-4 w-4" />
-              Table
-            </Button>
-            <Button
-              variant={viewMode === 'card' ? 'secondary' : 'ghost'}
-              size="sm"
-              onClick={() => setViewMode('card')}
-              className="h-8"
-            >
-              <LayoutGrid className="mr-2 h-4 w-4" />
-              Grid
-            </Button>
+              {filterOptions.map((opt) => {
+                const active = statusFilter === opt.key
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setStatusFilter(opt.key)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                      active
+                        ? 'bg-card text-foreground surface-3d-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Raised Month Selector */}
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-foreground surface-3d-sm">
+              <CalendarRange className="w-4 h-4 text-muted-foreground" />
+              <span className="text-xs font-medium text-muted-foreground">Month:</span>
+              <input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                aria-label="Filter by month"
+                className="bg-transparent border-0 p-0 text-xs font-medium text-foreground focus:outline-none"
+              />
+              {selectedMonth && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedMonth('')}
+                  className="ml-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </label>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold">Month:</span>
-            <input
-              type="month"
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-card text-foreground border border-border p-1.5 rounded-md h-9 text-sm"
-            />
-            {selectedMonth && (
-              <Button variant="ghost" size="sm" onClick={() => setSelectedMonth('')} className="h-9">
-                Clear
-              </Button>
+
+          {/* Inset View Switcher (Grid Default) */}
+          <div
+            role="group"
+            aria-label="View mode"
+            className="inline-flex items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border self-start lg:self-auto neu-inset"
+          >
+            <button
+              type="button"
+              aria-pressed={viewMode === 'table'}
+              onClick={() => setViewMode('table')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                viewMode === 'table'
+                  ? 'bg-primary text-primary-foreground btn-3d-primary'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <TableIcon className="w-3.5 h-3.5" />
+              <span>Table</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'card'}
+              onClick={() => setViewMode('card')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                viewMode === 'card'
+                  ? 'bg-primary text-primary-foreground btn-3d-primary'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Grid</span>
+            </button>
+          </div>
+        </section>
+
+        {/* ── Content Area ────────────────────────────────────── */}
+        {loading ? (
+          <div className="flex h-60 flex-col items-center justify-center gap-2 text-muted-foreground bg-card border border-border rounded-xl surface-3d">
+            <Loader2 className="h-6 w-6 animate-spin" />
+            <p className="text-sm">Loading projects...</p>
+          </div>
+        ) : filteredProjects.length === 0 ? (
+          <div className="flex h-52 flex-col items-center justify-center gap-2 text-muted-foreground bg-card border border-border rounded-xl surface-3d">
+            <p className="text-sm font-medium">No matching projects found.</p>
+            {(searchQuery || statusFilter !== 'ALL' || selectedMonth) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('')
+                  setStatusFilter('ALL')
+                  setSelectedMonth('')
+                }}
+                className="text-xs text-primary hover:underline cursor-pointer"
+              >
+                Reset filters
+              </button>
             )}
           </div>
-        </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            {viewMode === 'card' ? (
+              <motion.section
+                key="grid-view"
+                aria-label="Confirmed projects grid"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch pb-8"
+              >
+                {filteredProjects.map((project, index) => {
+                  const pct =
+                    project.agreementValue > 0
+                      ? Math.min(100, Math.round((project.paid / project.agreementValue) * 100))
+                      : 0
+                  const marginPct =
+                    project.agreementValue > 0
+                      ? ((project.profitMargin / project.agreementValue) * 100).toFixed(1)
+                      : '0.0'
+                  const statusMeta = getStatusMeta(project.accountStatus)
 
-      {viewMode === 'table' ? (
-        <Card className="flex-1 overflow-hidden border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow-sm">
-          <CardContent className="p-0 sm:p-6">
-            <div className="rounded-md sm:border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Client Name</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Agreement Type</TableHead>
-                    <TableHead>Sr. CRM</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Agreement Value</TableHead>
-                    <TableHead className="text-right">Paid</TableHead>
-                    <TableHead className="text-right">Due</TableHead>
-                    <TableHead className="text-right">Total Outflow</TableHead>
-                    <TableHead className="text-right">Profit Margin</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {loading ? (
-                    <TableRow>
-                      <TableCell colSpan={10} className="h-48 text-center">
-                        <div className="flex flex-col items-center justify-center space-y-2 text-muted-foreground">
-                          <Loader2 className="h-6 w-6 animate-spin" />
-                          <p>Loading projects...</p>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ) : projects.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={10} className="h-48 text-center text-muted-foreground">
-                        No projects found.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    projects.map((project) => (
-                      <TableRow
-                        key={project.id}
-                        className="cursor-pointer hover:bg-muted/40 transition-colors"
-                        onClick={() => router.push(`/crm/accounts/projects/${project.id}`)}
-                      >
-                        <TableCell className="font-medium">
-                          <Link
-                            href={`/crm/accounts/projects/${project.id}`}
-                            prefetch={false}
-                            className="text-primary hover:underline font-semibold"
-                          >
-                            {project.name}
-                          </Link>
-                        </TableCell>
-                        <TableCell>
-                          <div
-                            className="max-w-[150px] truncate"
-                            title={project.location || 'N/A'}
-                          >
-                            {project.location || 'N/A'}
+                  return (
+                    <motion.article
+                      key={project.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.3,
+                        delay: Math.min(index * 0.045, 0.35),
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      onClick={() => router.push(`/crm/accounts/projects/${project.id}`)}
+                      className="h-full bg-card border border-border hover:border-primary/60 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5 cursor-pointer surface-3d surface-3d-interactive"
+                    >
+                      <div className="flex flex-col gap-4">
+                        <header className="flex items-start justify-between gap-3">
+                          <div className="flex flex-col gap-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="text-lg font-semibold text-foreground truncate">
+                                {project.name}
+                              </h3>
+                              <div onClick={(e) => e.stopPropagation()}>
+                                <Select
+                                  disabled={updatingId === project.id}
+                                  value={project.accountStatus || 'PENDING'}
+                                  onValueChange={(value) => handleStatusChange(project.id, value)}
+                                >
+                                  <SelectTrigger
+                                    className={`h-6 px-2.5 py-0 rounded-full text-xs font-medium border w-auto gap-1 ${statusMeta.badgeClass}`}
+                                  >
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="PENDING">Pending</SelectItem>
+                                    <SelectItem value="PROCESSING">Processing</SelectItem>
+                                    <SelectItem value="PARTIAL_PAID">Partial Paid</SelectItem>
+                                    <SelectItem value="FULL_PAID">Full Paid</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                            <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                              <MapPin className="w-3.5 h-3.5 shrink-0" />
+                              <span className="truncate">{project.location || 'No location'}</span>
+                            </p>
                           </div>
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="font-normal">
+
+                          <span className="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md border border-border text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                             {project.agreementType.replace(/_/g, ' ')}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>{project.srCrmName}</TableCell>
-                        <TableCell>
-                          <div onClick={(e) => e.stopPropagation()}>
-                            <Select
-                              disabled={updatingId === project.id}
-                              value={project.accountStatus || 'PENDING'}
-                              onValueChange={(value) => handleStatusChange(project.id, value)}
-                            >
-                              <SelectTrigger className="h-8 w-[130px]">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="PENDING">Pending</SelectItem>
-                                <SelectItem value="PROCESSING">Processing</SelectItem>
-                                <SelectItem value="PARTIAL_PAID">Partial Paid</SelectItem>
-                                <SelectItem value="FULL_PAID">Full Paid</SelectItem>
-                              </SelectContent>
-                            </Select>
+                          </span>
+                        </header>
+
+                        {/* Hairline-Divided Financial Matrix */}
+                        <div className="border-y border-border divide-y divide-border">
+                          <div className="grid grid-cols-2 gap-4 py-3.5">
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-xs font-medium text-muted-foreground">
+                                Contract Value
+                              </span>
+                              <span className="text-xl font-bold text-foreground tabular-nums">
+                                ৳{project.agreementValue.toLocaleString()}
+                              </span>
+                            </div>
+                            <div className="flex flex-col gap-0.5 items-end">
+                              <span className="text-xs font-medium text-muted-foreground">
+                                Net Profit
+                              </span>
+                              <div className="flex items-baseline gap-2 flex-wrap justify-end">
+                                <span
+                                  className={`text-xs font-semibold tabular-nums ${
+                                    project.profitMargin >= 0
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-rose-600 dark:text-rose-400'
+                                  }`}
+                                >
+                                  {marginPct}% margin
+                                </span>
+                                <span className="text-xl font-bold text-foreground tabular-nums">
+                                  ৳{project.profitMargin.toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          ৳{project.agreementValue.toLocaleString()}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums text-emerald-600 dark:text-emerald-400">
-                          ৳{project.paid.toLocaleString()}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums text-rose-600 dark:text-rose-400">
-                          ৳{project.due.toLocaleString()}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums text-rose-500">
-                          ৳{project.totalOutflow.toLocaleString()}
-                        </TableCell>
-                        <TableCell className={`text-right tabular-nums font-semibold ${project.profitMargin >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-                          ৳{project.profitMargin.toLocaleString()}
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </div>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="flex-1 overflow-auto">
-          {loading ? (
-            <div className="flex h-48 flex-col items-center justify-center space-y-2 text-muted-foreground">
-              <Loader2 className="h-6 w-6 animate-spin" />
-              <p>Loading projects...</p>
-            </div>
-          ) : projects.length === 0 ? (
-            <div className="flex h-48 items-center justify-center text-muted-foreground">
-              No projects found.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-8">
-              {projects.map((project) => (
-                <Card
-                  key={project.id}
-                  className="flex flex-col hover:shadow-md transition-shadow cursor-pointer hover:bg-muted/40"
-                  onClick={() => router.push(`/crm/accounts/projects/${project.id}`)}
-                >
-                  <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle className="text-base">
-                          <Link
-                            href={`/crm/accounts/projects/${project.id}`}
-                            prefetch={false}
-                            className="text-primary hover:underline font-semibold"
-                          >
-                            {project.name}
-                          </Link>
-                        </CardTitle>
-                        <p
-                          className="text-sm text-muted-foreground mt-1 truncate max-w-[200px]"
-                          title={project.location || 'No location'}
-                        >
-                          {project.location || 'No location'}
-                        </p>
-                      </div>
-                      <Badge variant="outline" className="font-normal text-xs whitespace-nowrap">
-                        {project.agreementType.replace(/_/g, ' ')}
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="flex flex-col gap-4 flex-1">
-                    <div className="flex flex-col gap-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Sr. CRM</span>
-                        <span className="font-medium">{project.srCrmName}</span>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">Status</span>
-                        <div onClick={(e) => e.stopPropagation()}>
-                          <Select
-                            disabled={updatingId === project.id}
-                            value={project.accountStatus || 'PENDING'}
-                            onValueChange={(value) => handleStatusChange(project.id, value)}
-                          >
-                            <SelectTrigger className="h-7 w-[120px] text-xs">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="PENDING">Pending</SelectItem>
-                              <SelectItem value="PROCESSING">Processing</SelectItem>
-                              <SelectItem value="PARTIAL_PAID">Partial Paid</SelectItem>
-                              <SelectItem value="FULL_PAID">Full Paid</SelectItem>
-                            </SelectContent>
-                          </Select>
+
+                          <div className="grid grid-cols-3 gap-2 py-3">
+                            <div className="flex flex-col">
+                              <span className="text-xs text-muted-foreground">Paid</span>
+                              <span className="text-sm font-semibold text-foreground tabular-nums">
+                                ৳{project.paid.toLocaleString()}
+                              </span>
+                            </div>
+                            <div className="flex flex-col">
+                              <span className="text-xs text-muted-foreground">Due</span>
+                              <span
+                                className={`text-sm font-semibold tabular-nums ${
+                                  project.due > 0
+                                    ? 'text-amber-600 dark:text-amber-400'
+                                    : 'text-muted-foreground'
+                                }`}
+                              >
+                                ৳{project.due.toLocaleString()}
+                              </span>
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <span className="text-xs text-muted-foreground">Outflow</span>
+                              <span className="text-sm font-semibold text-muted-foreground tabular-nums">
+                                ৳{project.totalOutflow.toLocaleString()}
+                              </span>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="mt-auto space-y-2 rounded-md bg-muted/50 p-3 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Value</span>
-                        <span className="font-medium tabular-nums">৳{project.agreementValue.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Paid</span>
-                        <span className="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">৳{project.paid.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Due</span>
-                        <span className="font-medium text-rose-600 dark:text-rose-400 tabular-nums">৳{project.due.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between border-t pt-2 mt-2">
-                        <span className="text-muted-foreground">Total Outflow</span>
-                        <span className="font-medium text-rose-500 tabular-nums">৳{project.totalOutflow.toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between border-t pt-2 mt-2">
-                        <span className="font-medium">{project.profitMargin >= 0 ? 'Profit' : 'Loss'}</span>
-                        <span className={`font-bold tabular-nums ${project.profitMargin >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-                          ৳{project.profitMargin.toLocaleString()}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Payment progress bar */}
-                    {(() => {
-                      const pct = project.agreementValue > 0
-                        ? Math.min(100, Math.round((project.paid / project.agreementValue) * 100))
-                        : 0
-                      return (
-                        <div className="space-y-1">
-                          <div className="flex justify-between items-center text-xs">
-                            <span className="text-muted-foreground">Payment Progress</span>
-                            <span className={`font-bold ${pct === 100 ? 'text-emerald-500' : pct >= 50 ? 'text-amber-500' : 'text-rose-500'}`}>
+                      <footer className="flex flex-col gap-3.5">
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-medium text-muted-foreground">
+                              Payment Progress
+                            </span>
+                            <span
+                              className={`font-semibold tabular-nums ${
+                                pct === 100
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-foreground'
+                              }`}
+                            >
                               {pct}%
                             </span>
                           </div>
-                          <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all ${
+                          <div className="w-full h-2 rounded-full bg-muted overflow-hidden track-3d">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${pct}%` }}
+                              transition={{
+                                duration: 0.6,
+                                delay: Math.min(index * 0.045, 0.35) + 0.1,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className={`h-full rounded-full ${
                                 pct === 100
                                   ? 'bg-emerald-500'
                                   : pct >= 50
-                                  ? 'bg-amber-400'
+                                  ? 'bg-amber-500'
                                   : 'bg-rose-500'
                               }`}
-                              style={{ width: `${pct}%` }}
                             />
                           </div>
                         </div>
-                      )
-                    })()}
 
-                    <Link
-                      href={`/crm/accounts/projects/${project.id}`}
-                      prefetch={false}
-                      className="w-full text-center text-xs text-primary hover:underline py-1"
-                    >
-                      View Ledger →
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-xs text-muted-foreground truncate">
+                            Sr. CRM:{' '}
+                            <strong className="text-sm font-semibold text-foreground">
+                              {project.srCrmName}
+                            </strong>
+                          </span>
+                          <Link
+                            href={`/crm/accounts/projects/${project.id}`}
+                            prefetch={false}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0 group"
+                          >
+                            <span>View Ledger</span>
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                          </Link>
+                        </div>
+                      </footer>
+                    </motion.article>
+                  )
+                })}
+              </motion.section>
+            ) : (
+              <motion.section
+                key="table-view"
+                aria-label="Confirmed projects table"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+                className="bg-card border border-border rounded-xl overflow-hidden surface-3d mb-8"
+              >
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/50">
+                        <TableHead>Client &amp; Location</TableHead>
+                        <TableHead>Agreement</TableHead>
+                        <TableHead>Sr. CRM</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead className="text-right">Value</TableHead>
+                        <TableHead className="text-right">Paid</TableHead>
+                        <TableHead className="text-right">Due</TableHead>
+                        <TableHead className="text-right">Outflow</TableHead>
+                        <TableHead className="text-right">Profit</TableHead>
+                        <TableHead className="text-right">Action</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredProjects.map((project) => {
+                        const statusMeta = getStatusMeta(project.accountStatus)
+                        return (
+                          <TableRow
+                            key={project.id}
+                            className="cursor-pointer hover:bg-muted/40 transition-colors"
+                            onClick={() => router.push(`/crm/accounts/projects/${project.id}`)}
+                          >
+                            <TableCell>
+                              <div className="font-semibold text-foreground">{project.name}</div>
+                              <div className="text-xs text-muted-foreground truncate max-w-[200px]">
+                                {project.location || 'N/A'}
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-xs font-medium text-muted-foreground">
+                              {project.agreementType.replace(/_/g, ' ')}
+                            </TableCell>
+                            <TableCell className="text-sm">{project.srCrmName}</TableCell>
+                            <TableCell>
+                              <div onClick={(e) => e.stopPropagation()}>
+                                <Select
+                                  disabled={updatingId === project.id}
+                                  value={project.accountStatus || 'PENDING'}
+                                  onValueChange={(value) => handleStatusChange(project.id, value)}
+                                >
+                                  <SelectTrigger
+                                    className={`h-7 px-2.5 rounded-full text-xs font-medium border w-[125px] ${statusMeta.badgeClass}`}
+                                  >
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="PENDING">Pending</SelectItem>
+                                    <SelectItem value="PROCESSING">Processing</SelectItem>
+                                    <SelectItem value="PARTIAL_PAID">Partial Paid</SelectItem>
+                                    <SelectItem value="FULL_PAID">Full Paid</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-right tabular-nums">
+                              ৳{project.agreementValue.toLocaleString()}
+                            </TableCell>
+                            <TableCell className="text-right tabular-nums text-emerald-600 dark:text-emerald-400">
+                              ৳{project.paid.toLocaleString()}
+                            </TableCell>
+                            <TableCell className="text-right tabular-nums text-amber-600 dark:text-amber-400">
+                              ৳{project.due.toLocaleString()}
+                            </TableCell>
+                            <TableCell className="text-right tabular-nums text-muted-foreground">
+                              ৳{project.totalOutflow.toLocaleString()}
+                            </TableCell>
+                            <TableCell
+                              className={`text-right tabular-nums font-semibold ${
+                                project.profitMargin >= 0
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-rose-600 dark:text-rose-400'
+                              }`}
+                            >
+                              ৳{project.profitMargin.toLocaleString()}
+                            </TableCell>
+                            <TableCell className="text-right">
+                              <Link
+                                href={`/crm/accounts/projects/${project.id}`}
+                                prefetch={false}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-xs font-semibold text-primary hover:underline"
+                              >
+                                View Ledger
+                              </Link>
+                            </TableCell>
+                          </TableRow>
+                        )
+                      })}
+                    </TableBody>
+                  </Table>
+                </div>
+              </motion.section>
+            )}
+          </AnimatePresence>
+        )}
+      </main>
     </div>
   )
 }
