@@ -2,6 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { format } from "date-fns"
+import { DateRangePicker, type DateRange } from "@/components/ui/date-range-picker"
 import {
   Card,
   CardContent,
@@ -201,9 +203,10 @@ export default function FinanceDashboard() {
   const [isDeleting, setIsDeleting] = useState<string | null>(null)
 
   // Journal date filter states
-  const [datePreset, setDatePreset] = useState<DatePreset>("today")
+  const [datePreset, setDatePreset] = useState<DatePreset>("this_month")
   const [customStart, setCustomStart] = useState(getTodayStr())
   const [customEnd, setCustomEnd] = useState(getTodayStr())
+  const [customRange, setCustomRange] = useState<DateRange | undefined>(undefined)
 
   // Transaction Log Form States
   const [isLogOpen, setIsLogOpen] = useState(false)
@@ -985,12 +988,25 @@ export default function FinanceDashboard() {
 
   const handlePresetChange = (preset: DatePreset) => {
     setDatePreset(preset)
+    setCustomRange(undefined)
     void loadJournalData(preset, customStart, customEnd)
   }
 
-  const handleCustomDateApply = () => {
-    setDatePreset("custom")
-    void loadJournalData("custom", customStart, customEnd)
+  const handleDateRangeChange = (range: DateRange | undefined) => {
+    setCustomRange(range)
+    if (!range?.from) {
+      setDatePreset("this_month")
+      void loadJournalData("this_month", customStart, customEnd)
+      return
+    }
+    if (range.from && range.to) {
+      const nextStart = format(range.from, "yyyy-MM-dd")
+      const nextEnd = format(range.to, "yyyy-MM-dd")
+      setCustomStart(nextStart)
+      setCustomEnd(nextEnd)
+      setDatePreset("custom")
+      void loadJournalData("custom", nextStart, nextEnd)
+    }
   }
 
   return (
@@ -1816,31 +1832,16 @@ export default function FinanceDashboard() {
                   </button>
                 ))}
 
-                {/* Custom Date Picker */}
-                <div className="flex items-center gap-1.5">
-                  <Input
-                    type="date"
-                    className={`h-8 w-36 text-xs ${
+                {/* Custom Date Range Picker */}
+                <div className="w-64">
+                  <DateRangePicker
+                    value={customRange}
+                    onChange={handleDateRangeChange}
+                    placeholder="Custom date range"
+                    className={`h-8 text-xs ${
                       datePreset === "custom" ? "border-foreground ring-1 ring-foreground" : ""
                     }`}
-                    value={customStart}
-                    onChange={(e) => setCustomStart(e.target.value)}
                   />
-                  <span className="text-xs text-muted-foreground">→</span>
-                  <Input
-                    type="date"
-                    className={`h-8 w-36 text-xs ${
-                      datePreset === "custom" ? "border-foreground ring-1 ring-foreground" : ""
-                    }`}
-                    value={customEnd}
-                    onChange={(e) => setCustomEnd(e.target.value)}
-                  />
-                  <button
-                    onClick={handleCustomDateApply}
-                    className="rounded-full px-3 py-1.5 text-xs font-semibold border border-border bg-muted hover:bg-accent hover:text-accent-foreground transition-all"
-                  >
-                    Apply
-                  </button>
                 </div>
 
                 {/* Type filter */}
@@ -2078,6 +2079,31 @@ export default function FinanceDashboard() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border text-sm">
+                      <tr className="bg-muted/60 border-b-2 border-border font-semibold">
+                        <td colSpan={9} className="p-3 text-xs uppercase tracking-wider text-muted-foreground">
+                          Total ({filteredTransactions.length}{" "}
+                          {filteredTransactions.length === 1 ? "transaction" : "transactions"})
+                          <span className="ml-3 font-normal normal-case">
+                            Net:{" "}
+                            <span
+                              className={
+                                netProfit >= 0
+                                  ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                                  : "text-rose-600 dark:text-rose-400 font-semibold"
+                              }
+                            >
+                              {netProfit >= 0 ? "+" : ""}
+                              {netProfit.toLocaleString()} BDT
+                            </span>
+                          </span>
+                        </td>
+                        <td className="p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                          {totalInflow.toLocaleString()} BDT
+                        </td>
+                        <td className="p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
+                          {totalOutflow.toLocaleString()} BDT
+                        </td>
+                      </tr>
                       {filteredTransactions.map((tx, idx) => {
                         const isActive = activeTxId === tx.id
                         const isDeletingThis = isDeleting === tx.id
