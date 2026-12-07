@@ -162,7 +162,7 @@ export async function GET(request: NextRequest) {
         const isFiltered = Boolean(startDateStr || endDateStr)
         const totalPaid = isFiltered ? totalInflow : allTimeTotalPaid
         const paymentDue = agreementValue !== null ? agreementValue - allTimeTotalPaid : null
-        const allTimeProfitEstimate = agreementValue !== null ? agreementValue - allTimeTotalOutflow : null
+        const allTimeProfitEstimate = allTimeTotalPaid - allTimeTotalOutflow
 
         return NextResponse.json({
           success: true,

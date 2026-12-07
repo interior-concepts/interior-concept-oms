@@ -83,7 +83,7 @@ export async function GET(request: NextRequest) {
       const totalOutflow = p.transactions.filter((t) => t.type === 'OUTFLOW').reduce((sum, t) => sum + t.amount, 0)
       const agreementValue = p.agreementValue ?? 0
       const due = agreementValue - paid
-      const profitMargin = agreementValue - totalOutflow
+      const profitMargin = paid - totalOutflow
 
       // Auto-compute status based on payment progress
       const computedStatus = computeAutoStatus(paid, agreementValue)

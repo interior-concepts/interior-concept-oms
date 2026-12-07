@@ -196,7 +196,7 @@ export default function ProjectDetailPage() {
   const displayTotalPaid = report?.totalPaid ?? 0
   const displayTotalExpense = report?.totalOutflow ?? 0
   const displayDue = report?.paymentDue ?? (agreementValue !== null ? agreementValue - displayTotalPaid : null)
-  const displayProfit = report?.profitEstimate ?? (agreementValue !== null ? agreementValue - displayTotalExpense : null)
+  const displayProfit = report?.profitEstimate ?? (displayTotalPaid - displayTotalExpense)
 
   const activeCategoryTotals = report?.categoryTotals || {}
   const filteredTransactionsByDate = report?.transactions || []

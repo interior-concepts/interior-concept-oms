@@ -479,8 +479,8 @@ export default function AccountsProjectsPage() {
                       ? Math.min(100, Math.round((project.paid / project.agreementValue) * 100))
                       : 0
                   const marginPct =
-                    project.agreementValue > 0
-                      ? ((project.profitMargin / project.agreementValue) * 100).toFixed(1)
+                    project.paid > 0
+                      ? ((project.profitMargin / project.paid) * 100).toFixed(1)
                       : '0.0'
                   const statusMeta = getStatusMeta(project.accountStatus)
 
