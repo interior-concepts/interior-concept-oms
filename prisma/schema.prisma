@@ -1439,7 +1439,7 @@ model VendorBankAccount {
 model VendorAgreement {
   id                String                    @id @default(cuid())
   vendorId          String
-  leadId            String
+  leadId            String?
   agreementValue    Float
   workScope         String?
   workStatus        VendorWorkStatus          @default(NOT_STARTED)
@@ -1450,7 +1450,7 @@ model VendorAgreement {
   updatedAt         DateTime                  @updatedAt
 
   vendor            Vendor                    @relation(fields: [vendorId], references: [id])
-  lead              Lead                      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  lead              Lead?                     @relation(fields: [leadId], references: [id], onDelete: Cascade)
   revisions         VendorAgreementRevision[]
   milestones        VendorPaymentMilestone[]
   payments          VendorPayment[]

@@ -1499,7 +1499,7 @@ export default function FinanceDashboard() {
                           <SelectContent>
                             {vendorAgreements.map((ag) => (
                               <SelectItem key={ag.id} value={ag.id}>
-                                {ag.lead?.name ?? "Unknown Project"}
+                                {ag.lead?.name ?? (ag.leadId ? "Unknown Project" : "Office (Overhead)")}
                                 {ag.workScope ? ` — ${ag.workScope}` : ""} — Due: ৳{(ag.balance ?? 0).toLocaleString()}
                               </SelectItem>
                             ))}

@@ -256,7 +256,7 @@ CREATE TABLE IF NOT EXISTS "Vendor" (
 CREATE TABLE IF NOT EXISTS "VendorAgreement" (
     "id" TEXT NOT NULL,
     "vendorId" TEXT NOT NULL,
-    "leadId" TEXT NOT NULL,
+    "leadId" TEXT,
     "agreementValue" DOUBLE PRECISION NOT NULL,
     "workScope" TEXT,
     "workStatus" "VendorWorkStatus" NOT NULL DEFAULT 'NOT_STARTED',
@@ -268,6 +268,7 @@ CREATE TABLE IF NOT EXISTS "VendorAgreement" (
 
     CONSTRAINT "VendorAgreement_pkey" PRIMARY KEY ("id")
 );
+ALTER TABLE "VendorAgreement" ALTER COLUMN "leadId" DROP NOT NULL;
 
 CREATE TABLE IF NOT EXISTS "VendorAgreementRevision" (
     "id" TEXT NOT NULL,

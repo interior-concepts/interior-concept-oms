@@ -26,7 +26,12 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       const agreementValue = ag.agreementValue || 0
       return {
         ...ag,
-        lead: ag.lead ?? { id: ag.leadId, name: "Unknown Project", stage: "N/A", location: null },
+        lead: ag.lead ?? {
+          id: ag.leadId ?? "OFFICE",
+          name: ag.leadId ? "Unknown Project" : "Office (Overhead)",
+          stage: ag.leadId ? "N/A" : "OVERHEAD",
+          location: null,
+        },
         totalPaid,
         balance: agreementValue - totalPaid,
         paidPercent: agreementValue > 0 ? (totalPaid / agreementValue) * 100 : 0,

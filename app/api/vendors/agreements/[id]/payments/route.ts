@@ -110,7 +110,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           date: paymentDate ? new Date(paymentDate) : new Date(),
           category: expenseCategory,
           recordedById: dbUserId,
-          leadId: agreement.lead.id,
+          leadId: agreement.lead?.id ?? null,
           ...(validFinanceAccountId ? { financeAccountId: validFinanceAccountId } : {}),
         },
       })

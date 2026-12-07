@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Loader2, FileDown } from 'lucide-react'
 import { toast } from 'sonner'
+import ProjectVendorsTab from '@/components/vendors/project-vendors-tab'
 
 const CATEGORY_LABELS: Record<string, string> = {
   OFFICE_RENT: 'Office Rent',
@@ -502,6 +503,16 @@ export default function OverheadsPage() {
       ) : (
         <div className="text-center py-8 text-muted-foreground">Processing report...</div>
       )}
+
+      {/* Office Vendors Section (shared with Admin Overheads) */}
+      <div className="pt-2">
+        <ProjectVendorsTab
+          scope="OFFICE"
+          onDataChanged={() => {
+            void loadMonthlyReport(selectedMonth)
+          }}
+        />
+      </div>
       </div>
     </div>
   )

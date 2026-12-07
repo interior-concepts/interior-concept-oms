@@ -78,7 +78,7 @@ export async function GET() {
     for (const ag of agreements) {
       const totalPaid = ag.payments ? ag.payments.reduce((s, p) => s + (p.amount || 0), 0) : 0
       const balance = (ag.agreementValue || 0) - totalPaid
-      const leadName = ag.lead?.name || "Unknown Project"
+      const leadName = ag.lead?.name || (ag.leadId ? "Unknown Project" : "Office (Overhead)")
 
       if (!vendorMap.has(ag.vendorId)) {
         if (ag.vendor) {
@@ -100,7 +100,7 @@ export async function GET() {
       const entry = vendorMap.get(ag.vendorId)!
       // Count unique projects, not agreements: a vendor can have several
       // agreements on the same project for different work scopes.
-      entry.projectIds.add(ag.leadId)
+      entry.projectIds.add(ag.leadId ?? "OFFICE")
       entry.projectCount = entry.projectIds.size
       entry.totalAgreed += ag.agreementValue || 0
       entry.totalPaid += totalPaid

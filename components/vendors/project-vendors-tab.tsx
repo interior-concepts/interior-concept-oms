@@ -93,7 +93,7 @@ type Revision = {
 type VendorAgreement = {
   id: string
   vendorId: string
-  leadId: string
+  leadId: string | null
   agreementValue: number
   workScope: string | null
   workStatus: "NOT_STARTED" | "IN_PROGRESS" | "WORK_DONE" | "CLOSED"
@@ -105,7 +105,7 @@ type VendorAgreement = {
   paidPercent: number
   retentionHeld: number
   vendor: Vendor
-  lead: { id: string; name: string }
+  lead: { id: string; name: string } | null
   milestones: Milestone[]
   payments: Payment[]
   revisions: Revision[]
@@ -123,7 +123,16 @@ const WORK_STATUS_BADGES: Record<string, { label: string; className: string }> =
   CLOSED: { label: "Closed / Fully Paid", className: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300" },
 }
 
-export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
+export default function ProjectVendorsTab({
+  leadId = null,
+  scope = "PROJECT",
+  onDataChanged,
+}: {
+  leadId?: string | null
+  scope?: "PROJECT" | "OFFICE"
+  onDataChanged?: () => void
+}) {
+  const isOffice = scope === "OFFICE" || !leadId
   const [agreements, setAgreements] = useState<VendorAgreement[]>([])
   const [availableVendors, setAvailableVendors] = useState<Vendor[]>([])
   const [financeAccounts, setFinanceAccounts] = useState<FinanceAccount[]>([])
@@ -170,7 +179,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
     setLoading(true)
     try {
       const [agRes, venRes, accRes] = await Promise.all([
-        fetch(`/api/vendors/agreements?leadId=${leadId}`),
+        fetch(isOffice ? "/api/vendors/agreements?scope=OFFICE" : `/api/vendors/agreements?leadId=${leadId}`),
         fetch("/api/vendors"),
         fetch("/api/finance/accounts"),
       ])
@@ -184,7 +193,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
     } finally {
       setLoading(false)
     }
-  }, [leadId])
+  }, [leadId, isOffice])
 
   useEffect(() => {
     fetchAgreements()
@@ -212,7 +221,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          leadId,
+          ...(isOffice ? { scope: "OFFICE" } : { leadId }),
           vendorId: assignForm.vendorId,
           agreementValue: parseFloat(assignForm.agreementValue),
           workScope: assignForm.workScope,
@@ -226,6 +235,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       setShowAssignModal(false)
       setAssignForm({ vendorId: "", agreementValue: "", workScope: "", retentionPercent: "0", notes: "" })
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Something went wrong")
     } finally {
@@ -245,6 +255,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       if (!json.success) { toast.error(json.error ?? "Failed to update work status"); return }
       toast.success("Work status updated!")
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Failed to update work status")
     }
@@ -262,6 +273,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       if (!json.success) { toast.error(json.error ?? "Failed to update retention"); return }
       toast.success(ag.retentionReleased ? "Retention status reset to held" : "Retention amount marked as released!")
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Failed to update retention")
     }
@@ -302,7 +314,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
           paymentMethod: paymentForm.paymentMethod,
           note: paymentForm.note,
           vendor: paymentAgreement.vendor,
-          project: { name: paymentAgreement.lead.name },
+          project: { name: paymentAgreement.lead?.name ?? (isOffice ? "Office (Overhead)" : "Project") },
           agreement: {
             agreementValue: paymentAgreement.agreementValue,
             totalPaid: paymentAgreement.totalPaid + parseFloat(paymentForm.amount),
@@ -321,6 +333,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
         paymentDate: new Date().toISOString().split("T")[0],
       })
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Something went wrong")
     } finally {
@@ -357,6 +370,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       setRevisionAgreement(null)
       setRevisionForm({ newValue: "", changeReason: "" })
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Something went wrong")
     } finally {
@@ -392,6 +406,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       setMilestoneAgreement(null)
       setMilestoneForm({ title: "", amount: "", dueDate: "", notes: "" })
       fetchAgreements()
+      onDataChanged?.()
     } catch {
       toast.error("Something went wrong")
     } finally {
@@ -439,7 +454,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
-            <Users className="w-5 h-5 text-primary" /> Project Vendors & Accounts Payable
+            <Users className="w-5 h-5 text-primary" /> {isOffice ? "Office Vendors & Accounts Payable" : "Project Vendors & Accounts Payable"}
           </h2>
           <p className="text-sm text-muted-foreground">
             Manage vendor contracts, milestones, and payments for this project.
@@ -497,7 +512,9 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
         <Card className="border border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-14 text-center gap-3">
             <Users className="w-10 h-10 text-muted-foreground/40" />
-            <p className="text-muted-foreground font-medium">No vendors assigned to this project yet.</p>
+            <p className="text-muted-foreground font-medium">
+              {isOffice ? "No vendors assigned to Office yet." : "No vendors assigned to this project yet."}
+            </p>
             <Button onClick={() => setShowAssignModal(true)} variant="outline" className="gap-2 mt-1">
               <PlusCircle className="w-4 h-4" /> Assign First Vendor
             </Button>
@@ -694,7 +711,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
       <Dialog open={showAssignModal} onOpenChange={setShowAssignModal}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Assign Vendor to Project</DialogTitle>
+            <DialogTitle>{isOffice ? "Assign Vendor to Office" : "Assign Vendor to Project"}</DialogTitle>
             <DialogDescription>
               Select a vendor from your master list and define the contract agreement value.
               The same vendor can be assigned multiple times for different work scopes.
@@ -1045,7 +1062,7 @@ export default function ProjectVendorsTab({ leadId }: { leadId: string }) {
                                 paymentMethod: p.paymentMethod,
                                 note: p.note,
                                 vendor: detailAgreement.vendor,
-                                project: { name: detailAgreement.lead.name },
+                                project: { name: detailAgreement.lead?.name ?? (isOffice ? "Office (Overhead)" : "Project") },
                                 agreement: {
                                   agreementValue: detailAgreement.agreementValue,
                                   totalPaid: detailAgreement.totalPaid,

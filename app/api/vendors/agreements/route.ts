@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server"
 import { VendorWorkStatus } from "@/generated/prisma/client"
 
 // GET /api/vendors/agreements?leadId=xxx  — all agreements for a project
+// GET /api/vendors/agreements?scope=OFFICE — all agreements for office/overhead
 // GET /api/vendors/agreements?vendorId=xxx — all agreements for a vendor
 export async function GET(request: NextRequest) {
   try {
@@ -13,14 +14,16 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const leadId = searchParams.get("leadId")
     const vendorId = searchParams.get("vendorId")
+    const scope = searchParams.get("scope")
 
-    if (!leadId && !vendorId) {
-      return NextResponse.json({ success: false, error: "leadId or vendorId is required" }, { status: 400 })
+    if (!leadId && !vendorId && scope !== "OFFICE") {
+      return NextResponse.json({ success: false, error: "leadId, vendorId, or scope=OFFICE is required" }, { status: 400 })
     }
 
     const agreements = await prisma.vendorAgreement.findMany({
       where: {
         ...(leadId ? { leadId } : {}),
+        ...(scope === "OFFICE" ? { leadId: null } : {}),
         ...(vendorId ? { vendorId } : {}),
       },
       include: {
@@ -80,14 +83,16 @@ export async function POST(request: NextRequest) {
     const {
       vendorId,
       leadId,
+      scope,
       agreementValue,
       workScope,
       retentionPercent,
       notes,
     } = body
 
+    const isOffice = scope === "OFFICE" || !leadId
     if (!vendorId) return NextResponse.json({ success: false, error: "vendorId is required" }, { status: 400 })
-    if (!leadId) return NextResponse.json({ success: false, error: "leadId is required" }, { status: 400 })
+    if (!isOffice && !leadId) return NextResponse.json({ success: false, error: "leadId is required" }, { status: 400 })
     if (!agreementValue || agreementValue <= 0) {
       return NextResponse.json({ success: false, error: "agreementValue must be greater than 0" }, { status: 400 })
     }
@@ -95,7 +100,7 @@ export async function POST(request: NextRequest) {
     const agreement = await prisma.vendorAgreement.create({
       data: {
         vendorId,
-        leadId,
+        leadId: isOffice ? null : leadId,
         agreementValue: parseFloat(agreementValue),
         workScope: workScope?.trim() || null,
         retentionPercent: parseFloat(retentionPercent ?? 0),
