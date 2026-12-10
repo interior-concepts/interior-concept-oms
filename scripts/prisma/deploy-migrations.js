@@ -147,53 +147,53 @@ async function runPreflightDatabaseFixes() {
       ALTER TABLE "FollowUp" ADD COLUMN IF NOT EXISTS "objection" "ClientObjection";
 
 -- 5. Enums for Missing Models
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'VendorStatus') THEN
       CREATE TYPE "VendorStatus" AS ENUM ('ACTIVE', 'DISABLED');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'VendorType') THEN
       CREATE TYPE "VendorType" AS ENUM ('SUPPLIER', 'CONTRACTOR', 'PAINTER', 'CARPENTER', 'SERVICE_PROVIDER', 'FREELANCER', 'OTHER');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'VendorWorkStatus') THEN
       CREATE TYPE "VendorWorkStatus" AS ENUM ('NOT_STARTED', 'IN_PROGRESS', 'WORK_DONE', 'CLOSED');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'VendorPaymentMethod') THEN
       CREATE TYPE "VendorPaymentMethod" AS ENUM ('CASH', 'BANK_TRANSFER', 'CHEQUE', 'MOBILE_BANKING');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'StockCategory') THEN
       CREATE TYPE "StockCategory" AS ENUM ('STATIONERY_OFFICE', 'PANTRY_HYGIENE', 'IT_EQUIPMENT', 'BOARD', 'LAMINATE_HPL', 'HARDWARE', 'FITTINGS', 'PAINT_FINISHES', 'LIGHTING_ELECTRICAL', 'GLASS_MIRROR', 'RAW_MATERIALS', 'TOOLS_CONSUMABLES', 'OTHER');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'StockMovementType') THEN
       CREATE TYPE "StockMovementType" AS ENUM ('STOCK_IN', 'DEPARTMENT_ISSUE', 'STAFF_ISSUE', 'PROJECT_ISSUE', 'PROJECT_RETURN', 'VENDOR_RETURN', 'ADJUSTMENT');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'SupplierStatus') THEN
       CREATE TYPE "SupplierStatus" AS ENUM ('ACTIVE', 'INACTIVE');
     END IF;
-  END $;
+  END $$;
 
-DO $ BEGIN
+DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'QuotationWorkType') THEN
       CREATE TYPE "QuotationWorkType" AS ENUM ('DETAIL', 'SHORT', 'FURNITURE', 'ELECTRICAL');
     END IF;
-  END $;
+  END $$;
 
 -- 6. Create Missing Tables If Not Exist
 CREATE TABLE IF NOT EXISTS "FinanceAccount" (
