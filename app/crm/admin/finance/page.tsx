@@ -2118,7 +2118,7 @@ export default function FinanceDashboard() {
                               onClick={() => setActiveTxId(isActive ? null : tx.id)}
                             >
                               <td className="p-3 text-xs font-medium text-muted-foreground">
-                                {tx.serialNo || idx + 1}
+                                {idx + 1}
                               </td>
                               <td className="p-3 text-xs font-mono font-medium">
                                 {tx.voucherNo || "-"}

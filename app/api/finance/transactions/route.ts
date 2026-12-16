@@ -90,9 +90,10 @@ export async function GET(request: NextRequest) {
           },
           financeAccount: true,
         },
-        orderBy: {
-          date: "desc",
-        },
+        orderBy: [
+          { date: "desc" },
+          { serialNo: "desc" },
+        ],
         // Cap at 500 rows for performance; pagination can be added later
         take: 500,
       }),
