@@ -1010,28 +1010,28 @@ export default function FinanceDashboard() {
   }
 
   return (
-    <div className="p-6 w-full space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Finance & Accounts</h1>
-          <p className="text-muted-foreground mt-1">Manage cash flow, project budgets, and office overheads.</p>
+    <div className="p-3 sm:p-4 lg:p-6 w-full space-y-4 lg:space-y-6">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground">Finance & Accounts</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">Manage cash flow, project budgets, and office overheads.</p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <Link href="/crm/admin/finance/stock" prefetch={false}>
-            <Button size="lg" variant="outline" className="gap-2">
-              <Warehouse className="w-5 h-5 text-emerald-600" /> Stock & Office Goods
+            <Button size="sm" variant="outline" className="gap-1.5 h-9 px-3 text-xs sm:text-sm">
+              <Warehouse className="w-4 h-4 text-emerald-600 shrink-0" /> Stock & Office Goods
             </Button>
           </Link>
           <Link href="/crm/admin/finance/vendors" prefetch={false}>
-            <Button size="lg" variant="outline" className="gap-2">
-              <Users className="w-5 h-5 text-primary" /> Vendor AP Dashboard
+            <Button size="sm" variant="outline" className="gap-1.5 h-9 px-3 text-xs sm:text-sm">
+              <Users className="w-4 h-4 text-primary shrink-0" /> Vendor AP Dashboard
             </Button>
           </Link>
           <Button
-            size="lg"
+            size="sm"
             variant="outline"
-            className="gap-2"
+            className="gap-1.5 h-9 px-3 text-xs sm:text-sm"
             onClick={() => {
               if (accounts.length < 2) {
                 toast.error("You need at least 2 active finance accounts to transfer balances")
@@ -1040,7 +1040,7 @@ export default function FinanceDashboard() {
               setIsTransferOpen(true)
             }}
           >
-            <ArrowLeftRight className="w-5 h-5 text-blue-600" /> Inter-Account Transfer
+            <ArrowLeftRight className="w-4 h-4 text-blue-600 shrink-0" /> Inter-Account Transfer
           </Button>
           <InterAccountTransferDialog
             open={isTransferOpen}
@@ -1068,8 +1068,8 @@ export default function FinanceDashboard() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button size="lg" className="gap-2">
-              <PlusCircle className="w-5 h-5" /> Log Transaction
+            <Button size="sm" className="gap-1.5 h-9 px-3 text-xs sm:text-sm">
+              <PlusCircle className="w-4 h-4 shrink-0" /> Log Transaction
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md max-h-[85vh] overflow-y-auto bg-card border border-border">
@@ -1641,7 +1641,7 @@ export default function FinanceDashboard() {
         const bankAccountBalance = bankAccount ? Number(bankAccount.balance) || 0 : balances.bank
 
         return (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-5">
             <Card
               role="button"
               tabIndex={0}
@@ -1654,12 +1654,12 @@ export default function FinanceDashboard() {
               }}
               className="hover:ring-2 hover:ring-indigo-500/50 transition-all cursor-pointer bg-gradient-to-br from-indigo-500/10 via-indigo-600/5 to-transparent border border-indigo-500/20 backdrop-blur-md h-full"
             >
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-indigo-400">Total Assets</CardTitle>
-                <DollarSign className="w-5 h-5 text-indigo-400" />
+              <CardHeader className="flex flex-row items-center justify-between pb-1.5 px-4 pt-4 lg:px-6 lg:pt-6">
+                <CardTitle className="text-xs sm:text-sm font-medium text-indigo-400">Total Assets</CardTitle>
+                <DollarSign className="w-4 h-4 lg:w-5 lg:h-5 text-indigo-400 shrink-0" />
               </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-extrabold text-foreground">
+              <CardContent className="px-4 pb-4 lg:px-6 lg:pb-6">
+                <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-foreground tabular-nums">
                   {totalAssets.toLocaleString("en-US")} BDT
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -1669,12 +1669,12 @@ export default function FinanceDashboard() {
             </Card>
 
             <Card className="bg-gradient-to-br from-emerald-500/10 via-emerald-600/5 to-transparent border border-emerald-500/20 backdrop-blur-md">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
-                <Building className="w-5 h-5 text-emerald-400" />
+              <CardHeader className="flex flex-row items-center justify-between pb-1.5 px-4 pt-4 lg:px-6 lg:pt-6">
+                <CardTitle className="text-xs sm:text-sm font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
+                <Building className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0" />
               </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-extrabold text-foreground">
+              <CardContent className="px-4 pb-4 lg:px-6 lg:pb-6">
+                <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-foreground tabular-nums">
                   {cashDrawerBalance.toLocaleString("en-US")} BDT
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -1684,12 +1684,12 @@ export default function FinanceDashboard() {
             </Card>
 
             <Card className="bg-gradient-to-br from-sky-500/10 via-sky-600/5 to-transparent border border-sky-500/20 backdrop-blur-md">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
-                <Building className="w-5 h-5 text-sky-400" />
+              <CardHeader className="flex flex-row items-center justify-between pb-1.5 px-4 pt-4 lg:px-6 lg:pt-6">
+                <CardTitle className="text-xs sm:text-sm font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
+                <Building className="w-4 h-4 lg:w-5 lg:h-5 text-sky-400 shrink-0" />
               </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-extrabold text-foreground">
+              <CardContent className="px-4 pb-4 lg:px-6 lg:pb-6">
+                <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-foreground tabular-nums">
                   {bankAccountBalance.toLocaleString("en-US")} BDT
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -1770,19 +1770,19 @@ export default function FinanceDashboard() {
         {/* TAB 1: DAILY JOURNAL */}
         <TabsContent value="ledger" className="space-y-4">
           <Card>
-            <CardHeader className="flex flex-col gap-4 pb-4">
-              <div className="flex flex-row items-start justify-between gap-4">
+            <CardHeader className="flex flex-col gap-3 px-4 py-4 lg:px-6 lg:py-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <CardTitle>Daily Journal</CardTitle>
-                  <CardDescription>Real-time transaction tracker covering all inflows and outflows.</CardDescription>
+                  <CardTitle className="text-lg lg:text-xl">Daily Journal</CardTitle>
+                  <CardDescription className="text-xs sm:text-sm">Real-time transaction tracker covering all inflows and outflows.</CardDescription>
                 </div>
                 {/* Search + Download */}
-                <div className="flex items-center gap-2 shrink-0">
-                  <div className="relative">
+                <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                  <div className="relative flex-1 sm:flex-initial">
                     <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       placeholder="Search journal..."
-                      className="pl-9 w-56"
+                      className="pl-9 w-full sm:w-52 lg:w-56 h-9"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -1822,7 +1822,7 @@ export default function FinanceDashboard() {
                   <button
                     key={key}
                     onClick={() => handlePresetChange(key)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-all ${
+                    className={`rounded-full px-3 py-1 text-xs font-semibold border transition-all ${
                       datePreset === key
                         ? "bg-foreground text-background border-foreground shadow-sm"
                         : "bg-muted text-muted-foreground border-border hover:bg-accent hover:text-accent-foreground"
@@ -1833,7 +1833,7 @@ export default function FinanceDashboard() {
                 ))}
 
                 {/* Custom Date Range Picker */}
-                <div className="w-64">
+                <div className="w-full sm:w-56 lg:w-64">
                   <DateRangePicker
                     value={customRange}
                     onChange={handleDateRangeChange}
@@ -1870,7 +1870,7 @@ export default function FinanceDashboard() {
                     })
                   }}
                 >
-                  <SelectTrigger className="h-8 w-32 text-xs">
+                  <SelectTrigger className="h-8 w-[calc(50%-0.25rem)] sm:w-32 text-xs">
                     <SelectValue placeholder="Type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1888,7 +1888,7 @@ export default function FinanceDashboard() {
                     void loadJournalData(datePreset, customStart, customEnd, { leadId: v })
                   }}
                 >
-                  <SelectTrigger className="h-8 w-44 text-xs">
+                  <SelectTrigger className="h-8 w-[calc(50%-0.25rem)] sm:w-40 lg:w-44 text-xs">
                     <SelectValue placeholder="All Projects" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1910,7 +1910,7 @@ export default function FinanceDashboard() {
                     void loadJournalData(datePreset, customStart, customEnd, { category: v })
                   }}
                 >
-                  <SelectTrigger className="h-8 w-44 text-xs">
+                  <SelectTrigger className="h-8 w-[calc(50%-0.25rem)] sm:w-40 lg:w-44 text-xs">
                     <SelectValue placeholder="All Categories" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1931,7 +1931,7 @@ export default function FinanceDashboard() {
                     void loadJournalData(datePreset, customStart, customEnd, { financeAccountId: v })
                   }}
                 >
-                  <SelectTrigger className="h-8 w-40 text-xs">
+                  <SelectTrigger className="h-8 w-[calc(50%-0.25rem)] sm:w-36 lg:w-40 text-xs">
                     <SelectValue placeholder="All Accounts" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1975,7 +1975,7 @@ export default function FinanceDashboard() {
               </div>
             </CardHeader>
 
-            <CardContent>
+            <CardContent className="px-3 pb-4 sm:px-4 lg:px-6 lg:pb-6">
               {loading ? (
                 // ── Skeleton ────────────────────────────────────────────────
                 <div className="overflow-x-auto border border-border rounded-lg">
@@ -2020,206 +2020,360 @@ export default function FinanceDashboard() {
                   <p className="text-sm">No transactions found for this period.</p>
                 </div>
               ) : (
-                <div className="space-y-1.5">
-                  {/* Top synchronized horizontal scrollbar */}
-                  <div
-                    ref={topScrollRef}
-                    onScroll={() => {
-                      if (isSyncingScrollRef.current) return
-                      if (topScrollRef.current && tableScrollRef.current) {
-                        isSyncingScrollRef.current = true
-                        tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft
-                        requestAnimationFrame(() => {
-                          isSyncingScrollRef.current = false
-                        })
-                      }
-                    }}
-                    className="overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
-                    style={{ height: 14 }}
-                  >
-                    <div style={{ width: Math.max(tableScrollWidth, 1), height: 1 }} />
+                <>
+                  {/* Mobile Card View (< md) */}
+                  <div className="md:hidden space-y-2.5">
+                    <div className="rounded-lg border border-border bg-muted/60 p-3 space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between font-semibold">
+                        <span className="uppercase tracking-wider text-muted-foreground">
+                          Total ({filteredTransactions.length}{" "}
+                          {filteredTransactions.length === 1 ? "tx" : "txs"})
+                        </span>
+                        <span
+                          className={
+                            netProfit >= 0
+                              ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                              : "text-rose-600 dark:text-rose-400 font-bold"
+                          }
+                        >
+                          Net: {netProfit >= 0 ? "+" : ""}
+                          {netProfit.toLocaleString()} BDT
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between pt-1 border-t border-border/60">
+                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                          Inflow: {totalInflow.toLocaleString()} BDT
+                        </span>
+                        <span className="font-semibold text-rose-600 dark:text-rose-400">
+                          Outflow: {totalOutflow.toLocaleString()} BDT
+                        </span>
+                      </div>
+                    </div>
+
+                    {filteredTransactions.map((tx, idx) => {
+                      const isActive = activeTxId === tx.id
+                      const isDeletingThis = isDeleting === tx.id
+                      return (
+                        <div
+                          key={tx.id}
+                          onClick={() => setActiveTxId(isActive ? null : tx.id)}
+                          className={`rounded-lg border border-border p-3 space-y-2 cursor-pointer transition-colors ${
+                            isActive ? "bg-primary/5 border-primary/40" : "bg-card hover:bg-muted/20"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                                <span className="font-semibold">#{idx + 1}</span>
+                                <span className="font-mono">{tx.voucherNo || "-"}</span>
+                                <span>•</span>
+                                <span>
+                                  {new Date(tx.date).toLocaleDateString("en-US", {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                  })}
+                                </span>
+                              </div>
+                              <p className="text-sm font-semibold text-foreground break-words">
+                                {tx.particular}
+                              </p>
+                            </div>
+                            <span
+                              className={`text-sm font-bold whitespace-nowrap tabular-nums ${
+                                tx.type === "INFLOW" ? "text-emerald-500" : "text-rose-500"
+                              }`}
+                            >
+                              {tx.type === "INFLOW" ? "+" : "-"}
+                              {tx.amount.toLocaleString()} BDT
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                            {tx.lead ? (
+                              <Badge variant="secondary" className="font-semibold text-[11px]">
+                                {tx.lead.name}
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline" className="text-[11px] text-muted-foreground">
+                                Office (Overhead)
+                              </Badge>
+                            )}
+                            <Badge variant="outline" className="text-[11px]">
+                              {tx.financeAccount?.name || "Unknown Account"}
+                            </Badge>
+                            <span className="text-[11px] text-muted-foreground">
+                              {resolveTxCategoryLabel(tx)}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+                            <span>By {tx.recordedBy?.fullName || "—"}</span>
+                            {tx.imageUrl && (
+                              <button
+                                type="button"
+                                className="inline-flex items-center gap-1 text-primary font-medium"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  setLightboxImage(tx.imageUrl)
+                                }}
+                              >
+                                <ImageIcon className="w-3.5 h-3.5" />
+                                Receipt
+                              </button>
+                            )}
+                          </div>
+
+                          {isActive && (
+                            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-7 text-xs gap-1.5"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  openEditTransaction(tx)
+                                }}
+                              >
+                                <Pencil className="w-3 h-3" />
+                                Edit
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="destructive"
+                                className="h-7 text-xs gap-1.5"
+                                disabled={isDeletingThis}
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handleDeleteTransaction(tx.id)
+                                }}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                                {isDeletingThis ? "Deleting..." : "Delete"}
+                              </Button>
+                              {tx.type === "INFLOW" && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="h-7 text-xs gap-1.5 border-emerald-500/50 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    handleDownloadMoneyReceipt(tx)
+                                  }}
+                                >
+                                  <FileDown className="w-3.5 h-3.5" />
+                                  Money Receipt PDF
+                                </Button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
 
-                  <div
-                    ref={(el) => {
-                      tableScrollRef.current = el
-                      if (el) {
-                        const nextWidth = el.scrollWidth
-                        if (nextWidth !== tableScrollWidth) {
-                          setTableScrollWidth(nextWidth)
+                  {/* Desktop / Laptop / Tablet Table View (md+) */}
+                  <div className="hidden md:block space-y-1.5">
+                    {/* Top synchronized horizontal scrollbar */}
+                    <div
+                      ref={topScrollRef}
+                      onScroll={() => {
+                        if (isSyncingScrollRef.current) return
+                        if (topScrollRef.current && tableScrollRef.current) {
+                          isSyncingScrollRef.current = true
+                          tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft
+                          requestAnimationFrame(() => {
+                            isSyncingScrollRef.current = false
+                          })
                         }
-                      }
-                    }}
-                    onScroll={() => {
-                      if (isSyncingScrollRef.current) return
-                      if (topScrollRef.current && tableScrollRef.current) {
-                        isSyncingScrollRef.current = true
-                        topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft
-                        requestAnimationFrame(() => {
-                          isSyncingScrollRef.current = false
-                        })
-                      }
-                    }}
-                    className="max-h-[70vh] overflow-auto border border-border rounded-lg"
-                  >
-                    <table className="w-full text-left border-collapse">
-                      <thead className="sticky top-0 z-20 bg-muted shadow-sm">
-                        <tr className="border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                          <th className="p-3">S/L</th>
-                          <th className="p-3">Voucher No.</th>
-                          <th className="p-3">Date</th>
-                          <th className="p-3">Particulars</th>
-                          <th className="p-3">Allocated Project</th>
-                          <th className="p-3">Category</th>
-                          <th className="p-3">Account</th>
-                          <th className="p-3">Recorder</th>
-                          <th className="p-3 text-center">Receipt</th>
-                          <th className="p-3 text-right sticky right-[135px] z-30 w-[135px] min-w-[135px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
-                            Inflow (BDT)
-                          </th>
-                          <th className="p-3 text-right sticky right-0 z-30 w-[135px] min-w-[135px] bg-muted">
-                            Outflow (BDT)
-                          </th>
-                        </tr>
-                        <tr className="bg-muted/95 border-b-2 border-border font-semibold text-sm">
-                          <td colSpan={9} className="p-3 text-xs uppercase tracking-wider text-muted-foreground">
-                            Total ({filteredTransactions.length}{" "}
-                            {filteredTransactions.length === 1 ? "transaction" : "transactions"})
-                            <span className="ml-3 font-normal normal-case">
-                              Net:{" "}
-                              <span
-                                className={
-                                  netProfit >= 0
-                                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                                    : "text-rose-600 dark:text-rose-400 font-semibold"
-                                }
-                              >
-                                {netProfit >= 0 ? "+" : ""}
-                                {netProfit.toLocaleString()} BDT
+                      }}
+                      className="overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
+                      style={{ height: 14 }}
+                    >
+                      <div style={{ width: Math.max(tableScrollWidth, 1), height: 1 }} />
+                    </div>
+
+                    <div
+                      ref={(el) => {
+                        tableScrollRef.current = el
+                        if (el) {
+                          const nextWidth = el.scrollWidth
+                          if (nextWidth !== tableScrollWidth) {
+                            setTableScrollWidth(nextWidth)
+                          }
+                        }
+                      }}
+                      onScroll={() => {
+                        if (isSyncingScrollRef.current) return
+                        if (topScrollRef.current && tableScrollRef.current) {
+                          isSyncingScrollRef.current = true
+                          topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft
+                          requestAnimationFrame(() => {
+                            isSyncingScrollRef.current = false
+                          })
+                        }
+                      }}
+                      className="max-h-[68vh] overflow-auto border border-border rounded-lg"
+                    >
+                      <table className="w-full text-left border-collapse">
+                        <thead className="sticky top-0 z-20 bg-muted shadow-sm">
+                          <tr className="border-b border-border text-[11px] xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                            <th className="p-2 lg:p-2.5 xl:p-3 whitespace-nowrap">S/L</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 whitespace-nowrap">Voucher No.</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 whitespace-nowrap">Date</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3">Particulars</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 whitespace-nowrap">Allocated Project</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3">Category</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3">Account</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3">Recorder</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 text-center whitespace-nowrap">Receipt</th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 text-right sticky right-[104px] xl:right-[130px] z-30 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
+                              Inflow (BDT)
+                            </th>
+                            <th className="p-2 lg:p-2.5 xl:p-3 text-right sticky right-0 z-30 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] bg-muted whitespace-nowrap">
+                              Outflow (BDT)
+                            </th>
+                          </tr>
+                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-xs xl:text-sm">
+                            <td colSpan={9} className="p-2 lg:p-2.5 xl:p-3 text-xs uppercase tracking-wider text-muted-foreground">
+                              Total ({filteredTransactions.length}{" "}
+                              {filteredTransactions.length === 1 ? "transaction" : "transactions"})
+                              <span className="ml-3 font-normal normal-case">
+                                Net:{" "}
+                                <span
+                                  className={
+                                    netProfit >= 0
+                                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                                      : "text-rose-600 dark:text-rose-400 font-semibold"
+                                  }
+                                >
+                                  {netProfit >= 0 ? "+" : ""}
+                                  {netProfit.toLocaleString()} BDT
+                                </span>
                               </span>
-                            </span>
-                          </td>
-                          <td className="p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[135px] z-30 w-[135px] min-w-[135px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
-                            {totalInflow.toLocaleString()} BDT
-                          </td>
-                          <td className="p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[135px] min-w-[135px] bg-muted">
-                            {totalOutflow.toLocaleString()} BDT
-                          </td>
-                        </tr>
-                      </thead>
-                    <tbody className="divide-y divide-border text-sm">
-                      {filteredTransactions.map((tx, idx) => {
-                        const isActive = activeTxId === tx.id
-                        const isDeletingThis = isDeleting === tx.id
-                        return (
-                          <React.Fragment key={tx.id}>
-                            <tr
-                              className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
-                              onClick={() => setActiveTxId(isActive ? null : tx.id)}
-                            >
-                              <td className="p-3 text-xs font-medium text-muted-foreground">
-                                {idx + 1}
-                              </td>
-                              <td className="p-3 text-xs font-mono font-medium">
-                                {tx.voucherNo || "-"}
-                              </td>
-                              <td className="p-3 text-xs whitespace-nowrap">
-                                {new Date(tx.date).toLocaleDateString("en-US", {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                })}
-                              </td>
-                              <td className="p-3 font-medium max-w-[150px] lg:max-w-[250px] truncate" title={tx.particular}>
-                                {tx.particular}
-                              </td>
-                              <td className="p-3 text-xs">
-                                {tx.lead ? (
-                                  <Badge variant="secondary" className="font-semibold">
-                                    {tx.lead.name}
-                                  </Badge>
-                                ) : (
-                                  <span className="text-muted-foreground">Office (Overhead)</span>
-                                )}
-                              </td>
-                              <td className="p-3 text-xs">
-                                {resolveTxCategoryLabel(tx)}
-                              </td>
-                              <td className="p-3 text-xs">
-                                <Badge variant="outline">{tx.financeAccount?.name || "Unknown Account"}</Badge>
-                              </td>
-                              <td className="p-3 text-xs">{tx.recordedBy?.fullName}</td>
-                              <td className="p-3 text-center">
-                                {tx.imageUrl ? (
-                                  <button
-                                    type="button"
-                                    className="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-muted transition-colors text-primary"
-                                    onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
-                                    title="View Receipt"
-                                  >
-                                    <ImageIcon className="w-4 h-4" />
-                                  </button>
-                                ) : (
-                                  <div className="inline-flex items-center justify-center w-8 h-8 text-muted-foreground/30" title="No Receipt">
-                                    <ImageIcon className="w-4 h-4" />
-                                  </div>
-                                )}
-                              </td>
-                              <td className={`p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[135px] z-10 w-[135px] min-w-[135px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] ${isActive ? "bg-card" : "bg-card"}`}>
-                                {tx.type === "INFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
-                              </td>
-                              <td className="p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[135px] min-w-[135px] bg-card">
-                                {tx.type === "OUTFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
-                              </td>
-                            </tr>
-                            {isActive && (
-                              <tr className="bg-primary/5 border-t-0">
-                                <td colSpan={11} className="px-4 py-2">
-                                  <div className="flex items-center gap-2 justify-end">
-                                    <span className="text-xs text-muted-foreground mr-auto">
-                                      #{tx.voucherNo || tx.id.slice(0, 8)} — Actions
-                                    </span>
-                                    <Button
-                                      size="sm"
-                                      variant="outline"
-                                      className="h-7 text-xs gap-1.5"
-                                      onClick={(e) => { e.stopPropagation(); openEditTransaction(tx) }}
-                                    >
-                                      <Pencil className="w-3 h-3" />
-                                      Edit
-                                    </Button>
-                                    <Button
-                                      size="sm"
-                                      variant="destructive"
-                                      className="h-7 text-xs gap-1.5"
-                                      disabled={isDeletingThis}
-                                      onClick={(e) => { e.stopPropagation(); handleDeleteTransaction(tx.id) }}
-                                    >
-                                      <Trash2 className="w-3 h-3" />
-                                      {isDeletingThis ? "Deleting..." : "Delete"}
-                                    </Button>
-                                    {tx.type === "INFLOW" && (
-                                      <Button
-                                        size="sm"
-                                        variant="outline"
-                                        className="h-7 text-xs gap-1.5 border-emerald-500/50 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
-                                        onClick={(e) => { e.stopPropagation(); handleDownloadMoneyReceipt(tx) }}
-                                      >
-                                        <FileDown className="w-3.5 h-3.5" />
-                                        Money Receipt PDF
-                                      </Button>
+                            </td>
+                            <td className="p-2 lg:p-2.5 xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[104px] xl:right-[130px] z-30 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                              {totalInflow.toLocaleString()} BDT
+                            </td>
+                            <td className="p-2 lg:p-2.5 xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] bg-muted">
+                              {totalOutflow.toLocaleString()} BDT
+                            </td>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border text-xs xl:text-sm">
+                          {filteredTransactions.map((tx, idx) => {
+                            const isActive = activeTxId === tx.id
+                            const isDeletingThis = isDeleting === tx.id
+                            return (
+                              <React.Fragment key={tx.id}>
+                                <tr
+                                  className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
+                                  onClick={() => setActiveTxId(isActive ? null : tx.id)}
+                                >
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                    {idx + 1}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs font-mono font-medium whitespace-nowrap">
+                                    {tx.voucherNo || "-"}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs whitespace-nowrap">
+                                    {new Date(tx.date).toLocaleDateString("en-US", {
+                                      year: "numeric",
+                                      month: "short",
+                                      day: "numeric",
+                                    })}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 font-medium max-w-[140px] lg:max-w-[190px] xl:max-w-[250px] truncate" title={tx.particular}>
+                                    {tx.particular}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs whitespace-nowrap">
+                                    {tx.lead ? (
+                                      <Badge variant="secondary" className="font-semibold">
+                                        {tx.lead.name}
+                                      </Badge>
+                                    ) : (
+                                      <span className="text-muted-foreground">Office (Overhead)</span>
                                     )}
-                                  </div>
-                                </td>
-                              </tr>
-                            )}
-                          </React.Fragment>
-                        )
-                      })}
-                    </tbody>
-                  </table>
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs whitespace-nowrap">
+                                    {resolveTxCategoryLabel(tx)}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs whitespace-nowrap">
+                                    <Badge variant="outline">{tx.financeAccount?.name || "Unknown Account"}</Badge>
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-xs whitespace-nowrap">{tx.recordedBy?.fullName}</td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-center">
+                                    {tx.imageUrl ? (
+                                      <button
+                                        type="button"
+                                        className="inline-flex items-center justify-center w-7 h-7 xl:w-8 xl:h-8 rounded hover:bg-muted transition-colors text-primary"
+                                        onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
+                                        title="View Receipt"
+                                      >
+                                        <ImageIcon className="w-4 h-4" />
+                                      </button>
+                                    ) : (
+                                      <div className="inline-flex items-center justify-center w-7 h-7 xl:w-8 xl:h-8 text-muted-foreground/30" title="No Receipt">
+                                        <ImageIcon className="w-4 h-4" />
+                                      </div>
+                                    )}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[104px] xl:right-[130px] z-10 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums">
+                                    {tx.type === "INFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
+                                  </td>
+                                  <td className="p-2 lg:p-2.5 xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[104px] min-w-[104px] xl:w-[130px] xl:min-w-[130px] bg-card tabular-nums">
+                                    {tx.type === "OUTFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
+                                  </td>
+                                </tr>
+                                {isActive && (
+                                  <tr className="bg-primary/5 border-t-0">
+                                    <td colSpan={11} className="px-3 py-2">
+                                      <div className="flex flex-wrap items-center gap-2 justify-end sticky left-0">
+                                        <span className="text-xs text-muted-foreground mr-auto">
+                                          #{tx.voucherNo || tx.id.slice(0, 8)} — Actions
+                                        </span>
+                                        <Button
+                                          size="sm"
+                                          variant="outline"
+                                          className="h-7 text-xs gap-1.5"
+                                          onClick={(e) => { e.stopPropagation(); openEditTransaction(tx) }}
+                                        >
+                                          <Pencil className="w-3 h-3" />
+                                          Edit
+                                        </Button>
+                                        <Button
+                                          size="sm"
+                                          variant="destructive"
+                                          className="h-7 text-xs gap-1.5"
+                                          disabled={isDeletingThis}
+                                          onClick={(e) => { e.stopPropagation(); handleDeleteTransaction(tx.id) }}
+                                        >
+                                          <Trash2 className="w-3 h-3" />
+                                          {isDeletingThis ? "Deleting..." : "Delete"}
+                                        </Button>
+                                        {tx.type === "INFLOW" && (
+                                          <Button
+                                            size="sm"
+                                            variant="outline"
+                                            className="h-7 text-xs gap-1.5 border-emerald-500/50 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                            onClick={(e) => { e.stopPropagation(); handleDownloadMoneyReceipt(tx) }}
+                                          >
+                                            <FileDown className="w-3.5 h-3.5" />
+                                            Money Receipt PDF
+                                          </Button>
+                                        )}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                )}
+                              </React.Fragment>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
+                </>
               )}
             </CardContent>
           </Card>
