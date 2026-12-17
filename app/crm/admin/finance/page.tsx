@@ -1010,28 +1010,28 @@ export default function FinanceDashboard() {
   }
 
   return (
-    <div className="p-3 lg:p-4 2xl:p-6 w-full space-y-3 lg:space-y-4 2xl:space-y-5">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-4">
+    <div className="p-2.5 lg:p-3 2xl:p-6 w-full space-y-2.5 lg:space-y-3 2xl:space-y-5">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl lg:text-2xl 2xl:text-3xl font-extrabold tracking-tight text-foreground">Finance & Accounts</h1>
-          <p className="text-xs 2xl:text-sm text-muted-foreground mt-0.5">Manage cash flow, project budgets, and office overheads.</p>
+          <h1 className="text-lg lg:text-xl 2xl:text-3xl font-extrabold tracking-tight text-foreground">Finance & Accounts</h1>
+          <p className="text-[11px] 2xl:text-sm text-muted-foreground mt-0.5">Manage cash flow, project budgets, and office overheads.</p>
         </div>
 
-        <div className="flex items-center gap-1.5 lg:gap-2 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <Link href="/crm/admin/finance/stock" prefetch={false}>
-            <Button size="sm" variant="outline" className="gap-1.5 h-8 px-2.5 text-xs 2xl:h-9 2xl:px-3 2xl:text-sm">
-              <Warehouse className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-emerald-600 shrink-0" /> Stock & Office Goods
+            <Button size="sm" variant="outline" className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm">
+              <Warehouse className="w-3 h-3 2xl:w-4 2xl:h-4 text-emerald-600 shrink-0" /> Stock & Office Goods
             </Button>
           </Link>
           <Link href="/crm/admin/finance/vendors" prefetch={false}>
-            <Button size="sm" variant="outline" className="gap-1.5 h-8 px-2.5 text-xs 2xl:h-9 2xl:px-3 2xl:text-sm">
-              <Users className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-primary shrink-0" /> Vendor AP Dashboard
+            <Button size="sm" variant="outline" className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm">
+              <Users className="w-3 h-3 2xl:w-4 2xl:h-4 text-primary shrink-0" /> Vendor AP Dashboard
             </Button>
           </Link>
           <Button
             size="sm"
             variant="outline"
-            className="gap-1.5 h-8 px-2.5 text-xs 2xl:h-9 2xl:px-3 2xl:text-sm"
+            className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm"
             onClick={() => {
               if (accounts.length < 2) {
                 toast.error("You need at least 2 active finance accounts to transfer balances")
@@ -1040,7 +1040,7 @@ export default function FinanceDashboard() {
               setIsTransferOpen(true)
             }}
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-blue-600 shrink-0" /> Inter-Account Transfer
+            <ArrowLeftRight className="w-3 h-3 2xl:w-4 2xl:h-4 text-blue-600 shrink-0" /> Inter-Account Transfer
           </Button>
           <InterAccountTransferDialog
             open={isTransferOpen}
@@ -1068,8 +1068,8 @@ export default function FinanceDashboard() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 h-8 px-2.5 text-xs 2xl:h-9 2xl:px-3 2xl:text-sm">
-              <PlusCircle className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" /> Log Transaction
+            <Button size="sm" className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm">
+              <PlusCircle className="w-3 h-3 2xl:w-4 2xl:h-4 shrink-0" /> Log Transaction
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md max-h-[85vh] overflow-y-auto bg-card border border-border">
@@ -1641,7 +1641,7 @@ export default function FinanceDashboard() {
         const bankAccountBalance = bankAccount ? Number(bankAccount.balance) || 0 : balances.bank
 
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 lg:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 lg:gap-3 2xl:gap-4">
             <Card
               role="button"
               tabIndex={0}
@@ -1654,45 +1654,45 @@ export default function FinanceDashboard() {
               }}
               className="hover:ring-2 hover:ring-indigo-500/50 transition-all cursor-pointer bg-gradient-to-br from-indigo-500/10 via-indigo-600/5 to-transparent border border-indigo-500/20 backdrop-blur-md h-full"
             >
-              <CardHeader className="flex flex-row items-center justify-between pb-1 px-3.5 pt-3 2xl:px-5 2xl:pt-4">
-                <CardTitle className="text-xs font-medium text-indigo-400">Total Assets</CardTitle>
-                <DollarSign className="w-4 h-4 text-indigo-400 shrink-0" />
+              <CardHeader className="flex flex-row items-center justify-between pb-0.5 px-3 pt-2.5 2xl:px-5 2xl:pt-4">
+                <CardTitle className="text-[11px] 2xl:text-xs font-medium text-indigo-400">Total Assets</CardTitle>
+                <DollarSign className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-indigo-400 shrink-0" />
               </CardHeader>
-              <CardContent className="px-3.5 pb-3 2xl:px-5 2xl:pb-4">
-                <div className="text-lg lg:text-xl 2xl:text-2xl font-extrabold text-foreground tabular-nums">
+              <CardContent className="px-3 pb-2.5 2xl:px-5 2xl:pb-4">
+                <div className="text-base lg:text-lg 2xl:text-2xl font-extrabold text-foreground tabular-nums">
                   {totalAssets.toLocaleString("en-US")} BDT
                 </div>
-                <p className="text-[11px] 2xl:text-xs text-muted-foreground mt-0.5">
+                <p className="text-[10px] 2xl:text-xs text-muted-foreground mt-0.5">
                   All {allAccounts.length || ""} accounts combined. Click to view breakdown.
                 </p>
               </CardContent>
             </Card>
 
             <Card className="bg-gradient-to-br from-emerald-500/10 via-emerald-600/5 to-transparent border border-emerald-500/20 backdrop-blur-md">
-              <CardHeader className="flex flex-row items-center justify-between pb-1 px-3.5 pt-3 2xl:px-5 2xl:pt-4">
-                <CardTitle className="text-xs font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
-                <Building className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CardHeader className="flex flex-row items-center justify-between pb-0.5 px-3 pt-2.5 2xl:px-5 2xl:pt-4">
+                <CardTitle className="text-[11px] 2xl:text-xs font-medium text-emerald-400">Cash Drawer Balance</CardTitle>
+                <Building className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-emerald-400 shrink-0" />
               </CardHeader>
-              <CardContent className="px-3.5 pb-3 2xl:px-5 2xl:pb-4">
-                <div className="text-lg lg:text-xl 2xl:text-2xl font-extrabold text-foreground tabular-nums">
+              <CardContent className="px-3 pb-2.5 2xl:px-5 2xl:pb-4">
+                <div className="text-base lg:text-lg 2xl:text-2xl font-extrabold text-foreground tabular-nums">
                   {cashDrawerBalance.toLocaleString("en-US")} BDT
                 </div>
-                <p className="text-[11px] 2xl:text-xs text-muted-foreground mt-0.5">
+                <p className="text-[10px] 2xl:text-xs text-muted-foreground mt-0.5">
                   {cashAccount ? `${cashAccount.name} account balance` : "Ready cash available in office vault"}
                 </p>
               </CardContent>
             </Card>
 
             <Card className="bg-gradient-to-br from-sky-500/10 via-sky-600/5 to-transparent border border-sky-500/20 backdrop-blur-md">
-              <CardHeader className="flex flex-row items-center justify-between pb-1 px-3.5 pt-3 2xl:px-5 2xl:pt-4">
-                <CardTitle className="text-xs font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
-                <Building className="w-4 h-4 text-sky-400 shrink-0" />
+              <CardHeader className="flex flex-row items-center justify-between pb-0.5 px-3 pt-2.5 2xl:px-5 2xl:pt-4">
+                <CardTitle className="text-[11px] 2xl:text-xs font-medium text-sky-400">Bank Accounts Valuation</CardTitle>
+                <Building className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-sky-400 shrink-0" />
               </CardHeader>
-              <CardContent className="px-3.5 pb-3 2xl:px-5 2xl:pb-4">
-                <div className="text-lg lg:text-xl 2xl:text-2xl font-extrabold text-foreground tabular-nums">
+              <CardContent className="px-3 pb-2.5 2xl:px-5 2xl:pb-4">
+                <div className="text-base lg:text-lg 2xl:text-2xl font-extrabold text-foreground tabular-nums">
                   {bankAccountBalance.toLocaleString("en-US")} BDT
                 </div>
-                <p className="text-[11px] 2xl:text-xs text-muted-foreground mt-0.5">
+                <p className="text-[10px] 2xl:text-xs text-muted-foreground mt-0.5">
                   {bankAccount ? `${bankAccount.name} account balance` : "Bank account balance"}
                 </p>
               </CardContent>
@@ -1760,29 +1760,29 @@ export default function FinanceDashboard() {
       </Dialog>
 
       {/* TABS MODULE */}
-      <Tabs defaultValue="ledger" className="space-y-3 lg:space-y-4">
-        <TabsList className="bg-muted p-1 border border-border h-8 lg:h-9">
-          <TabsTrigger value="ledger" className="gap-1.5 text-xs lg:text-sm px-2.5 py-1">
-            <FileText className="w-3.5 h-3.5 lg:w-4 lg:h-4" /> Daily Journal
+      <Tabs defaultValue="ledger" className="space-y-2.5 2xl:space-y-4">
+        <TabsList className="bg-muted p-0.5 border border-border h-7 2xl:h-9">
+          <TabsTrigger value="ledger" className="gap-1.5 text-[11px] 2xl:text-sm px-2 py-0.5">
+            <FileText className="w-3 h-3 2xl:w-4 2xl:h-4" /> Daily Journal
           </TabsTrigger>
         </TabsList>
 
         {/* TAB 1: DAILY JOURNAL */}
-        <TabsContent value="ledger" className="space-y-3">
+        <TabsContent value="ledger" className="space-y-2.5">
           <Card>
-            <CardHeader className="flex flex-col gap-2.5 px-3.5 py-3 2xl:px-5 2xl:py-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <CardHeader className="flex flex-col gap-2 px-3 py-2.5 2xl:px-5 2xl:py-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <CardTitle className="text-base lg:text-lg">Daily Journal</CardTitle>
-                  <CardDescription className="text-xs">Real-time transaction tracker covering all inflows and outflows.</CardDescription>
+                  <CardTitle className="text-sm lg:text-base 2xl:text-lg">Daily Journal</CardTitle>
+                  <CardDescription className="text-[11px] 2xl:text-xs">Real-time transaction tracker covering all inflows and outflows.</CardDescription>
                 </div>
                 {/* Search + Download */}
-                <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0">
                   <div className="relative flex-1 sm:flex-initial">
                     <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       placeholder="Search journal..."
-                      className="pl-8 w-full sm:w-44 lg:w-48 2xl:w-56 h-8 text-xs"
+                      className="pl-8 w-full sm:w-40 lg:w-44 2xl:w-56 h-7 2xl:h-8 text-[11px] 2xl:text-xs"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -1792,7 +1792,7 @@ export default function FinanceDashboard() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="gap-1.5 shrink-0 h-8 px-2.5 text-xs"
+                        className="gap-1 shrink-0 h-7 2xl:h-8 px-2 text-[11px] 2xl:text-xs"
                         disabled={loading || filteredTransactions.length === 0}
                       >
                         <FileDown className="w-3.5 h-3.5" />
@@ -2217,28 +2217,28 @@ export default function FinanceDashboard() {
                     >
                       <table className="w-full text-left border-collapse">
                         <thead className="sticky top-0 z-20 bg-muted shadow-sm">
-                          <tr className="border-b border-border text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            <th className="px-2 py-2 2xl:p-3 whitespace-nowrap">S/L</th>
-                            <th className="px-2 py-2 2xl:p-3 whitespace-nowrap">Voucher No.</th>
-                            <th className="px-2 py-2 2xl:p-3 whitespace-nowrap">Date</th>
-                            <th className="px-2 py-2 2xl:p-3">Particulars</th>
-                            <th className="px-2 py-2 2xl:p-3 whitespace-nowrap">Allocated Project</th>
-                            <th className="px-2 py-2 2xl:p-3">Category</th>
-                            <th className="px-2 py-2 2xl:p-3">Account</th>
-                            <th className="px-2 py-2 2xl:p-3">Recorder</th>
-                            <th className="px-2 py-2 2xl:p-3 text-center whitespace-nowrap">Receipt</th>
-                            <th className="px-2 py-2 2xl:p-3 text-right sticky right-[96px] 2xl:right-[125px] z-30 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
+                          <tr className="border-b border-border text-[9px] xl:text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">S/L</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Voucher</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Date</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Particulars</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Project</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Category</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Account</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Recorder</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
                               Inflow (BDT)
                             </th>
-                            <th className="px-2 py-2 2xl:p-3 text-right sticky right-0 z-30 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
+                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right sticky right-0 z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
                               Outflow (BDT)
                             </th>
                           </tr>
-                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[11px] lg:text-xs 2xl:text-sm">
-                            <td colSpan={9} className="px-2 py-2 2xl:p-3 text-[11px] 2xl:text-xs uppercase tracking-wider text-muted-foreground">
+                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[10px] xl:text-[11px] 2xl:text-sm">
+                            <td colSpan={9} className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-wider text-muted-foreground">
                               Total ({filteredTransactions.length}{" "}
                               {filteredTransactions.length === 1 ? "transaction" : "transactions"})
-                              <span className="ml-3 font-normal normal-case">
+                              <span className="ml-2.5 font-normal normal-case">
                                 Net:{" "}
                                 <span
                                   className={
@@ -2252,15 +2252,15 @@ export default function FinanceDashboard() {
                                 </span>
                               </span>
                             </td>
-                            <td className="px-2 py-2 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[96px] 2xl:right-[125px] z-30 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
-                              {totalInflow.toLocaleString()} BDT
+                            <td className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                              {totalInflow.toLocaleString()}
                             </td>
-                            <td className="px-2 py-2 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted">
-                              {totalOutflow.toLocaleString()} BDT
+                            <td className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted">
+                              {totalOutflow.toLocaleString()}
                             </td>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-border text-[11px] lg:text-xs 2xl:text-sm">
+                        <tbody className="divide-y divide-border text-[10px] xl:text-[11px] 2xl:text-sm">
                           {filteredTransactions.map((tx, idx) => {
                             const isActive = activeTxId === tx.id
                             const isDeletingThis = isDeleting === tx.id
@@ -2270,39 +2270,39 @@ export default function FinanceDashboard() {
                                   className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
                                 >
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
                                     {idx + 1}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs font-mono font-medium whitespace-nowrap">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs font-mono font-medium whitespace-nowrap">
                                     {tx.voucherNo || "-"}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs whitespace-nowrap">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs whitespace-nowrap">
                                     {new Date(tx.date).toLocaleDateString("en-US", {
-                                      year: "numeric",
+                                      year: "2-digit",
                                       month: "short",
                                       day: "numeric",
                                     })}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 font-medium max-w-[130px] lg:max-w-[165px] 2xl:max-w-[240px] truncate" title={tx.particular}>
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 font-medium max-w-[110px] lg:max-w-[140px] 2xl:max-w-[240px] truncate" title={tx.particular}>
                                     {tx.particular}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs whitespace-nowrap">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[95px] lg:max-w-[125px] 2xl:max-w-none truncate" title={tx.lead?.name || "Office (Overhead)"}>
                                     {tx.lead ? (
-                                      <Badge variant="secondary" className="font-semibold text-[10px] 2xl:text-xs px-1.5 py-0">
+                                      <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">
                                         {tx.lead.name}
                                       </Badge>
                                     ) : (
-                                      <span className="text-muted-foreground">Office (Overhead)</span>
+                                      <span className="text-muted-foreground">Office</span>
                                     )}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs whitespace-nowrap">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[90px] lg:max-w-[120px] 2xl:max-w-none truncate" title={resolveTxCategoryLabel(tx)}>
                                     {resolveTxCategoryLabel(tx)}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs whitespace-nowrap">
-                                    <Badge variant="outline" className="text-[10px] 2xl:text-xs px-1.5 py-0">{tx.financeAccount?.name || "Unknown Account"}</Badge>
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs whitespace-nowrap">
+                                    <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0">{tx.financeAccount?.name || "Unknown"}</Badge>
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-[11px] 2xl:text-xs whitespace-nowrap">{tx.recordedBy?.fullName}</td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-center">
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[80px] lg:max-w-[110px] 2xl:max-w-none truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-center">
                                     {tx.imageUrl ? (
                                       <button
                                         type="button"
@@ -2318,11 +2318,11 @@ export default function FinanceDashboard() {
                                       </div>
                                     )}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[96px] 2xl:right-[125px] z-10 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums">
-                                    {tx.type === "INFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-10 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums">
+                                    {tx.type === "INFLOW" ? tx.amount.toLocaleString() : "-"}
                                   </td>
-                                  <td className="px-2 py-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[96px] min-w-[96px] 2xl:w-[125px] 2xl:min-w-[125px] bg-card tabular-nums">
-                                    {tx.type === "OUTFLOW" ? `${tx.amount.toLocaleString()} BDT` : "-"}
+                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-card tabular-nums">
+                                    {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
                                   </td>
                                 </tr>
                                 {isActive && (
