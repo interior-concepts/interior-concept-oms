@@ -2174,7 +2174,7 @@ export default function FinanceDashboard() {
 
                   {/* Desktop / Laptop / Tablet Table View (md+) */}
                   <div className="hidden md:block space-y-1.5">
-                    {/* Top synchronized horizontal scrollbar */}
+                    {/* Top synchronized horizontal scrollbar (only needed on wide auto-table) */}
                     <div
                       ref={topScrollRef}
                       onScroll={() => {
@@ -2187,7 +2187,7 @@ export default function FinanceDashboard() {
                           })
                         }
                       }}
-                      className="overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
+                      className="hidden 2xl:block overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
                       style={{ height: 14 }}
                     >
                       <div style={{ width: Math.max(tableScrollWidth, 1), height: 1 }} />
@@ -2213,32 +2213,32 @@ export default function FinanceDashboard() {
                           })
                         }
                       }}
-                      className="max-h-[65vh] 2xl:max-h-[70vh] overflow-auto border border-border rounded-lg"
+                      className="max-h-[65vh] 2xl:max-h-[70vh] overflow-y-auto overflow-x-hidden 2xl:overflow-x-auto border border-border rounded-lg"
                     >
-                      <table className="w-full text-left border-collapse">
+                      <table className="w-full table-fixed 2xl:table-auto text-left border-collapse">
                         <thead className="sticky top-0 z-20 bg-muted shadow-sm">
                           <tr className="border-b border-border text-[9px] xl:text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">S/L</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Voucher</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Date</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Particulars</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 whitespace-nowrap">Project</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Category</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Account</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3">Recorder</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
-                              Inflow (BDT)
+                            <th className="w-7 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">S/L</th>
+                            <th className="w-14 xl:w-16 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>
+                            <th className="w-16 xl:w-[70px] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Date</th>
+                            <th className="w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3">Particulars</th>
+                            <th className="w-[13%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Project</th>
+                            <th className="w-[12%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Category</th>
+                            <th className="w-[11%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Account</th>
+                            <th className="w-[10%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Recorder</th>
+                            <th className="w-8 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>
+                            <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-[125px] z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
+                              Inflow
                             </th>
-                            <th className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right sticky right-0 z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
-                              Outflow (BDT)
+                            <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
+                              Outflow
                             </th>
                           </tr>
-                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[10px] xl:text-[11px] 2xl:text-sm">
-                            <td colSpan={9} className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-wider text-muted-foreground">
+                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[9px] xl:text-[10px] 2xl:text-sm">
+                            <td colSpan={9} className="px-1.5 py-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs uppercase tracking-wider text-muted-foreground truncate">
                               Total ({filteredTransactions.length}{" "}
-                              {filteredTransactions.length === 1 ? "transaction" : "transactions"})
-                              <span className="ml-2.5 font-normal normal-case">
+                              {filteredTransactions.length === 1 ? "tx" : "txs"})
+                              <span className="ml-2 font-normal normal-case">
                                 Net:{" "}
                                 <span
                                   className={
@@ -2252,15 +2252,15 @@ export default function FinanceDashboard() {
                                 </span>
                               </span>
                             </td>
-                            <td className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)]">
+                            <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap 2xl:sticky 2xl:right-[125px] z-30 bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] truncate">
                               {totalInflow.toLocaleString()}
                             </td>
-                            <td className="px-1.5 py-1.5 xl:px-2 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap sticky right-0 z-30 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted">
+                            <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap 2xl:sticky 2xl:right-0 z-30 bg-muted truncate">
                               {totalOutflow.toLocaleString()}
                             </td>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-border text-[10px] xl:text-[11px] 2xl:text-sm">
+                        <tbody className="divide-y divide-border text-[9px] xl:text-[10px] 2xl:text-sm">
                           {filteredTransactions.map((tx, idx) => {
                             const isActive = activeTxId === tx.id
                             const isDeletingThis = isDeleting === tx.id
@@ -2270,58 +2270,58 @@ export default function FinanceDashboard() {
                                   className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
                                 >
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
                                     {idx + 1}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs font-mono font-medium whitespace-nowrap">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium truncate" title={tx.voucherNo || "-"}>
                                     {tx.voucherNo || "-"}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs whitespace-nowrap">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
                                     {new Date(tx.date).toLocaleDateString("en-US", {
                                       year: "2-digit",
                                       month: "short",
                                       day: "numeric",
                                     })}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 font-medium max-w-[110px] lg:max-w-[140px] 2xl:max-w-[240px] truncate" title={tx.particular}>
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 font-medium truncate" title={tx.particular}>
                                     {tx.particular}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[95px] lg:max-w-[125px] 2xl:max-w-none truncate" title={tx.lead?.name || "Office (Overhead)"}>
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.lead?.name || "Office (Overhead)"}>
                                     {tx.lead ? (
-                                      <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">
+                                      <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">
                                         {tx.lead.name}
                                       </Badge>
                                     ) : (
                                       <span className="text-muted-foreground">Office</span>
                                     )}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[90px] lg:max-w-[120px] 2xl:max-w-none truncate" title={resolveTxCategoryLabel(tx)}>
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={resolveTxCategoryLabel(tx)}>
                                     {resolveTxCategoryLabel(tx)}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs whitespace-nowrap">
-                                    <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0">{tx.financeAccount?.name || "Unknown"}</Badge>
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.financeAccount?.name || "Unknown"}>
+                                    <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-[10px] xl:text-[11px] 2xl:text-xs max-w-[80px] lg:max-w-[110px] 2xl:max-w-none truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-center">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-center">
                                     {tx.imageUrl ? (
                                       <button
                                         type="button"
-                                        className="inline-flex items-center justify-center w-6 h-6 2xl:w-8 2xl:h-8 rounded hover:bg-muted transition-colors text-primary"
+                                        className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 rounded hover:bg-muted transition-colors text-primary"
                                         onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
                                         title="View Receipt"
                                       >
-                                        <ImageIcon className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
+                                        <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
                                       </button>
                                     ) : (
-                                      <div className="inline-flex items-center justify-center w-6 h-6 2xl:w-8 2xl:h-8 text-muted-foreground/30" title="No Receipt">
-                                        <ImageIcon className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
+                                      <div className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 text-muted-foreground/30" title="No Receipt">
+                                        <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
                                       </div>
                                     )}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap sticky right-[82px] xl:right-[92px] 2xl:right-[125px] z-10 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] border-l border-border shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap 2xl:sticky 2xl:right-[125px] z-10 border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums truncate">
                                     {tx.type === "INFLOW" ? tx.amount.toLocaleString() : "-"}
                                   </td>
-                                  <td className="px-1.5 py-1 xl:px-2 xl:py-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap sticky right-0 z-10 w-[82px] min-w-[82px] xl:w-[92px] xl:min-w-[92px] 2xl:w-[125px] 2xl:min-w-[125px] bg-card tabular-nums">
+                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap 2xl:sticky 2xl:right-0 z-10 bg-card tabular-nums truncate">
                                     {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
                                   </td>
                                 </tr>
