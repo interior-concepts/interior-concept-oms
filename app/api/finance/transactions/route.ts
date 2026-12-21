@@ -42,8 +42,16 @@ export async function GET(request: NextRequest) {
       where.leadId = leadId
     }
     if (type) where.type = type
-    if (category) {
-      where.category = category
+    const parsedCategories = category
+      ? category
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean)
+      : []
+    if (parsedCategories.length === 1) {
+      where.category = parsedCategories[0]
+    } else if (parsedCategories.length > 1) {
+      where.category = { in: parsedCategories }
     } else {
       where.category = { not: "INTER_ACCOUNT_TRANSFER" }
     }
@@ -106,8 +114,12 @@ export async function GET(request: NextRequest) {
           vendorPayment: {
             select: {
               id: true,
+              agreementId: true,
               agreement: {
                 select: {
+                  id: true,
+                  vendorId: true,
+                  leadId: true,
                   vendor: {
                     select: {
                       id: true,

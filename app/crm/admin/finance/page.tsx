@@ -303,6 +303,7 @@ export default function FinanceDashboard() {
   const [vendorAgreementsLoading, setVendorAgreementsLoading] = useState(false)
   const [selectedAgreementId, setSelectedAgreementId] = useState<string>("")
   const [vendorSearchQuery, setVendorSearchQuery] = useState<string>("")
+  const [isEditingVendorPayment, setIsEditingVendorPayment] = useState(false)
 
   // Project Picker Dialog States
   const [isProjectPickerOpen, setIsProjectPickerOpen] = useState(false)
@@ -315,7 +316,7 @@ export default function FinanceDashboard() {
   // Filter States
   const [filterLeadId, setFilterLeadId] = useState<string>("all")
   const [filterType, setFilterType] = useState<string>("all")
-  const [filterCategory, setFilterCategory] = useState<string>("all")
+  const [filterCategories, setFilterCategories] = useState<string[]>([])
   const [filterAccountId, setFilterAccountId] = useState<string>("all")
   const [searchTerm, setSearchTerm] = useState("")
 
@@ -332,7 +333,7 @@ export default function FinanceDashboard() {
     overrides?: {
       type?: string
       leadId?: string
-      category?: string
+      categories?: string[]
       financeAccountId?: string
     }
   ) => {
@@ -341,13 +342,13 @@ export default function FinanceDashboard() {
       const { start, end } = getDateRange(preset, cStart, cEnd)
       const activeType = overrides?.type ?? filterType
       const activeLeadId = overrides?.leadId ?? filterLeadId
-      const activeCategory = overrides?.category ?? filterCategory
+      const activeCategories = overrides?.categories ?? filterCategories
       const activeAccountId = overrides?.financeAccountId ?? filterAccountId
 
       const params = new URLSearchParams({ startDate: start, endDate: end })
       if (activeType !== "all") params.set("type", activeType)
       if (activeLeadId !== "all") params.set("leadId", activeLeadId)
-      if (activeCategory !== "all") params.set("category", activeCategory)
+      if (activeCategories.length > 0) params.set("category", activeCategories.join(","))
       if (activeAccountId !== "all") params.set("financeAccountId", activeAccountId)
 
       // Load transactions
@@ -364,7 +365,7 @@ export default function FinanceDashboard() {
     } finally {
       setLoading(false)
     }
-  }, [filterType, filterLeadId, filterCategory, filterAccountId])
+  }, [filterType, filterLeadId, filterCategories, filterAccountId])
 
   // Keep old name as alias for places that still call loadData (e.g. after posting)
   const loadData = useCallback(() => {
@@ -698,8 +699,8 @@ export default function FinanceDashboard() {
   const handleCreateTransaction = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // ── Special path: VENDOR_PAYMENT ─────────────────────────────────────────
-    if (category === "VENDOR_PAYMENT") {
+    // ── Special path: creating a new VENDOR_PAYMENT ───────────────────────────
+    if (!editingTxId && category === "VENDOR_PAYMENT") {
       if (!selectedAgreementId) {
         toast.error("Please select a vendor project / agreement")
         return
@@ -779,6 +780,9 @@ export default function FinanceDashboard() {
       if (uploadedImageUrl) {
         payload.imageUrl = uploadedImageUrl
       }
+      if (editingTxId && isEditingVendorPayment && selectedAgreementId) {
+        payload.agreementId = selectedAgreementId
+      }
 
       const res = await fetch(url, {
         method,
@@ -833,11 +837,32 @@ export default function FinanceDashboard() {
     setDate(new Date(tx.date).toISOString().split("T")[0])
     setPreviewUrl(tx.imageUrl || null)
     setImageFile(null)
+
+    const isVendorTx = isVendorPaymentTx(tx)
+    setIsEditingVendorPayment(isVendorTx)
+    if (isVendorTx) {
+      void loadVendors()
+      const vId = tx.vendorPayment?.agreement?.vendor?.id || ""
+      const agId = tx.vendorPayment?.agreementId || ""
+      setSelectedVendorId(vId)
+      setSelectedAgreementId(agId)
+      if (vId) {
+        void loadVendorAgreements(vId)
+      } else {
+        setVendorAgreements([])
+      }
+    } else {
+      setSelectedVendorId("")
+      setSelectedAgreementId("")
+      setVendorAgreements([])
+    }
+
     setIsLogOpen(true)
   }
 
   const resetForm = () => {
     setEditingTxId(null)
+    setIsEditingVendorPayment(false)
     setParticular("")
     setAmount("")
     setImageFile(null)
@@ -1689,7 +1714,7 @@ export default function FinanceDashboard() {
               )}
 
               {/* ── VENDOR PAYMENT inline picker ─────────────────────── */}
-              {category === "VENDOR_PAYMENT" && (
+              {(category === "VENDOR_PAYMENT" || isEditingVendorPayment) && (
                 <div className="space-y-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs">
                   <p className="font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5" /> Vendor Payment Details
@@ -2174,8 +2199,8 @@ export default function FinanceDashboard() {
                 <Select
                   value={filterType}
                   onValueChange={(v) => {
-                    let nextCategory = filterCategory
-                    if (nextCategory !== "all" && (v === "INFLOW" || v === "OUTFLOW")) {
+                    let nextCategories = filterCategories
+                    if (nextCategories.length > 0 && (v === "INFLOW" || v === "OUTFLOW")) {
                       const source =
                         dbCategories.length > 0
                           ? dbCategories
@@ -2183,16 +2208,16 @@ export default function FinanceDashboard() {
                               ...EXPENSE_CATEGORIES.map((c) => ({ key: c.key, type: "OUTFLOW" as const })),
                               ...INCOME_CATEGORIES.map((c) => ({ key: c.key, type: "INFLOW" as const })),
                             ]
-                      const stillValid = source.some((c) => c.key === nextCategory && c.type === v)
-                      if (!stillValid) {
-                        nextCategory = "all"
-                        setFilterCategory("all")
+                      const validKeys = new Set(source.filter((c) => c.type === v).map((c) => c.key))
+                      nextCategories = nextCategories.filter((k) => validKeys.has(k))
+                      if (nextCategories.length !== filterCategories.length) {
+                        setFilterCategories(nextCategories)
                       }
                     }
                     setFilterType(v)
                     void loadJournalData(datePreset, customStart, customEnd, {
                       type: v,
-                      category: nextCategory,
+                      categories: nextCategories,
                     })
                   }}
                 >
@@ -2228,26 +2253,86 @@ export default function FinanceDashboard() {
                   </SelectContent>
                 </Select>
 
-                {/* Category filter */}
-                <Select
-                  value={filterCategory}
-                  onValueChange={(v) => {
-                    setFilterCategory(v)
-                    void loadJournalData(datePreset, customStart, customEnd, { category: v })
-                  }}
-                >
-                  <SelectTrigger className="h-7 lg:h-8 w-[calc(50%-0.25rem)] sm:w-36 2xl:w-44 text-[11px] lg:text-xs">
-                    <SelectValue placeholder="All Categories" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Categories</SelectItem>
-                    {filterCategoryOptions.map((cat) => (
-                      <SelectItem key={cat.key} value={cat.key}>
-                        {cat.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                {/* Multi-select Category filter */}
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-7 lg:h-8 w-[calc(50%-0.25rem)] sm:w-40 2xl:w-44 justify-between text-[11px] lg:text-xs font-normal px-2.5"
+                    >
+                      <span className="truncate">
+                        {filterCategories.length === 0
+                          ? "All Categories"
+                          : filterCategories.length === 1
+                          ? filterCategoryOptions.find((c) => c.key === filterCategories[0])?.label || filterCategories[0]
+                          : `Categories (${filterCategories.length})`}
+                      </span>
+                      <Filter className="w-3 h-3 ml-1 shrink-0 opacity-60" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="start" className="w-60 p-2 space-y-1.5">
+                    <div className="flex items-center justify-between border-b border-border pb-1.5 px-1">
+                      <span className="text-xs font-semibold">Filter Categories</span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const allKeys = filterCategoryOptions.map((c) => c.key)
+                            setFilterCategories(allKeys)
+                            void loadJournalData(datePreset, customStart, customEnd, { categories: allKeys })
+                          }}
+                          className="text-[11px] text-primary hover:underline"
+                        >
+                          All
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFilterCategories([])
+                            void loadJournalData(datePreset, customStart, customEnd, { categories: [] })
+                          }}
+                          className="text-[11px] text-muted-foreground hover:text-foreground"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    </div>
+                    <div className="max-h-60 overflow-y-auto space-y-0.5 pr-0.5">
+                      {filterCategoryOptions.map((cat) => {
+                        const checked = filterCategories.includes(cat.key)
+                        return (
+                          <button
+                            key={cat.key}
+                            type="button"
+                            onClick={() => {
+                              const next = checked
+                                ? filterCategories.filter((k) => k !== cat.key)
+                                : [...filterCategories, cat.key]
+                              setFilterCategories(next)
+                              void loadJournalData(datePreset, customStart, customEnd, { categories: next })
+                            }}
+                            className="w-full flex items-center justify-between px-2 py-1.5 rounded text-xs hover:bg-muted/60 transition-colors text-left"
+                          >
+                            <span className={`truncate pr-2 ${checked ? "font-medium text-foreground" : "text-muted-foreground"}`}>
+                              {cat.label}
+                            </span>
+                            <span
+                              className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                                checked
+                                  ? "bg-primary border-primary text-primary-foreground"
+                                  : "border-border bg-background"
+                              }`}
+                            >
+                              {checked && <Check className="w-3 h-3" />}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </PopoverContent>
+                </Popover>
 
                 {/* Account filter */}
                 <Select
@@ -2272,7 +2357,7 @@ export default function FinanceDashboard() {
 
                 {(filterType !== "all" ||
                   filterLeadId !== "all" ||
-                  filterCategory !== "all" ||
+                  filterCategories.length > 0 ||
                   filterAccountId !== "all" ||
                   searchTerm !== "") && (
                   <Button
@@ -2283,13 +2368,13 @@ export default function FinanceDashboard() {
                     onClick={() => {
                       setFilterType("all")
                       setFilterLeadId("all")
-                      setFilterCategory("all")
+                      setFilterCategories([])
                       setFilterAccountId("all")
                       setSearchTerm("")
                       void loadJournalData(datePreset, customStart, customEnd, {
                         type: "all",
                         leadId: "all",
-                        category: "all",
+                        categories: [],
                         financeAccountId: "all",
                       })
                     }}

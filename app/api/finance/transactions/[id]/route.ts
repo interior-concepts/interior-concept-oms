@@ -56,7 +56,7 @@ export async function PATCH(
     }
 
     const body = await request.json()
-    const { type, category, particular, amount, financeAccountId, leadId, date } = body
+    const { type, category, particular, amount, financeAccountId, leadId, date, agreementId } = body
 
     const updateData: Record<string, any> = {}
     if (type !== undefined) updateData.type = type
@@ -67,30 +67,55 @@ export async function PATCH(
     if (leadId !== undefined) updateData.leadId = leadId || null
     if (date !== undefined) updateData.date = new Date(date)
 
-    const transaction = await prisma.transaction.update({
-      where: { id },
-      data: updateData,
-      include: {
-        lead: {
-          select: {
-            id: true,
-            name: true,
+    const transaction = await prisma.$transaction(async (tx) => {
+      const updatedTx = await tx.transaction.update({
+        where: { id },
+        data: updateData,
+        include: {
+          lead: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+          collectedBy: {
+            select: {
+              id: true,
+              fullName: true,
+            },
+          },
+          financeAccount: true,
+          recordedBy: {
+            select: {
+              id: true,
+              fullName: true,
+            },
+          },
+          vendorPayment: {
+            select: {
+              id: true,
+              agreementId: true,
+            },
           },
         },
-        collectedBy: {
-          select: {
-            id: true,
-            fullName: true,
-          },
-        },
-        financeAccount: true,
-        recordedBy: {
-          select: {
-            id: true,
-            fullName: true,
-          },
+      })
+
+      if (updatedTx.vendorPayment) {
+        const vpUpdate: Record<string, any> = {}
+        if (amount !== undefined) vpUpdate.amount = amount
+        if (date !== undefined) vpUpdate.paymentDate = new Date(date)
+        if (agreementId && typeof agreementId === "string") {
+          vpUpdate.agreementId = agreementId
         }
-      },
+        if (Object.keys(vpUpdate).length > 0) {
+          await tx.vendorPayment.update({
+            where: { id: updatedTx.vendorPayment.id },
+            data: vpUpdate,
+          })
+        }
+      }
+
+      return updatedTx
     })
 
     return NextResponse.json({ success: true, data: transaction })
