@@ -303,6 +303,10 @@ export default function ProjectVendorsTab({
         }),
       })
       const json = await res.json()
+      if (!res.ok || !json.success) {
+        toast.error(json.error || "Failed to record vendor payment")
+        return
+      }
       toast.success("Vendor payment recorded & expense logged!")
 
       // Automatically download Payment Receipt PDF

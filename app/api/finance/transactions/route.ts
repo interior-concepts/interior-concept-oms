@@ -94,8 +94,8 @@ export async function GET(request: NextRequest) {
           { date: "desc" },
           { serialNo: "desc" },
         ],
-        // Cap at 500 rows for performance; pagination can be added later
-        take: 500,
+        // Allow full date-range view without silently cutting off older rows in the month
+        take: startDateStr || endDateStr ? 5000 : 1000,
       }),
       // Single aggregation query for all-time balance (no filters applied here)
       prisma.transaction.groupBy({

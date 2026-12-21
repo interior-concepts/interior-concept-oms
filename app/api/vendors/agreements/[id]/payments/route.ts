@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
 import { VENDOR_TYPE_TO_EXPENSE_CATEGORY } from "@/lib/vendor-utils"
+import { DEFAULT_CATEGORY_LABELS } from "@/lib/finance-categories"
 import { VendorPaymentMethod } from "@/generated/prisma/client"
 
 // Helper to resolve database User.id from Clerk clerkUserId
@@ -83,11 +84,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     // Determine expense category from vendor type (fallback to OTHERS for custom vendor types)
     const expenseCategory = VENDOR_TYPE_TO_EXPENSE_CATEGORY[agreement.vendor.vendorType] ?? "OTHERS"
+    const dbCat = await prisma.financeCategory.findUnique({
+      where: { key: expenseCategory },
+      select: { label: true },
+    })
+    const resolvedCategoryLabel = dbCat?.label ?? DEFAULT_CATEGORY_LABELS[expenseCategory] ?? expenseCategory
 
     // Build transaction particular
     const particular = `Vendor Payment – ${agreement.vendor.vendorName} (${agreement.vendor.vendorType.replace(/_/g, " ")})`
 
-    // Safely validate financeAccountId exists in FinanceAccount table
+    // Safely validate financeAccountId exists in FinanceAccount table, falling back to an active account
     let validFinanceAccountId: string | null = null
     if (financeAccountId && typeof financeAccountId === "string") {
       const accExists = await prisma.financeAccount.findUnique({
@@ -98,21 +104,40 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         validFinanceAccountId = accExists.id
       }
     }
+    if (!validFinanceAccountId) {
+      const activeAccounts = await prisma.financeAccount.findMany({
+        where: { isActive: true },
+        orderBy: { createdAt: "asc" },
+        select: { id: true, name: true },
+      })
+      const preferBank = paymentMethod === "BANK_TRANSFER" || paymentMethod === "CHEQUE"
+      const preferred = activeAccounts.find((a) =>
+        preferBank ? a.name.toUpperCase().includes("BANK") : a.name.toUpperCase().includes("CASH")
+      )
+      validFinanceAccountId = preferred?.id ?? activeAccounts[0]?.id ?? null
+    }
 
     // Use prisma.$transaction to create both records atomically
     const result = await prisma.$transaction(async (tx) => {
       // 1. Create the finance Transaction (OUTFLOW)
-      const transaction = await tx.transaction.create({
+      const createdTx = await tx.transaction.create({
         data: {
           type: "OUTFLOW",
           particular,
           amount: parseFloat(amount),
           date: paymentDate ? new Date(paymentDate) : new Date(),
           category: expenseCategory,
+          categoryLabel: resolvedCategoryLabel,
           recordedById: dbUserId,
           leadId: agreement.lead?.id ?? null,
           ...(validFinanceAccountId ? { financeAccountId: validFinanceAccountId } : {}),
         },
+      })
+
+      const generatedVoucherNo = `v-${String(createdTx.serialNo).padStart(6, "0")}`
+      const transaction = await tx.transaction.update({
+        where: { id: createdTx.id },
+        data: { voucherNo: generatedVoucherNo },
       })
 
       // 2. Create the VendorPayment linked to that Transaction
