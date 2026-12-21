@@ -74,6 +74,8 @@ import {
   Trash2,
   Warehouse,
   ArrowLeftRight,
+  ArrowRight,
+  AlertTriangle,
   X,
   Columns3,
   Check,
@@ -231,6 +233,7 @@ function getDateRange(preset: DatePreset, customStart: string, customEnd: string
 
 export default function FinanceDashboard() {
   const [transactions, setTransactions] = useState<any[]>([])
+  const [transfers, setTransfers] = useState<any[]>([])
   const [leads, setLeads] = useState<any[]>([])
   const [accounts, setAccounts] = useState<any[]>([])
   const [allAccounts, setAllAccounts] = useState<any[]>([])
@@ -348,6 +351,7 @@ export default function FinanceDashboard() {
 
       if (txData.success) {
         setTransactions(txData.data)
+        setTransfers(txData.transfers || [])
         setBalances(txData.balances)
       }
     } catch (e: unknown) {
@@ -881,6 +885,52 @@ export default function FinanceDashboard() {
     .reduce((sum, tx) => sum + tx.amount, 0)
 
   const netProfit = totalInflow - totalOutflow
+
+  const filteredTransfers = transfers.filter((tr) => {
+    if (!searchTerm) return true
+    const q = searchTerm.toLowerCase().trim()
+    return (
+      (tr.fromAccount?.name || "").toLowerCase().includes(q) ||
+      (tr.toAccount?.name || "").toLowerCase().includes(q) ||
+      (tr.particular || "").toLowerCase().includes(q) ||
+      String(tr.amount || "").includes(q) ||
+      (tr.voucherNo || "").toLowerCase().includes(q)
+    )
+  })
+
+  type JournalTimelineItem =
+    | { kind: "tx"; tx: any; slIndex: number; sortDate: number; sortTie: number }
+    | { kind: "transfer"; transfer: any; sortDate: number; sortTie: number }
+
+  const journalTimeline: JournalTimelineItem[] = (() => {
+    const merged: JournalTimelineItem[] = [
+      ...filteredTransactions.map((tx) => ({
+        kind: "tx" as const,
+        tx,
+        slIndex: 0,
+        sortDate: new Date(tx.date).getTime(),
+        sortTie: Number(tx.serialNo) || 0,
+      })),
+      ...filteredTransfers.map((transfer) => ({
+        kind: "transfer" as const,
+        transfer,
+        sortDate: new Date(transfer.date).getTime(),
+        sortTie: new Date(transfer.createdAt || transfer.date).getTime(),
+      })),
+    ].sort((a, b) => {
+      if (b.sortDate !== a.sortDate) return b.sortDate - a.sortDate
+      return b.sortTie - a.sortTie
+    })
+
+    let seq = 0
+    for (const item of merged) {
+      if (item.kind === "tx") {
+        seq += 1
+        item.slIndex = seq
+      }
+    }
+    return merged
+  })()
 
   const isCol = (key: JournalColumnKey) => visibleColumns.includes(key)
 
@@ -2225,7 +2275,7 @@ export default function FinanceDashboard() {
                     </tbody>
                   </table>
                 </div>
-              ) : filteredTransactions.length === 0 ? (
+              ) : filteredTransactions.length === 0 && filteredTransfers.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
                   <Calendar className="w-10 h-10 opacity-30" />
                   <p className="text-sm">No transactions found for this period.</p>
@@ -2261,7 +2311,44 @@ export default function FinanceDashboard() {
                       </div>
                     </div>
 
-                    {filteredTransactions.map((tx, idx) => {
+                    {journalTimeline.map((item) => {
+                      if (item.kind === "transfer") {
+                        const tr = item.transfer
+                        return (
+                          <div
+                            key={`transfer-${tr.id}`}
+                            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+                              <div className="min-w-0">
+                                <p className="font-semibold text-amber-700 dark:text-amber-300 flex flex-wrap items-center gap-1">
+                                  <span>{Number(tr.amount).toLocaleString()} tk transferred:</span>
+                                  <span>{tr.fromAccount?.name || "Unknown"}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 inline shrink-0" />
+                                  <span>{tr.toAccount?.name || "Unknown"}</span>
+                                </p>
+                                <p className="text-[11px] text-amber-700/80 dark:text-amber-300/80">
+                                  {new Date(tr.date).toLocaleDateString("en-US", {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                  })}
+                                </p>
+                              </div>
+                            </div>
+                            <Link
+                              href="/crm/accounts/transfers"
+                              prefetch={false}
+                              className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline shrink-0 whitespace-nowrap"
+                            >
+                              Transfers →
+                            </Link>
+                          </div>
+                        )
+                      }
+                      const tx = item.tx
+                      const idx = item.slIndex - 1
                       const isActive = activeTxId === tx.id
                       const isDeletingThis = isDeleting === tx.id
                       return (
@@ -2490,7 +2577,48 @@ export default function FinanceDashboard() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border text-[9px] xl:text-[10px] 2xl:text-sm">
-                          {filteredTransactions.map((tx, idx) => {
+                          {journalTimeline.map((item) => {
+                            if (item.kind === "transfer") {
+                              const tr = item.transfer
+                              return (
+                                <tr
+                                  key={`transfer-${tr.id}`}
+                                  className="bg-amber-500/10 hover:bg-amber-500/15 border-y border-amber-500/30 transition-colors"
+                                >
+                                  <td colSpan={visibleColumns.length} className="px-2.5 py-1.5 2xl:px-3 2xl:py-2">
+                                    <div className="flex items-center justify-between gap-2 text-[10px] xl:text-[11px] 2xl:text-xs">
+                                      <div className="flex items-center gap-1.5 min-w-0">
+                                        <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                        <span className="font-semibold text-amber-700 dark:text-amber-300 inline-flex flex-wrap items-center gap-1">
+                                          <span>{Number(tr.amount).toLocaleString()} tk transferred:</span>
+                                          <span>{tr.fromAccount?.name || "Unknown"}</span>
+                                          <ArrowRight className="w-3 h-3 inline shrink-0" />
+                                          <span>{tr.toAccount?.name || "Unknown"}</span>
+                                        </span>
+                                        <span className="text-amber-700/75 dark:text-amber-300/75 whitespace-nowrap">
+                                          (
+                                          {new Date(tr.date).toLocaleDateString("en-US", {
+                                            year: "2-digit",
+                                            month: "short",
+                                            day: "numeric",
+                                          })}
+                                          )
+                                        </span>
+                                      </div>
+                                      <Link
+                                        href="/crm/accounts/transfers"
+                                        prefetch={false}
+                                        className="font-semibold text-amber-700 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                                      >
+                                        View in Transfers →
+                                      </Link>
+                                    </div>
+                                  </td>
+                                </tr>
+                              )
+                            }
+                            const tx = item.tx
+                            const idx = item.slIndex - 1
                             const isActive = activeTxId === tx.id
                             const isDeletingThis = isDeleting === tx.id
                             return (

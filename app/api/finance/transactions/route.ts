@@ -42,11 +42,16 @@ export async function GET(request: NextRequest) {
       where.leadId = leadId
     }
     if (type) where.type = type
-    if (category) where.category = category
+    if (category) {
+      where.category = category
+    } else {
+      where.category = { not: "INTER_ACCOUNT_TRANSFER" }
+    }
     if (financeAccountId) where.financeAccountId = financeAccountId
 
+    let dateFilter: Record<string, Date> | undefined
     if (startDateStr || endDateStr) {
-      const dateFilter: Record<string, Date> = {}
+      dateFilter = {}
       if (startDateStr) dateFilter.gte = new Date(startDateStr)
       if (endDateStr) {
         // Set to end of day
@@ -57,8 +62,18 @@ export async function GET(request: NextRequest) {
       where.date = dateFilter
     }
 
-    // Run both queries in parallel: filtered transactions + aggregate totals (all-time for balance)
-    const [transactions, aggregates] = await Promise.all([
+    const shouldIncludeTransfers = !leadId && !type && !category
+    const transferWhere: Record<string, unknown> = {}
+    if (dateFilter) transferWhere.date = dateFilter
+    if (financeAccountId) {
+      transferWhere.OR = [
+        { fromAccountId: financeAccountId },
+        { toAccountId: financeAccountId },
+      ]
+    }
+
+    // Run queries in parallel: filtered transactions + inter-account transfers + aggregate totals (all-time for balance)
+    const [transactions, transfers, aggregates] = await Promise.all([
       prisma.transaction.findMany({
         where,
         include: {
@@ -97,6 +112,21 @@ export async function GET(request: NextRequest) {
         // Allow full date-range view without silently cutting off older rows in the month
         take: startDateStr || endDateStr ? 5000 : 1000,
       }),
+      shouldIncludeTransfers
+        ? prisma.interAccountTransfer.findMany({
+            where: transferWhere,
+            include: {
+              fromAccount: { select: { id: true, name: true } },
+              toAccount: { select: { id: true, name: true } },
+              recordedBy: { select: { id: true, fullName: true } },
+            },
+            orderBy: [
+              { date: "desc" },
+              { createdAt: "desc" },
+            ],
+            take: 500,
+          })
+        : Promise.resolve([]),
       // Single aggregation query for all-time balance (no filters applied here)
       prisma.transaction.groupBy({
         by: ["type", "financeAccountId"],
@@ -132,6 +162,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       data: transactions,
+      transfers,
       balances: {
         cash: totalCashIn - totalCashOut,
         bank: totalBankIn - totalBankOut,
