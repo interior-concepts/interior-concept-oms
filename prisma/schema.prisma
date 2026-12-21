@@ -157,6 +157,7 @@ model User {
   isActive                    Boolean                    @default(true)
   approvedById                String?
   approvedAt                  DateTime?
+  financeJournalColumns       String[]                   @default([])
   activities                  ActivityLog[]
   agreementValueLogs          AgreementValueLog[]
   cadWorkSubmissions          CadWorkSubmission[]        @relation("CadWorkSubmittedBy")

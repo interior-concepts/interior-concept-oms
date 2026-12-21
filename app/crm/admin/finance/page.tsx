@@ -34,6 +34,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { toast } from "sonner"
@@ -70,6 +75,10 @@ import {
   Warehouse,
   ArrowLeftRight,
   X,
+  Columns3,
+  Check,
+  Save,
+  RotateCcw,
 } from "lucide-react"
 import { InterAccountTransferDialog } from "@/components/finance/inter-account-transfer-dialog"
 import { ParticularsAutoCorrectInput } from "@/components/finance/particulars-autocorrect-input"
@@ -151,6 +160,43 @@ const formatCustomCategoryKey = (name: string, type: TransactionCategoryType) =>
 // ── Date preset helpers ──────────────────────────────────────────────────────
 type DatePreset = "today" | "yesterday" | "this_week" | "this_month" | "custom"
 
+type JournalColumnKey =
+  | "sl"
+  | "voucher"
+  | "date"
+  | "particulars"
+  | "project"
+  | "category"
+  | "account"
+  | "recorder"
+  | "receipt"
+  | "inflow"
+  | "outflow"
+
+const JOURNAL_COLUMNS: Array<{ key: JournalColumnKey; label: string }> = [
+  { key: "sl", label: "S/L" },
+  { key: "voucher", label: "Voucher No." },
+  { key: "date", label: "Date" },
+  { key: "particulars", label: "Particulars" },
+  { key: "project", label: "Allocated Project" },
+  { key: "category", label: "Category" },
+  { key: "account", label: "Account" },
+  { key: "recorder", label: "Recorder" },
+  { key: "receipt", label: "Receipt" },
+  { key: "inflow", label: "Inflow (BDT)" },
+  { key: "outflow", label: "Outflow (BDT)" },
+]
+
+const DEFAULT_JOURNAL_COLUMNS: JournalColumnKey[] = [
+  "sl",
+  "date",
+  "project",
+  "inflow",
+  "outflow",
+]
+
+const JOURNAL_COLUMNS_STORAGE_KEY = "finance_journal_columns_v1"
+
 function getTodayStr() {
   return new Date().toISOString().split("T")[0]
 }
@@ -201,6 +247,10 @@ export default function FinanceDashboard() {
   const [activeTxId, setActiveTxId] = useState<string | null>(null)
   const [editingTxId, setEditingTxId] = useState<string | null>(null)
   const [isDeleting, setIsDeleting] = useState<string | null>(null)
+
+  // Column visibility states
+  const [visibleColumns, setVisibleColumns] = useState<JournalColumnKey[]>(DEFAULT_JOURNAL_COLUMNS)
+  const [savingColumns, setSavingColumns] = useState(false)
 
   // Journal date filter states
   const [datePreset, setDatePreset] = useState<DatePreset>("this_month")
@@ -452,6 +502,35 @@ export default function FinanceDashboard() {
     void loadAccounts()
     void loadCategories()
     void loadFinanceLeads()
+
+    // Hydrate column preferences from localStorage first, then sync from DB
+    const validSet = new Set<string>(JOURNAL_COLUMNS.map((c) => c.key))
+    try {
+      const cached = window.localStorage.getItem(JOURNAL_COLUMNS_STORAGE_KEY)
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter((k): k is JournalColumnKey => typeof k === "string" && validSet.has(k))
+          if (valid.length > 0) setVisibleColumns(valid)
+        }
+      }
+    } catch {}
+
+    void (async () => {
+      try {
+        const res = await fetch("/api/finance/journal-columns")
+        const json = await res.json()
+        if (json.success && Array.isArray(json.columns) && json.columns.length > 0) {
+          const valid = json.columns.filter((k: unknown): k is JournalColumnKey => typeof k === "string" && validSet.has(k))
+          if (valid.length > 0) {
+            setVisibleColumns(valid)
+            try {
+              window.localStorage.setItem(JOURNAL_COLUMNS_STORAGE_KEY, JSON.stringify(valid))
+            } catch {}
+          }
+        }
+      } catch {}
+    })()
   }, [])
 
   useEffect(() => {
@@ -802,6 +881,60 @@ export default function FinanceDashboard() {
     .reduce((sum, tx) => sum + tx.amount, 0)
 
   const netProfit = totalInflow - totalOutflow
+
+  const isCol = (key: JournalColumnKey) => visibleColumns.includes(key)
+
+  const nonAmountVisibleCount = JOURNAL_COLUMNS.filter(
+    (c) => c.key !== "inflow" && c.key !== "outflow" && visibleColumns.includes(c.key)
+  ).length
+
+  const toggleColumn = (key: JournalColumnKey) => {
+    setVisibleColumns((prev) => {
+      if (prev.includes(key)) {
+        if (prev.length <= 1) {
+          toast.error("At least one column must stay visible")
+          return prev
+        }
+        return prev.filter((k) => k !== key)
+      }
+      // Keep canonical column order
+      const nextSet = new Set([...prev, key])
+      return JOURNAL_COLUMNS.map((c) => c.key).filter((k) => nextSet.has(k))
+    })
+  }
+
+  const handleSaveDefaultColumns = async () => {
+    setSavingColumns(true)
+    try {
+      const res = await fetch("/api/finance/journal-columns", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ columns: visibleColumns }),
+      })
+      const json = await res.json()
+      if (!res.ok || !json.success) {
+        toast.error(json.error || "Failed to save default columns")
+        return
+      }
+      try {
+        window.localStorage.setItem(JOURNAL_COLUMNS_STORAGE_KEY, JSON.stringify(visibleColumns))
+      } catch {}
+      toast.success("Default columns saved!")
+    } catch {
+      toast.error("Failed to save default columns")
+    } finally {
+      setSavingColumns(false)
+    }
+  }
+
+  const handleResetDefaultColumns = async () => {
+    setVisibleColumns(DEFAULT_JOURNAL_COLUMNS)
+    try {
+      window.localStorage.removeItem(JOURNAL_COLUMNS_STORAGE_KEY)
+      await fetch("/api/finance/journal-columns", { method: "DELETE" })
+    } catch {}
+    toast.success("Reset to default columns")
+  }
 
   const handleDownloadPDF = async (mode: "PROJECT" | "CATEGORY") => {
     const { default: jsPDF } = await import("jspdf")
@@ -1776,8 +1909,8 @@ export default function FinanceDashboard() {
                   <CardTitle className="text-sm lg:text-base 2xl:text-lg">Daily Journal</CardTitle>
                   <CardDescription className="text-[11px] 2xl:text-xs">Real-time transaction tracker covering all inflows and outflows.</CardDescription>
                 </div>
-                {/* Search + Download */}
-                <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0">
+                {/* Search + Columns + Download */}
+                <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0 flex-wrap">
                   <div className="relative flex-1 sm:flex-initial">
                     <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
                     <Input
@@ -1787,6 +1920,84 @@ export default function FinanceDashboard() {
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
                   </div>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="gap-1 shrink-0 h-7 2xl:h-8 px-2 text-[11px] 2xl:text-xs"
+                      >
+                        <Columns3 className="w-3.5 h-3.5" />
+                        Columns ({visibleColumns.length}/{JOURNAL_COLUMNS.length})
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" className="w-60 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between border-b border-border pb-1.5">
+                        <span className="text-xs font-semibold">Show Columns</span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setVisibleColumns(JOURNAL_COLUMNS.map((c) => c.key))}
+                            className="text-[11px] text-primary hover:underline px-1"
+                          >
+                            All
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleResetDefaultColumns()}
+                            title="Reset to system default"
+                            className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 px-1"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            Reset
+                          </button>
+                        </div>
+                      </div>
+                      <div className="space-y-0.5 max-h-64 overflow-y-auto pr-0.5">
+                        {JOURNAL_COLUMNS.map((col) => {
+                          const checked = isCol(col.key)
+                          return (
+                            <button
+                              key={col.key}
+                              type="button"
+                              onClick={() => toggleColumn(col.key)}
+                              className="w-full flex items-center justify-between px-2 py-1.5 rounded text-xs hover:bg-muted/60 transition-colors text-left"
+                            >
+                              <span className={checked ? "font-medium text-foreground" : "text-muted-foreground"}>
+                                {col.label}
+                              </span>
+                              <span
+                                className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
+                                  checked
+                                    ? "bg-primary border-primary text-primary-foreground"
+                                    : "border-border bg-background"
+                                }`}
+                              >
+                                {checked && <Check className="w-3 h-3" />}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                      <div className="pt-1.5 border-t border-border">
+                        <Button
+                          type="button"
+                          size="sm"
+                          className="w-full h-7 text-xs gap-1.5"
+                          disabled={savingColumns}
+                          onClick={() => void handleSaveDefaultColumns()}
+                        >
+                          {savingColumns ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            <Save className="w-3 h-3" />
+                          )}
+                          {savingColumns ? "Saving..." : "Save as Default"}
+                        </Button>
+                      </div>
+                    </PopoverContent>
+                  </Popover>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
@@ -1982,33 +2193,33 @@ export default function FinanceDashboard() {
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-muted/50 border-b border-border text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                        <th className="p-3">S/L</th>
-                        <th className="p-3">Voucher No.</th>
-                        <th className="p-3">Date</th>
-                        <th className="p-3">Particulars</th>
-                        <th className="p-3">Allocated Project</th>
-                        <th className="p-3">Category</th>
-                        <th className="p-3">Account</th>
-                        <th className="p-3">Recorder</th>
-                        <th className="p-3 text-center">Receipt</th>
-                        <th className="p-3 text-right">Inflow (BDT)</th>
-                        <th className="p-3 text-right">Outflow (BDT)</th>
+                        {isCol("sl") && <th className="p-3">S/L</th>}
+                        {isCol("voucher") && <th className="p-3">Voucher No.</th>}
+                        {isCol("date") && <th className="p-3">Date</th>}
+                        {isCol("particulars") && <th className="p-3">Particulars</th>}
+                        {isCol("project") && <th className="p-3">Allocated Project</th>}
+                        {isCol("category") && <th className="p-3">Category</th>}
+                        {isCol("account") && <th className="p-3">Account</th>}
+                        {isCol("recorder") && <th className="p-3">Recorder</th>}
+                        {isCol("receipt") && <th className="p-3 text-center">Receipt</th>}
+                        {isCol("inflow") && <th className="p-3 text-right">Inflow (BDT)</th>}
+                        {isCol("outflow") && <th className="p-3 text-right">Outflow (BDT)</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
                       {Array.from({ length: 7 }).map((_, i) => (
                         <tr key={i} className="animate-pulse">
-                          <td className="p-3"><div className="h-3 w-8 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-16 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-40 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-24 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-28 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-5 w-16 rounded-full bg-muted" /></td>
-                          <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>
-                          <td className="p-3"><div className="h-6 w-6 rounded bg-muted mx-auto" /></td>
-                          <td className="p-3"><div className="h-3 w-16 rounded bg-muted ml-auto" /></td>
-                          <td className="p-3"><div className="h-3 w-16 rounded bg-muted ml-auto" /></td>
+                          {isCol("sl") && <td className="p-3"><div className="h-3 w-8 rounded bg-muted" /></td>}
+                          {isCol("voucher") && <td className="p-3"><div className="h-3 w-16 rounded bg-muted" /></td>}
+                          {isCol("date") && <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>}
+                          {isCol("particulars") && <td className="p-3"><div className="h-3 w-40 rounded bg-muted" /></td>}
+                          {isCol("project") && <td className="p-3"><div className="h-3 w-24 rounded bg-muted" /></td>}
+                          {isCol("category") && <td className="p-3"><div className="h-3 w-28 rounded bg-muted" /></td>}
+                          {isCol("account") && <td className="p-3"><div className="h-5 w-16 rounded-full bg-muted" /></td>}
+                          {isCol("recorder") && <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>}
+                          {isCol("receipt") && <td className="p-3"><div className="h-6 w-6 rounded bg-muted mx-auto" /></td>}
+                          {isCol("inflow") && <td className="p-3"><div className="h-3 w-16 rounded bg-muted ml-auto" /></td>}
+                          {isCol("outflow") && <td className="p-3"><div className="h-3 w-16 rounded bg-muted ml-auto" /></td>}
                         </tr>
                       ))}
                     </tbody>
@@ -2218,46 +2429,64 @@ export default function FinanceDashboard() {
                       <table className="w-full table-fixed 2xl:table-auto text-left border-collapse">
                         <thead className="sticky top-0 z-20 bg-muted shadow-sm">
                           <tr className="border-b border-border text-[9px] xl:text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            <th className="w-7 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">S/L</th>
-                            <th className="w-14 xl:w-16 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>
-                            <th className="w-16 xl:w-[70px] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Date</th>
-                            <th className="w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3">Particulars</th>
-                            <th className="w-[13%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Project</th>
-                            <th className="w-[12%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Category</th>
-                            <th className="w-[11%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Account</th>
-                            <th className="w-[10%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Recorder</th>
-                            <th className="w-8 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>
-                            <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-[125px] z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap">
-                              Inflow
-                            </th>
-                            <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
-                              Outflow
-                            </th>
+                            {isCol("sl") && <th className="w-7 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">S/L</th>}
+                            {isCol("voucher") && <th className="w-14 xl:w-16 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>}
+                            {isCol("date") && <th className="w-16 xl:w-[70px] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Date</th>}
+                            {isCol("particulars") && <th className="w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3">Particulars</th>}
+                            {isCol("project") && <th className="w-[13%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Project</th>}
+                            {isCol("category") && <th className="w-[12%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Category</th>}
+                            {isCol("account") && <th className="w-[11%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Account</th>}
+                            {isCol("recorder") && <th className="w-[10%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Recorder</th>}
+                            {isCol("receipt") && <th className="w-8 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>}
+                            {isCol("inflow") && (
+                              <th
+                                className={`px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap ${
+                                  isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
+                                }`}
+                              >
+                                Inflow
+                              </th>
+                            )}
+                            {isCol("outflow") && (
+                              <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
+                                Outflow
+                              </th>
+                            )}
                           </tr>
                           <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[9px] xl:text-[10px] 2xl:text-sm">
-                            <td colSpan={9} className="px-1.5 py-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs uppercase tracking-wider text-muted-foreground truncate">
-                              Total ({filteredTransactions.length}{" "}
-                              {filteredTransactions.length === 1 ? "tx" : "txs"})
-                              <span className="ml-2 font-normal normal-case">
-                                Net:{" "}
-                                <span
-                                  className={
-                                    netProfit >= 0
-                                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                                      : "text-rose-600 dark:text-rose-400 font-semibold"
-                                  }
-                                >
-                                  {netProfit >= 0 ? "+" : ""}
-                                  {netProfit.toLocaleString()} BDT
+                            {nonAmountVisibleCount > 0 && (
+                              <td colSpan={nonAmountVisibleCount} className="px-1.5 py-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs uppercase tracking-wider text-muted-foreground truncate">
+                                Total ({filteredTransactions.length}{" "}
+                                {filteredTransactions.length === 1 ? "tx" : "txs"})
+                                <span className="ml-2 font-normal normal-case">
+                                  Net:{" "}
+                                  <span
+                                    className={
+                                      netProfit >= 0
+                                        ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                                        : "text-rose-600 dark:text-rose-400 font-semibold"
+                                    }
+                                  >
+                                    {netProfit >= 0 ? "+" : ""}
+                                    {netProfit.toLocaleString()} BDT
+                                  </span>
                                 </span>
-                              </span>
-                            </td>
-                            <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap 2xl:sticky 2xl:right-[125px] z-30 bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] truncate">
-                              {totalInflow.toLocaleString()}
-                            </td>
-                            <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap 2xl:sticky 2xl:right-0 z-30 bg-muted truncate">
-                              {totalOutflow.toLocaleString()}
-                            </td>
+                              </td>
+                            )}
+                            {isCol("inflow") && (
+                              <td
+                                className={`px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap z-30 bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] truncate ${
+                                  isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
+                                }`}
+                              >
+                                {totalInflow.toLocaleString()}
+                              </td>
+                            )}
+                            {isCol("outflow") && (
+                              <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap 2xl:sticky 2xl:right-0 z-30 bg-muted truncate">
+                                {totalOutflow.toLocaleString()}
+                              </td>
+                            )}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border text-[9px] xl:text-[10px] 2xl:text-sm">
@@ -2270,64 +2499,90 @@ export default function FinanceDashboard() {
                                   className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
                                 >
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
-                                    {idx + 1}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium truncate" title={tx.voucherNo || "-"}>
-                                    {tx.voucherNo || "-"}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
-                                    {new Date(tx.date).toLocaleDateString("en-US", {
-                                      year: "2-digit",
-                                      month: "short",
-                                      day: "numeric",
-                                    })}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 font-medium truncate" title={tx.particular}>
-                                    {tx.particular}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.lead?.name || "Office (Overhead)"}>
-                                    {tx.lead ? (
-                                      <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">
-                                        {tx.lead.name}
-                                      </Badge>
-                                    ) : (
-                                      <span className="text-muted-foreground">Office</span>
-                                    )}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={resolveTxCategoryLabel(tx)}>
-                                    {resolveTxCategoryLabel(tx)}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.financeAccount?.name || "Unknown"}>
-                                    <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-center">
-                                    {tx.imageUrl ? (
-                                      <button
-                                        type="button"
-                                        className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 rounded hover:bg-muted transition-colors text-primary"
-                                        onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
-                                        title="View Receipt"
-                                      >
-                                        <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
-                                      </button>
-                                    ) : (
-                                      <div className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 text-muted-foreground/30" title="No Receipt">
-                                        <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
-                                      </div>
-                                    )}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap 2xl:sticky 2xl:right-[125px] z-10 border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums truncate">
-                                    {tx.type === "INFLOW" ? tx.amount.toLocaleString() : "-"}
-                                  </td>
-                                  <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap 2xl:sticky 2xl:right-0 z-10 bg-card tabular-nums truncate">
-                                    {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
-                                  </td>
+                                  {isCol("sl") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                      {idx + 1}
+                                    </td>
+                                  )}
+                                  {isCol("voucher") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium truncate" title={tx.voucherNo || "-"}>
+                                      {tx.voucherNo || "-"}
+                                    </td>
+                                  )}
+                                  {isCol("date") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
+                                      {new Date(tx.date).toLocaleDateString("en-US", {
+                                        year: "2-digit",
+                                        month: "short",
+                                        day: "numeric",
+                                      })}
+                                    </td>
+                                  )}
+                                  {isCol("particulars") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 font-medium truncate" title={tx.particular}>
+                                      {tx.particular}
+                                    </td>
+                                  )}
+                                  {isCol("project") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.lead?.name || "Office (Overhead)"}>
+                                      {tx.lead ? (
+                                        <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">
+                                          {tx.lead.name}
+                                        </Badge>
+                                      ) : (
+                                        <span className="text-muted-foreground">Office</span>
+                                      )}
+                                    </td>
+                                  )}
+                                  {isCol("category") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={resolveTxCategoryLabel(tx)}>
+                                      {resolveTxCategoryLabel(tx)}
+                                    </td>
+                                  )}
+                                  {isCol("account") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.financeAccount?.name || "Unknown"}>
+                                      <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
+                                    </td>
+                                  )}
+                                  {isCol("recorder") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
+                                  )}
+                                  {isCol("receipt") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-center">
+                                      {tx.imageUrl ? (
+                                        <button
+                                          type="button"
+                                          className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 rounded hover:bg-muted transition-colors text-primary"
+                                          onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
+                                          title="View Receipt"
+                                        >
+                                          <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
+                                        </button>
+                                      ) : (
+                                        <div className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 text-muted-foreground/30" title="No Receipt">
+                                          <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
+                                        </div>
+                                      )}
+                                    </td>
+                                  )}
+                                  {isCol("inflow") && (
+                                    <td
+                                      className={`px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap z-10 border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums truncate ${
+                                        isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
+                                      }`}
+                                    >
+                                      {tx.type === "INFLOW" ? tx.amount.toLocaleString() : "-"}
+                                    </td>
+                                  )}
+                                  {isCol("outflow") && (
+                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap 2xl:sticky 2xl:right-0 z-10 bg-card tabular-nums truncate">
+                                      {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
+                                    </td>
+                                  )}
                                 </tr>
                                 {isActive && (
                                   <tr className="bg-primary/5 border-t-0">
-                                    <td colSpan={11} className="px-3 py-2">
+                                    <td colSpan={visibleColumns.length} className="px-3 py-2">
                                       <div className="flex flex-wrap items-center gap-2 justify-end sticky left-0">
                                         <span className="text-xs text-muted-foreground mr-auto">
                                           #{tx.voucherNo || tx.id.slice(0, 8)} — Actions
