@@ -2530,7 +2530,7 @@ export default function FinanceDashboard() {
                           }
                         }
                       }}
-                      className="max-h-[68vh] overflow-auto border-t border-border"
+                      className="overflow-x-auto border-t border-border"
                     >
                       <table className="w-full table-auto text-left border-collapse">
                         <thead className="sticky top-0 z-20 bg-muted shadow-[0_1px_0_0_hsl(var(--border))]">
