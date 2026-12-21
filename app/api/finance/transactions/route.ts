@@ -103,6 +103,22 @@ export async function GET(request: NextRequest) {
               visitFee: true,
             },
           },
+          vendorPayment: {
+            select: {
+              id: true,
+              agreement: {
+                select: {
+                  vendor: {
+                    select: {
+                      id: true,
+                      vendorName: true,
+                      vendorType: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
           financeAccount: true,
         },
         orderBy: [

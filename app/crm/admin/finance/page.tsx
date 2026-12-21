@@ -848,15 +848,32 @@ export default function FinanceDashboard() {
     setVendorSearchQuery("")
   }
 
+  const getVendorNameForTx = (tx: any): string | null => {
+    const linkedName = tx?.vendorPayment?.agreement?.vendor?.vendorName
+    if (linkedName) return linkedName
+    if (typeof tx?.particular === "string" && tx.particular.startsWith("Vendor Payment")) {
+      const m = tx.particular.match(/^Vendor Payment\s*[–-]\s*([^(]+)/)
+      if (m?.[1]?.trim()) return m[1].trim()
+    }
+    return null
+  }
+
+  const isVendorPaymentTx = (tx: any): boolean =>
+    Boolean(tx?.vendorPayment) ||
+    tx?.category === "VENDOR_PAYMENT" ||
+    (typeof tx?.particular === "string" && tx.particular.startsWith("Vendor Payment"))
+
   // Client-side search filter only (type/date filters go to the API)
   const filteredTransactions = transactions.filter((tx) => {
     if (!searchTerm) return true
     const q = searchTerm.toLowerCase().trim()
     const vNum = (tx.voucherNo || "").toLowerCase()
     const sNum = String(tx.serialNo || "")
+    const vendorName = (getVendorNameForTx(tx) || "").toLowerCase()
     return (
       tx.particular.toLowerCase().includes(q) ||
       (tx.lead?.name || "").toLowerCase().includes(q) ||
+      vendorName.includes(q) ||
       vNum.includes(q) ||
       sNum.includes(q) ||
       `mr-${vNum}`.includes(q) ||
@@ -2399,12 +2416,18 @@ export default function FinanceDashboard() {
                       const idx = item.slIndex - 1
                       const isActive = activeTxId === tx.id
                       const isDeletingThis = isDeleting === tx.id
+                      const isVendorTx = isVendorPaymentTx(tx)
+                      const vendorName = isVendorTx ? getVendorNameForTx(tx) : null
                       return (
                         <div
                           key={tx.id}
                           onClick={() => setActiveTxId(isActive ? null : tx.id)}
-                          className={`rounded-lg border border-border p-3 space-y-2 cursor-pointer transition-colors ${
-                            isActive ? "bg-primary/5 border-primary/40" : "bg-card hover:bg-muted/20"
+                          className={`rounded-lg border p-3 space-y-2 cursor-pointer transition-colors ${
+                            isActive
+                              ? "bg-primary/5 border-primary/40"
+                              : isVendorTx
+                              ? "bg-violet-500/10 border-violet-500/30 hover:bg-violet-500/15"
+                              : "bg-card border-border hover:bg-muted/20"
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
@@ -2448,9 +2471,16 @@ export default function FinanceDashboard() {
                             <Badge variant="outline" className="text-[11px]">
                               {tx.financeAccount?.name || "Unknown Account"}
                             </Badge>
-                            <span className="text-[11px] text-muted-foreground">
-                              {resolveTxCategoryLabel(tx)}
-                            </span>
+                            {isVendorTx && vendorName ? (
+                              <span className="inline-flex items-center gap-1 rounded border border-violet-500/30 bg-violet-500/10 px-1.5 py-0.5 text-[11px]">
+                                <strong className="font-bold text-violet-700 dark:text-violet-300">{vendorName}</strong>
+                                <span className="text-muted-foreground">• {resolveTxCategoryLabel(tx)}</span>
+                              </span>
+                            ) : (
+                              <span className="text-[11px] text-muted-foreground">
+                                {resolveTxCategoryLabel(tx)}
+                              </span>
+                            )}
                           </div>
 
                           <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
@@ -2699,12 +2729,16 @@ export default function FinanceDashboard() {
                             const idx = item.slIndex - 1
                             const isActive = activeTxId === tx.id
                             const isDeletingThis = isDeleting === tx.id
+                            const isVendorTx = isVendorPaymentTx(tx)
+                            const vendorName = isVendorTx ? getVendorNameForTx(tx) : null
                             return (
                               <React.Fragment key={tx.id}>
                                 <tr
                                   className={`cursor-pointer transition-colors ${
                                     isActive
                                       ? "bg-primary/10 ring-1 ring-inset ring-primary/40"
+                                      : isVendorTx
+                                      ? "bg-violet-500/10 hover:bg-violet-500/15"
                                       : "even:bg-muted/20 hover:bg-muted/40"
                                   }`}
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
@@ -2743,8 +2777,28 @@ export default function FinanceDashboard() {
                                     </td>
                                   )}
                                   {isCol("category") && (
-                                    <td className="px-2 py-1.5 border-r border-border max-w-[150px] truncate" title={resolveTxCategoryLabel(tx)}>
-                                      {resolveTxCategoryLabel(tx)}
+                                    <td
+                                      className={`border-r border-border max-w-[170px] ${
+                                        isVendorTx ? "p-0 align-middle" : "px-2 py-1.5 truncate"
+                                      }`}
+                                      title={
+                                        isVendorTx && vendorName
+                                          ? `${vendorName} — ${resolveTxCategoryLabel(tx)}`
+                                          : resolveTxCategoryLabel(tx)
+                                      }
+                                    >
+                                      {isVendorTx && vendorName ? (
+                                        <div className="divide-y divide-violet-500/25">
+                                          <div className="px-2 py-0.5 font-bold text-violet-700 dark:text-violet-300 truncate">
+                                            {vendorName}
+                                          </div>
+                                          <div className="px-2 py-0.5 text-[11px] text-muted-foreground truncate">
+                                            {resolveTxCategoryLabel(tx)}
+                                          </div>
+                                        </div>
+                                      ) : (
+                                        resolveTxCategoryLabel(tx)
+                                      )}
                                     </td>
                                   )}
                                   {isCol("account") && (
