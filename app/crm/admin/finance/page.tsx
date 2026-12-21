@@ -2424,23 +2424,23 @@ export default function FinanceDashboard() {
                           })
                         }
                       }}
-                      className="max-h-[65vh] 2xl:max-h-[70vh] overflow-y-auto overflow-x-hidden 2xl:overflow-x-auto border border-border rounded-lg"
+                      className="max-h-[65vh] 2xl:max-h-[70vh] overflow-auto border border-border rounded-lg inline-block min-w-0 max-w-full 2xl:block 2xl:w-full"
                     >
-                      <table className="w-full table-fixed 2xl:table-auto text-left border-collapse">
+                      <table className="w-auto max-w-full 2xl:w-full table-auto text-left border-collapse">
                         <thead className="sticky top-0 z-20 bg-muted shadow-sm">
                           <tr className="border-b border-border text-[9px] xl:text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            {isCol("sl") && <th className="w-7 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">S/L</th>}
-                            {isCol("voucher") && <th className="w-14 xl:w-16 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>}
-                            {isCol("date") && <th className="w-16 xl:w-[70px] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 whitespace-nowrap">Date</th>}
-                            {isCol("particulars") && <th className="w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3">Particulars</th>}
-                            {isCol("project") && <th className="w-[13%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Project</th>}
-                            {isCol("category") && <th className="w-[12%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Category</th>}
-                            {isCol("account") && <th className="w-[11%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Account</th>}
-                            {isCol("recorder") && <th className="w-[10%] 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 truncate">Recorder</th>}
-                            {isCol("receipt") && <th className="w-8 2xl:w-auto px-1 py-1.5 xl:px-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>}
+                            {isCol("sl") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">S/L</th>}
+                            {isCol("voucher") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>}
+                            {isCol("date") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">Date</th>}
+                            {isCol("particulars") && <th className="px-2 py-1.5 2xl:p-3 max-w-[130px] xl:max-w-[170px] 2xl:max-w-none">Particulars</th>}
+                            {isCol("project") && <th className="px-2 py-1.5 2xl:p-3 max-w-[120px] xl:max-w-[150px] 2xl:max-w-none whitespace-nowrap">Project</th>}
+                            {isCol("category") && <th className="px-2 py-1.5 2xl:p-3 max-w-[100px] xl:max-w-[130px] 2xl:max-w-none whitespace-nowrap">Category</th>}
+                            {isCol("account") && <th className="px-2 py-1.5 2xl:p-3 max-w-[95px] xl:max-w-[120px] 2xl:max-w-none whitespace-nowrap">Account</th>}
+                            {isCol("recorder") && <th className="px-2 py-1.5 2xl:p-3 max-w-[90px] xl:max-w-[115px] 2xl:max-w-none whitespace-nowrap">Recorder</th>}
+                            {isCol("receipt") && <th className="px-2 py-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>}
                             {isCol("inflow") && (
                               <th
-                                className={`px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap ${
+                                className={`px-2 py-1.5 2xl:p-3 text-right z-30 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap ${
                                   isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
                                 }`}
                               >
@@ -2448,7 +2448,7 @@ export default function FinanceDashboard() {
                               </th>
                             )}
                             {isCol("outflow") && (
-                              <th className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 w-[68px] xl:w-[78px] 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
+                              <th className="px-2 py-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
                                 Outflow
                               </th>
                             )}
@@ -2500,17 +2500,17 @@ export default function FinanceDashboard() {
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
                                 >
                                   {isCol("sl") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
                                       {idx + 1}
                                     </td>
                                   )}
                                   {isCol("voucher") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium truncate" title={tx.voucherNo || "-"}>
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium whitespace-nowrap" title={tx.voucherNo || "-"}>
                                       {tx.voucherNo || "-"}
                                     </td>
                                   )}
                                   {isCol("date") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
                                       {new Date(tx.date).toLocaleDateString("en-US", {
                                         year: "2-digit",
                                         month: "short",
@@ -2519,14 +2519,14 @@ export default function FinanceDashboard() {
                                     </td>
                                   )}
                                   {isCol("particulars") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 font-medium truncate" title={tx.particular}>
+                                    <td className="px-2 py-1 2xl:p-3 font-medium max-w-[130px] xl:max-w-[170px] 2xl:max-w-[240px] truncate" title={tx.particular}>
                                       {tx.particular}
                                     </td>
                                   )}
                                   {isCol("project") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.lead?.name || "Office (Overhead)"}>
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[120px] xl:max-w-[150px] 2xl:max-w-none truncate" title={tx.lead?.name || "Office (Overhead)"}>
                                       {tx.lead ? (
-                                        <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">
+                                        <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">
                                           {tx.lead.name}
                                         </Badge>
                                       ) : (
@@ -2535,17 +2535,17 @@ export default function FinanceDashboard() {
                                     </td>
                                   )}
                                   {isCol("category") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={resolveTxCategoryLabel(tx)}>
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[100px] xl:max-w-[130px] 2xl:max-w-none truncate" title={resolveTxCategoryLabel(tx)}>
                                       {resolveTxCategoryLabel(tx)}
                                     </td>
                                   )}
                                   {isCol("account") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.financeAccount?.name || "Unknown"}>
-                                      <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[95px] xl:max-w-[120px] 2xl:max-w-none truncate" title={tx.financeAccount?.name || "Unknown"}>
+                                      <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
                                     </td>
                                   )}
                                   {isCol("recorder") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
+                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[90px] xl:max-w-[115px] 2xl:max-w-none truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
                                   )}
                                   {isCol("receipt") && (
                                     <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-center">
