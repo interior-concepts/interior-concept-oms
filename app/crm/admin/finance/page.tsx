@@ -76,6 +76,7 @@ import {
   ArrowLeftRight,
   ArrowRight,
   AlertTriangle,
+  ArrowUpDown,
   X,
   Columns3,
   Check,
@@ -254,6 +255,10 @@ export default function FinanceDashboard() {
   // Column visibility states
   const [visibleColumns, setVisibleColumns] = useState<JournalColumnKey[]>(DEFAULT_JOURNAL_COLUMNS)
   const [savingColumns, setSavingColumns] = useState(false)
+  const [sortConfig, setSortConfig] = useState<{
+    key: "date" | "project" | "category" | "account" | "inflow" | "outflow"
+    dir: "asc" | "desc"
+  }>({ key: "date", dir: "desc" })
 
   // Journal date filter states
   const [datePreset, setDatePreset] = useState<DatePreset>("this_month")
@@ -902,6 +907,14 @@ export default function FinanceDashboard() {
     | { kind: "tx"; tx: any; slIndex: number; sortDate: number; sortTie: number }
     | { kind: "transfer"; transfer: any; sortDate: number; sortTie: number }
 
+  const toggleSort = (key: "date" | "project" | "category" | "account" | "inflow" | "outflow") => {
+    setSortConfig((prev) =>
+      prev.key === key
+        ? { key, dir: prev.dir === "desc" ? "asc" : "desc" }
+        : { key, dir: key === "date" || key === "inflow" || key === "outflow" ? "desc" : "asc" }
+    )
+  }
+
   const journalTimeline: JournalTimelineItem[] = (() => {
     const merged: JournalTimelineItem[] = [
       ...filteredTransactions.map((tx) => ({
@@ -918,8 +931,49 @@ export default function FinanceDashboard() {
         sortTie: new Date(transfer.createdAt || transfer.date).getTime(),
       })),
     ].sort((a, b) => {
-      if (b.sortDate !== a.sortDate) return b.sortDate - a.sortDate
-      return b.sortTie - a.sortTie
+      if (sortConfig.key === "date") {
+        const diff = sortConfig.dir === "desc" ? b.sortDate - a.sortDate : a.sortDate - b.sortDate
+        if (diff !== 0) return diff
+        return sortConfig.dir === "desc" ? b.sortTie - a.sortTie : a.sortTie - b.sortTie
+      }
+
+      // Keep transfers ordered by date when sorting by tx-specific columns
+      if (a.kind !== b.kind) {
+        return b.sortDate - a.sortDate
+      }
+      if (a.kind === "transfer" && b.kind === "transfer") {
+        return b.sortDate - a.sortDate
+      }
+      const txA = (a as { kind: "tx"; tx: any }).tx
+      const txB = (b as { kind: "tx"; tx: any }).tx
+      const mul = sortConfig.dir === "asc" ? 1 : -1
+
+      if (sortConfig.key === "inflow") {
+        const vA = txA.type === "INFLOW" ? txA.amount : 0
+        const vB = txB.type === "INFLOW" ? txB.amount : 0
+        if (vA !== vB) return (vA - vB) * mul
+      } else if (sortConfig.key === "outflow") {
+        const vA = txA.type === "OUTFLOW" ? txA.amount : 0
+        const vB = txB.type === "OUTFLOW" ? txB.amount : 0
+        if (vA !== vB) return (vA - vB) * mul
+      } else if (sortConfig.key === "project") {
+        const sA = (txA.lead?.name || "Office").toLowerCase()
+        const sB = (txB.lead?.name || "Office").toLowerCase()
+        const cmp = sA.localeCompare(sB)
+        if (cmp !== 0) return cmp * mul
+      } else if (sortConfig.key === "category") {
+        const sA = resolveTxCategoryLabel(txA).toLowerCase()
+        const sB = resolveTxCategoryLabel(txB).toLowerCase()
+        const cmp = sA.localeCompare(sB)
+        if (cmp !== 0) return cmp * mul
+      } else if (sortConfig.key === "account") {
+        const sA = (txA.financeAccount?.name || "").toLowerCase()
+        const sB = (txB.financeAccount?.name || "").toLowerCase()
+        const cmp = sA.localeCompare(sB)
+        if (cmp !== 0) return cmp * mul
+      }
+
+      return b.sortDate - a.sortDate
     })
 
     let seq = 0
@@ -1942,34 +1996,28 @@ export default function FinanceDashboard() {
         </DialogContent>
       </Dialog>
 
-      {/* TABS MODULE */}
-      <Tabs defaultValue="ledger" className="space-y-2.5 2xl:space-y-4">
-        <TabsList className="bg-muted p-0.5 border border-border h-7 2xl:h-9">
-          <TabsTrigger value="ledger" className="gap-1.5 text-[11px] 2xl:text-sm px-2 py-0.5">
-            <FileText className="w-3 h-3 2xl:w-4 2xl:h-4" /> Daily Journal
-          </TabsTrigger>
-        </TabsList>
-
-        {/* TAB 1: DAILY JOURNAL */}
-        <TabsContent value="ledger" className="space-y-2.5">
-          <Card>
-            <CardHeader className="flex flex-col gap-2 px-3 py-2.5 2xl:px-5 2xl:py-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <CardTitle className="text-sm lg:text-base 2xl:text-lg">Daily Journal</CardTitle>
-                  <CardDescription className="text-[11px] 2xl:text-xs">Real-time transaction tracker covering all inflows and outflows.</CardDescription>
-                </div>
-                {/* Search + Columns + Download */}
-                <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0 flex-wrap">
-                  <div className="relative flex-1 sm:flex-initial">
-                    <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      placeholder="Search journal..."
-                      className="pl-8 w-full sm:w-40 lg:w-44 2xl:w-56 h-7 2xl:h-8 text-[11px] 2xl:text-xs"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                  </div>
+      {/* EXCEL-STYLE DAILY JOURNAL SHEET */}
+      <Card className="overflow-hidden border border-border shadow-sm">
+        <CardHeader className="flex flex-col gap-2 px-3 py-2.5 bg-muted/30 border-b border-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <FileText className="w-4 h-4 text-primary shrink-0" />
+              <div>
+                <CardTitle className="text-sm lg:text-base font-bold leading-tight">Daily Journal Sheet</CardTitle>
+                <CardDescription className="text-[11px] leading-tight">Click any column header to sort • Click any row to edit, delete, or download receipt.</CardDescription>
+              </div>
+            </div>
+            {/* Search + Columns + Download */}
+            <div className="flex items-center gap-1.5 w-full sm:w-auto shrink-0 flex-wrap">
+              <div className="relative flex-1 sm:flex-initial">
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  placeholder="Search sheet..."
+                  className="pl-8 w-full sm:w-44 lg:w-52 h-7 text-xs bg-background"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
@@ -2236,7 +2284,7 @@ export default function FinanceDashboard() {
               </div>
             </CardHeader>
 
-            <CardContent className="px-3 pb-4 sm:px-4 lg:px-6 lg:pb-6">
+            <CardContent className="p-0">
               {loading ? (
                 // ── Skeleton ────────────────────────────────────────────────
                 <div className="overflow-x-auto border border-border rounded-lg">
@@ -2470,27 +2518,8 @@ export default function FinanceDashboard() {
                     })}
                   </div>
 
-                  {/* Desktop / Laptop / Tablet Table View (md+) */}
-                  <div className="hidden md:block space-y-1.5">
-                    {/* Top synchronized horizontal scrollbar (only needed on wide auto-table) */}
-                    <div
-                      ref={topScrollRef}
-                      onScroll={() => {
-                        if (isSyncingScrollRef.current) return
-                        if (topScrollRef.current && tableScrollRef.current) {
-                          isSyncingScrollRef.current = true
-                          tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft
-                          requestAnimationFrame(() => {
-                            isSyncingScrollRef.current = false
-                          })
-                        }
-                      }}
-                      className="hidden 2xl:block overflow-x-auto overflow-y-hidden border border-border/60 rounded-md bg-muted/30"
-                      style={{ height: 14 }}
-                    >
-                      <div style={{ width: Math.max(tableScrollWidth, 1), height: 1 }} />
-                    </div>
-
+                  {/* Desktop / Laptop / Tablet Spreadsheet View (md+) */}
+                  <div className="hidden md:block">
                     <div
                       ref={(el) => {
                         tableScrollRef.current = el
@@ -2501,57 +2530,110 @@ export default function FinanceDashboard() {
                           }
                         }
                       }}
-                      onScroll={() => {
-                        if (isSyncingScrollRef.current) return
-                        if (topScrollRef.current && tableScrollRef.current) {
-                          isSyncingScrollRef.current = true
-                          topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft
-                          requestAnimationFrame(() => {
-                            isSyncingScrollRef.current = false
-                          })
-                        }
-                      }}
-                      className="max-h-[65vh] 2xl:max-h-[70vh] overflow-auto border border-border rounded-lg inline-block min-w-0 max-w-full 2xl:block 2xl:w-full"
+                      className="max-h-[68vh] overflow-auto border-t border-border"
                     >
-                      <table className="w-auto max-w-full 2xl:w-full table-auto text-left border-collapse">
-                        <thead className="sticky top-0 z-20 bg-muted shadow-sm">
-                          <tr className="border-b border-border text-[9px] xl:text-[10px] 2xl:text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            {isCol("sl") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">S/L</th>}
-                            {isCol("voucher") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">Voucher</th>}
-                            {isCol("date") && <th className="px-2 py-1.5 2xl:p-3 whitespace-nowrap">Date</th>}
-                            {isCol("particulars") && <th className="px-2 py-1.5 2xl:p-3 max-w-[130px] xl:max-w-[170px] 2xl:max-w-none">Particulars</th>}
-                            {isCol("project") && <th className="px-2 py-1.5 2xl:p-3 max-w-[120px] xl:max-w-[150px] 2xl:max-w-none whitespace-nowrap">Project</th>}
-                            {isCol("category") && <th className="px-2 py-1.5 2xl:p-3 max-w-[100px] xl:max-w-[130px] 2xl:max-w-none whitespace-nowrap">Category</th>}
-                            {isCol("account") && <th className="px-2 py-1.5 2xl:p-3 max-w-[95px] xl:max-w-[120px] 2xl:max-w-none whitespace-nowrap">Account</th>}
-                            {isCol("recorder") && <th className="px-2 py-1.5 2xl:p-3 max-w-[90px] xl:max-w-[115px] 2xl:max-w-none whitespace-nowrap">Recorder</th>}
-                            {isCol("receipt") && <th className="px-2 py-1.5 2xl:p-3 text-center whitespace-nowrap">Rcpt</th>}
+                      <table className="w-full table-auto text-left border-collapse">
+                        <thead className="sticky top-0 z-20 bg-muted shadow-[0_1px_0_0_hsl(var(--border))]">
+                          <tr className="border-b border-border text-[11px] font-bold uppercase tracking-wide text-muted-foreground bg-muted">
+                            {isCol("sl") && (
+                              <th className="w-10 px-2 py-1.5 border-r border-border text-center whitespace-nowrap">
+                                S/L
+                              </th>
+                            )}
+                            {isCol("voucher") && (
+                              <th className="px-2 py-1.5 border-r border-border whitespace-nowrap">
+                                Voucher
+                              </th>
+                            )}
+                            {isCol("date") && (
+                              <th
+                                onClick={() => toggleSort("date")}
+                                className="px-2 py-1.5 border-r border-border whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
+                              >
+                                <span className="inline-flex items-center gap-1">
+                                  Date <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
+                              </th>
+                            )}
+                            {isCol("particulars") && (
+                              <th className="px-2 py-1.5 border-r border-border">
+                                Particulars
+                              </th>
+                            )}
+                            {isCol("project") && (
+                              <th
+                                onClick={() => toggleSort("project")}
+                                className="px-2 py-1.5 border-r border-border whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
+                              >
+                                <span className="inline-flex items-center gap-1">
+                                  Project <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
+                              </th>
+                            )}
+                            {isCol("category") && (
+                              <th
+                                onClick={() => toggleSort("category")}
+                                className="px-2 py-1.5 border-r border-border whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
+                              >
+                                <span className="inline-flex items-center gap-1">
+                                  Category <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
+                              </th>
+                            )}
+                            {isCol("account") && (
+                              <th
+                                onClick={() => toggleSort("account")}
+                                className="px-2 py-1.5 border-r border-border whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
+                              >
+                                <span className="inline-flex items-center gap-1">
+                                  Account <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
+                              </th>
+                            )}
+                            {isCol("recorder") && (
+                              <th className="px-2 py-1.5 border-r border-border whitespace-nowrap">
+                                Recorder
+                              </th>
+                            )}
+                            {isCol("receipt") && (
+                              <th className="w-12 px-2 py-1.5 border-r border-border text-center whitespace-nowrap">
+                                Rcpt
+                              </th>
+                            )}
                             {isCol("inflow") && (
                               <th
-                                className={`px-2 py-1.5 2xl:p-3 text-right z-30 2xl:w-[125px] 2xl:min-w-[125px] bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap ${
-                                  isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
-                                }`}
+                                onClick={() => toggleSort("inflow")}
+                                className="px-2.5 py-1.5 border-r border-border text-right whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
                               >
-                                Inflow
+                                <span className="inline-flex items-center justify-end gap-1">
+                                  Inflow (BDT) <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
                               </th>
                             )}
                             {isCol("outflow") && (
-                              <th className="px-2 py-1.5 2xl:p-3 text-right 2xl:sticky 2xl:right-0 z-30 2xl:w-[125px] 2xl:min-w-[125px] bg-muted whitespace-nowrap">
-                                Outflow
+                              <th
+                                onClick={() => toggleSort("outflow")}
+                                className="px-2.5 py-1.5 text-right whitespace-nowrap cursor-pointer hover:bg-accent/50 select-none"
+                              >
+                                <span className="inline-flex items-center justify-end gap-1">
+                                  Outflow (BDT) <ArrowUpDown className="w-3 h-3 opacity-60" />
+                                </span>
                               </th>
                             )}
                           </tr>
-                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-[9px] xl:text-[10px] 2xl:text-sm">
+                          {/* Freeze-pane Summary Row */}
+                          <tr className="bg-muted/95 border-b-2 border-border font-semibold text-xs">
                             {nonAmountVisibleCount > 0 && (
-                              <td colSpan={nonAmountVisibleCount} className="px-1.5 py-1.5 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs uppercase tracking-wider text-muted-foreground truncate">
+                              <td colSpan={nonAmountVisibleCount} className="px-2.5 py-1.5 border-r border-border text-[11px] uppercase tracking-wider text-muted-foreground">
                                 Total ({filteredTransactions.length}{" "}
-                                {filteredTransactions.length === 1 ? "tx" : "txs"})
-                                <span className="ml-2 font-normal normal-case">
+                                {filteredTransactions.length === 1 ? "row" : "rows"})
+                                <span className="ml-3 font-normal normal-case">
                                   Net:{" "}
                                   <span
                                     className={
                                       netProfit >= 0
-                                        ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                                        : "text-rose-600 dark:text-rose-400 font-semibold"
+                                        ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                                        : "text-rose-600 dark:text-rose-400 font-bold"
                                     }
                                   >
                                     {netProfit >= 0 ? "+" : ""}
@@ -2561,22 +2643,18 @@ export default function FinanceDashboard() {
                               </td>
                             )}
                             {isCol("inflow") && (
-                              <td
-                                className={`px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap z-30 bg-muted border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] truncate ${
-                                  isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
-                                }`}
-                              >
+                              <td className="px-2.5 py-1.5 border-r border-border text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums">
                                 {totalInflow.toLocaleString()}
                               </td>
                             )}
                             {isCol("outflow") && (
-                              <td className="px-1 py-1.5 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap 2xl:sticky 2xl:right-0 z-30 bg-muted truncate">
+                              <td className="px-2.5 py-1.5 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap tabular-nums">
                                 {totalOutflow.toLocaleString()}
                               </td>
                             )}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-border text-[9px] xl:text-[10px] 2xl:text-sm">
+                        <tbody className="divide-y divide-border text-xs">
                           {journalTimeline.map((item) => {
                             if (item.kind === "transfer") {
                               const tr = item.transfer
@@ -2585,8 +2663,8 @@ export default function FinanceDashboard() {
                                   key={`transfer-${tr.id}`}
                                   className="bg-amber-500/10 hover:bg-amber-500/15 border-y border-amber-500/30 transition-colors"
                                 >
-                                  <td colSpan={visibleColumns.length} className="px-2.5 py-1.5 2xl:px-3 2xl:py-2">
-                                    <div className="flex items-center justify-between gap-2 text-[10px] xl:text-[11px] 2xl:text-xs">
+                                  <td colSpan={visibleColumns.length} className="px-2.5 py-1.5">
+                                    <div className="flex items-center justify-between gap-2 text-xs">
                                       <div className="flex items-center gap-1.5 min-w-0">
                                         <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                                         <span className="font-semibold text-amber-700 dark:text-amber-300 inline-flex flex-wrap items-center gap-1">
@@ -2624,21 +2702,25 @@ export default function FinanceDashboard() {
                             return (
                               <React.Fragment key={tx.id}>
                                 <tr
-                                  className={`cursor-pointer transition-colors ${isActive ? "bg-primary/5" : "hover:bg-muted/20"}`}
+                                  className={`cursor-pointer transition-colors ${
+                                    isActive
+                                      ? "bg-primary/10 ring-1 ring-inset ring-primary/40"
+                                      : "even:bg-muted/20 hover:bg-muted/40"
+                                  }`}
                                   onClick={() => setActiveTxId(isActive ? null : tx.id)}
                                 >
                                   {isCol("sl") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                    <td className="px-2 py-1.5 border-r border-border text-center text-[11px] font-medium text-muted-foreground whitespace-nowrap tabular-nums">
                                       {idx + 1}
                                     </td>
                                   )}
                                   {isCol("voucher") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs font-mono font-medium whitespace-nowrap" title={tx.voucherNo || "-"}>
+                                    <td className="px-2 py-1.5 border-r border-border font-mono text-[11px] whitespace-nowrap" title={tx.voucherNo || "-"}>
                                       {tx.voucherNo || "-"}
                                     </td>
                                   )}
                                   {isCol("date") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs whitespace-nowrap">
+                                    <td className="px-2 py-1.5 border-r border-border whitespace-nowrap tabular-nums">
                                       {new Date(tx.date).toLocaleDateString("en-US", {
                                         year: "2-digit",
                                         month: "short",
@@ -2647,73 +2729,67 @@ export default function FinanceDashboard() {
                                     </td>
                                   )}
                                   {isCol("particulars") && (
-                                    <td className="px-2 py-1 2xl:p-3 font-medium max-w-[130px] xl:max-w-[170px] 2xl:max-w-[240px] truncate" title={tx.particular}>
+                                    <td className="px-2 py-1.5 border-r border-border max-w-[220px] truncate font-medium" title={tx.particular}>
                                       {tx.particular}
                                     </td>
                                   )}
                                   {isCol("project") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[120px] xl:max-w-[150px] 2xl:max-w-none truncate" title={tx.lead?.name || "Office (Overhead)"}>
+                                    <td className="px-2 py-1.5 border-r border-border max-w-[180px] truncate" title={tx.lead?.name || "Office (Overhead)"}>
                                       {tx.lead ? (
-                                        <Badge variant="secondary" className="font-semibold text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">
-                                          {tx.lead.name}
-                                        </Badge>
+                                        <span className="font-medium text-foreground">{tx.lead.name}</span>
                                       ) : (
                                         <span className="text-muted-foreground">Office</span>
                                       )}
                                     </td>
                                   )}
                                   {isCol("category") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[100px] xl:max-w-[130px] 2xl:max-w-none truncate" title={resolveTxCategoryLabel(tx)}>
+                                    <td className="px-2 py-1.5 border-r border-border max-w-[150px] truncate" title={resolveTxCategoryLabel(tx)}>
                                       {resolveTxCategoryLabel(tx)}
                                     </td>
                                   )}
                                   {isCol("account") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[95px] xl:max-w-[120px] 2xl:max-w-none truncate" title={tx.financeAccount?.name || "Unknown"}>
-                                      <Badge variant="outline" className="text-[9px] xl:text-[10px] 2xl:text-xs px-1.5 py-0 max-w-full truncate">{tx.financeAccount?.name || "Unknown"}</Badge>
+                                    <td className="px-2 py-1.5 border-r border-border whitespace-nowrap" title={tx.financeAccount?.name || "Unknown"}>
+                                      {tx.financeAccount?.name || "Unknown"}
                                     </td>
                                   )}
                                   {isCol("recorder") && (
-                                    <td className="px-2 py-1 2xl:p-3 text-[9px] xl:text-[10px] 2xl:text-xs max-w-[90px] xl:max-w-[115px] 2xl:max-w-none truncate" title={tx.recordedBy?.fullName || ""}>{tx.recordedBy?.fullName}</td>
+                                    <td className="px-2 py-1.5 border-r border-border max-w-[130px] truncate" title={tx.recordedBy?.fullName || ""}>
+                                      {tx.recordedBy?.fullName}
+                                    </td>
                                   )}
                                   {isCol("receipt") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-center">
+                                    <td className="px-2 py-1.5 border-r border-border text-center">
                                       {tx.imageUrl ? (
                                         <button
                                           type="button"
-                                          className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 rounded hover:bg-muted transition-colors text-primary"
+                                          className="inline-flex items-center justify-center w-6 h-6 rounded hover:bg-muted transition-colors text-primary"
                                           onClick={(e) => { e.stopPropagation(); setLightboxImage(tx.imageUrl) }}
                                           title="View Receipt"
                                         >
-                                          <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
+                                          <ImageIcon className="w-3.5 h-3.5" />
                                         </button>
                                       ) : (
-                                        <div className="inline-flex items-center justify-center w-5 h-5 2xl:w-8 2xl:h-8 text-muted-foreground/30" title="No Receipt">
-                                          <ImageIcon className="w-3 h-3 2xl:w-4 2xl:h-4" />
-                                        </div>
+                                        <span className="text-muted-foreground/30">-</span>
                                       )}
                                     </td>
                                   )}
                                   {isCol("inflow") && (
-                                    <td
-                                      className={`px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-emerald-500 whitespace-nowrap z-10 border-l border-border 2xl:shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.08)] bg-card tabular-nums truncate ${
-                                        isCol("outflow") ? "2xl:sticky 2xl:right-[125px]" : "2xl:sticky 2xl:right-0"
-                                      }`}
-                                    >
+                                    <td className="px-2.5 py-1.5 border-r border-border text-right font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap tabular-nums">
                                       {tx.type === "INFLOW" ? tx.amount.toLocaleString() : "-"}
                                     </td>
                                   )}
                                   {isCol("outflow") && (
-                                    <td className="px-1 py-1 xl:px-1.5 2xl:p-3 text-right font-bold text-rose-500 whitespace-nowrap 2xl:sticky 2xl:right-0 z-10 bg-card tabular-nums truncate">
+                                    <td className="px-2.5 py-1.5 text-right font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap tabular-nums">
                                       {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
                                     </td>
                                   )}
                                 </tr>
                                 {isActive && (
                                   <tr className="bg-primary/5 border-t-0">
-                                    <td colSpan={visibleColumns.length} className="px-3 py-2">
-                                      <div className="flex flex-wrap items-center gap-2 justify-end sticky left-0">
+                                    <td colSpan={visibleColumns.length} className="px-3 py-1.5 border-b border-border">
+                                      <div className="flex flex-wrap items-center gap-2 justify-end">
                                         <span className="text-xs text-muted-foreground mr-auto">
-                                          #{tx.voucherNo || tx.id.slice(0, 8)} — Actions
+                                          Row #{idx + 1} ({tx.voucherNo || tx.id.slice(0, 8)}) — Actions
                                         </span>
                                         <Button
                                           size="sm"
@@ -2760,8 +2836,6 @@ export default function FinanceDashboard() {
               )}
             </CardContent>
           </Card>
-        </TabsContent>
-      </Tabs>
 
       {/* Lightbox for Receipt Image */}
       <Dialog open={!!lightboxImage} onOpenChange={(open) => !open && setLightboxImage(null)}>
