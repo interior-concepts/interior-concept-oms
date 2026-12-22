@@ -2,7 +2,7 @@ import { createElement as h } from 'react'
 import { Document, Page, Text, View, StyleSheet, renderToBuffer } from '@react-pdf/renderer'
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { Prisma } from '@/generated/prisma/client'
+import { ConveyanceCategory, Prisma } from '@/generated/prisma/client'
 import { getConveyanceActor, isConveyanceAccounts, parseConveyanceRange } from '@/lib/conveyance'
 import { CONVEYANCE_MODES, takaAmountInWords } from '@/lib/conveyance-bills'
 
@@ -26,6 +26,10 @@ export async function GET(request: NextRequest) {
   if (voucher) where.voucherNo = { contains: voucher, mode: 'insensitive' }
   const status = params.get('status')
   if (status && status !== 'ALL') where.status = status
+  const categoryParam = params.get('category')
+  if (categoryParam && ['TRAVEL', 'FOOD', 'MOBILE_BILL'].includes(categoryParam)) {
+    where.category = categoryParam as ConveyanceCategory
+  }
   const requests = await prisma.conveyanceRequest.findMany({
     where,
     include: { requester: { select: { fullName: true } }, bills: { where: billWhere, orderBy: { date: 'asc' } } },
