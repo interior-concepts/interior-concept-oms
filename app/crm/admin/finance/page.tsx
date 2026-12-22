@@ -77,6 +77,7 @@ import {
   ArrowRight,
   AlertTriangle,
   ArrowUpDown,
+  CreditCard,
   X,
   Columns3,
   Check,
@@ -888,6 +889,9 @@ export default function FinanceDashboard() {
     tx?.category === "VENDOR_PAYMENT" ||
     (typeof tx?.particular === "string" && tx.particular.startsWith("Vendor Payment"))
 
+  const isDebitCardTx = (tx: any): boolean =>
+    tx?.category === "VIRTUAL_DEBIT_CARD_LOAD" || tx?.category === "VIRTUAL_DEBIT_CARD_RETURN"
+
   // Client-side search filter only (type/date filters go to the API)
   const filteredTransactions = transactions.filter((tx) => {
     if (!searchTerm) return true
@@ -1305,6 +1309,11 @@ export default function FinanceDashboard() {
           <Link href="/crm/admin/finance/vendors" prefetch={false}>
             <Button size="sm" variant="outline" className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm">
               <Users className="w-3 h-3 2xl:w-4 2xl:h-4 text-primary shrink-0" /> Vendor AP Dashboard
+            </Button>
+          </Link>
+          <Link href="/crm/accounts/debit-cards" prefetch={false}>
+            <Button size="sm" variant="outline" className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm">
+              <CreditCard className="w-3 h-3 2xl:w-4 2xl:h-4 text-cyan-500 shrink-0" /> Debit Cards
             </Button>
           </Link>
           <Button
@@ -2502,6 +2511,7 @@ export default function FinanceDashboard() {
                       const isActive = activeTxId === tx.id
                       const isDeletingThis = isDeleting === tx.id
                       const isVendorTx = isVendorPaymentTx(tx)
+                      const isCardTx = isDebitCardTx(tx)
                       const vendorName = isVendorTx ? getVendorNameForTx(tx) : null
                       return (
                         <div
@@ -2510,6 +2520,8 @@ export default function FinanceDashboard() {
                           className={`rounded-lg border p-3 space-y-2 cursor-pointer transition-colors ${
                             isActive
                               ? "bg-primary/5 border-primary/40"
+                              : isCardTx
+                              ? "bg-cyan-500/10 border-cyan-500/30 hover:bg-cyan-500/15"
                               : isVendorTx
                               ? "bg-violet-500/10 border-violet-500/30 hover:bg-violet-500/15"
                               : "bg-card border-border hover:bg-muted/20"
@@ -2815,6 +2827,7 @@ export default function FinanceDashboard() {
                             const isActive = activeTxId === tx.id
                             const isDeletingThis = isDeleting === tx.id
                             const isVendorTx = isVendorPaymentTx(tx)
+                            const isCardTx = isDebitCardTx(tx)
                             const vendorName = isVendorTx ? getVendorNameForTx(tx) : null
                             return (
                               <React.Fragment key={tx.id}>
@@ -2822,6 +2835,8 @@ export default function FinanceDashboard() {
                                   className={`cursor-pointer transition-colors ${
                                     isActive
                                       ? "bg-primary/10 ring-1 ring-inset ring-primary/40"
+                                      : isCardTx
+                                      ? "bg-cyan-500/10 hover:bg-cyan-500/15"
                                       : isVendorTx
                                       ? "bg-violet-500/10 hover:bg-violet-500/15"
                                       : "even:bg-muted/20 hover:bg-muted/40"

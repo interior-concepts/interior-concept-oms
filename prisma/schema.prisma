@@ -63,6 +63,7 @@ model Lead {
   materialRequisitions   MaterialRequisition[]
   procurementWalletTransactions ProcurementWalletTransaction[]
   siteDeliveryLogs       SiteDeliveryLog[]
+  virtualDebitCardTxs    VirtualDebitCardTransaction[]
 
   @@index([assignedTo])
   @@index([primaryOwnerUserId])
@@ -218,6 +219,8 @@ model User {
   advanceTransactions            AdvanceTransaction[]       @relation("AdvanceTransactionUser")
   advanceTransactionsRecorded    AdvanceTransaction[]       @relation("AdvanceTransactionRecorder")
   interAccountTransfersRecorded  InterAccountTransfer[]     @relation("InterAccountTransferRecorder")
+  virtualDebitCards              VirtualDebitCard[]         @relation("VirtualDebitCardOwner")
+  virtualDebitCardTxRecorded     VirtualDebitCardTransaction[] @relation("VirtualDebitCardTxRecorder")
 }
 
 model DeviceToken {
@@ -828,6 +831,7 @@ model FinanceAccount {
   advanceTransactions AdvanceTransaction[]
   transfersFrom       InterAccountTransfer[] @relation("TransferFromAccount")
   transfersTo         InterAccountTransfer[] @relation("TransferToAccount")
+  virtualDebitCardTxs VirtualDebitCardTransaction[]
 }
 
 model Transaction {
@@ -856,6 +860,7 @@ model Transaction {
   advanceTransaction AdvanceTransaction?
   transferOutflow    InterAccountTransfer? @relation("TransferOutflowTx")
   transferInflow     InterAccountTransfer? @relation("TransferInflowTx")
+  virtualDebitCardTx VirtualDebitCardTransaction?
 
   @@index([leadId])
   @@index([visitId])
@@ -2045,4 +2050,57 @@ model FinanceCategory {
   updatedAt    DateTime        @updatedAt
 
   @@index([type, isActive])
+}
+
+enum VirtualDebitCardTxType {
+  LOAD
+  EXPENSE
+  RETURN
+}
+
+model VirtualDebitCard {
+  id            String                        @id @default(cuid())
+  cardNumber    String                        @unique
+  cardName      String
+  userId        String
+  user          User                          @relation("VirtualDebitCardOwner", fields: [userId], references: [id], onDelete: Cascade)
+  isActive      Boolean                       @default(true)
+  balance       Float                         @default(0)
+  totalLoaded   Float                         @default(0)
+  totalSpent    Float                         @default(0)
+  totalReturned Float                         @default(0)
+  notes         String?
+  createdAt     DateTime                      @default(now())
+  updatedAt     DateTime                      @updatedAt
+  transactions  VirtualDebitCardTransaction[]
+
+  @@index([userId])
+  @@index([isActive])
+}
+
+model VirtualDebitCardTransaction {
+  id               String                 @id @default(cuid())
+  cardId           String
+  card             VirtualDebitCard       @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  type             VirtualDebitCardTxType
+  amount           Float
+  date             DateTime               @default(now())
+  particular       String
+  category         String?
+  categoryLabel    String?
+  leadId           String?
+  lead             Lead?                  @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  financeAccountId String?
+  financeAccount   FinanceAccount?        @relation(fields: [financeAccountId], references: [id], onDelete: SetNull)
+  transactionId    String?                @unique
+  transaction      Transaction?           @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  receiptUrl       String?
+  recordedById     String
+  recordedBy       User                   @relation("VirtualDebitCardTxRecorder", fields: [recordedById], references: [id])
+  createdAt        DateTime               @default(now())
+
+  @@index([cardId])
+  @@index([type])
+  @@index([date])
+  @@index([leadId])
 }
