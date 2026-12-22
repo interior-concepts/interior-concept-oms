@@ -70,6 +70,7 @@ import {
   X,
 } from "lucide-react"
 import { DEFAULT_VENDOR_TYPES, formatVendorType } from "@/lib/vendor-utils"
+import { FinanceUsersTab } from "@/components/finance/finance-users-tab"
 
 // ─── Category types ───────────────────────────────────────────────────────────
 type TransactionCategoryType = "OUTFLOW" | "INFLOW"
@@ -553,11 +554,14 @@ export default function FinanceSettingsPage() {
           setNewCategoryName("")
         }
       }} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 max-w-lg shrink-0">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 max-w-2xl shrink-0">
           <TabsTrigger value="OUTFLOW">Expense Categories</TabsTrigger>
           <TabsTrigger value="INFLOW">Income Categories</TabsTrigger>
           <TabsTrigger value="VENDORS">
             <Users className="w-4 h-4 mr-1.5" />Vendors
+          </TabsTrigger>
+          <TabsTrigger value="USERS">
+            <Users className="w-4 h-4 mr-1.5" />User List
           </TabsTrigger>
         </TabsList>
 
@@ -571,6 +575,10 @@ export default function FinanceSettingsPage() {
 
         <TabsContent value="VENDORS" className="space-y-6">
           {renderVendors()}
+        </TabsContent>
+
+        <TabsContent value="USERS" className="space-y-6">
+          <FinanceUsersTab />
         </TabsContent>
       </Tabs>
 

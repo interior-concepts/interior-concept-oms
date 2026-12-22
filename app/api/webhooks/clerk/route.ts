@@ -163,20 +163,45 @@ export async function POST(req: Request) {
     try {
       debugLog(`${logPrefix} phase=db_upsert_start clerk_user_id=${id}`);
       const result = await prisma.$transaction(async (tx) => {
-        const user = await tx.user.upsert({
+        const existingByClerk = await tx.user.findUnique({
           where: { clerkUserId: id },
-          update: {
-            fullName,
-            email: resolvedEmail,
-            phone,
-          },
-          create: {
-            clerkUserId: id,
-            fullName,
-            email: resolvedEmail,
-            phone,
-          },
         });
+
+        let user;
+        if (existingByClerk) {
+          user = await tx.user.update({
+            where: { id: existingByClerk.id },
+            data: {
+              fullName,
+              email: resolvedEmail,
+              phone: phone || existingByClerk.phone,
+            },
+          });
+        } else {
+          const existingByEmail = await tx.user.findFirst({
+            where: { email: { equals: resolvedEmail, mode: "insensitive" } },
+          });
+
+          if (existingByEmail) {
+            user = await tx.user.update({
+              where: { id: existingByEmail.id },
+              data: {
+                clerkUserId: id,
+                fullName: existingByEmail.fullName || fullName,
+                phone: existingByEmail.phone || phone,
+              },
+            });
+          } else {
+            user = await tx.user.create({
+              data: {
+                clerkUserId: id,
+                fullName,
+                email: resolvedEmail,
+                phone,
+              },
+            });
+          }
+        }
 
         if (!hasAnyMembershipData) {
           console.warn(

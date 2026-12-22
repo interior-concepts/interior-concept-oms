@@ -120,9 +120,9 @@ async function ensureLocalUserFromClerk(clerkUserId: string) {
     primaryEmail.split("@")[0] ||
     "Unknown User";
 
-  const existingByEmail = await prisma.user.findUnique({
-    where: { email: primaryEmail },
-    select: { id: true },
+  const existingByEmail = await prisma.user.findFirst({
+    where: { email: { equals: primaryEmail, mode: "insensitive" } },
+    select: { id: true, fullName: true, phone: true },
   });
 
   if (existingByEmail) {
@@ -130,8 +130,8 @@ async function ensureLocalUserFromClerk(clerkUserId: string) {
       where: { id: existingByEmail.id },
       data: {
         clerkUserId,
-        fullName,
-        phone,
+        fullName: existingByEmail.fullName || fullName,
+        phone: existingByEmail.phone || phone,
       },
       select: { id: true },
     });

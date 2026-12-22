@@ -70,27 +70,41 @@ export async function POST(req: Request) {
     if (!authz.ok) {
       return authz.response;
     }
-    const isAdminDepartmentUser = authz.actor.userDepartments.includes("ADMIN");
-    if (!isAdminDepartmentUser) {
+    const isAuthorized = authz.actor.userDepartments.some((d) =>
+      ["ADMIN", "ACCOUNTS", "FINANCE"].includes(d)
+    );
+    if (!isAuthorized) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const body = (await req.json()) as CreateUserBody;
     const { fullName, email, phone, isActive, clerkUserId, roleNames = [], departmentNames = [] } = body;
 
-    if (!fullName || !email || !phone) {
+    if (!fullName?.trim() || !email?.trim() || !phone?.trim()) {
       return NextResponse.json(
         { error: "fullName, email, and phone are required" },
         { status: 400 },
       );
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingByEmail = await prisma.user.findFirst({
+      where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+      select: { id: true, fullName: true },
+    });
+    if (existingByEmail) {
+      return NextResponse.json(
+        { error: `A user with email "${normalizedEmail}" already exists (${existingByEmail.fullName})` },
+        { status: 409 },
+      );
+    }
+
     const created = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
-          fullName,
-          email,
-          phone,
+          fullName: fullName.trim(),
+          email: normalizedEmail,
+          phone: phone.trim(),
           isActive: typeof isActive === "boolean" ? isActive : true,
           clerkUserId: clerkUserId ?? null,
         },

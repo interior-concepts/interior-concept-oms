@@ -83,8 +83,10 @@ export async function GET(_req: Request, { params: paramsPromise }: RouteParams)
     if (!authz.ok) {
       return authz.response;
     }
-    const isAdminDepartmentUser = authz.actor.userDepartments.includes("ADMIN");
-    if (!isAdminDepartmentUser) {
+    const isAuthorized = authz.actor.userDepartments.some((d) =>
+      ["ADMIN", "ACCOUNTS", "FINANCE"].includes(d)
+    );
+    if (!isAuthorized) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
@@ -113,8 +115,10 @@ export async function PATCH(req: Request, { params: paramsPromise }: RouteParams
     if (!authz.ok) {
       return authz.response;
     }
-    const isAdminDepartmentUser = authz.actor.userDepartments.includes("ADMIN");
-    if (!isAdminDepartmentUser) {
+    const isAuthorized = authz.actor.userDepartments.some((d) =>
+      ["ADMIN", "ACCOUNTS", "FINANCE"].includes(d)
+    );
+    if (!isAuthorized) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
@@ -246,8 +250,10 @@ export async function DELETE(_req: Request, { params: paramsPromise }: RoutePara
     if (!authz.ok) {
       return authz.response;
     }
-    const isAdminDepartmentUser = authz.actor.userDepartments.includes("ADMIN");
-    if (!isAdminDepartmentUser) {
+    const isAuthorized = authz.actor.userDepartments.some((d) =>
+      ["ADMIN", "ACCOUNTS", "FINANCE"].includes(d)
+    );
+    if (!isAuthorized) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     if (id === authz.actorUserId) {
