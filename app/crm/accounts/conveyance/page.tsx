@@ -23,7 +23,7 @@ import {
   MOBILE_CONVEYANCE_TYPES,
   type ConveyanceCategoryValue,
 } from '@/lib/conveyance-bills'
-import { CalendarDays, Car, FileDown, Loader2, Phone, PlusCircle, RefreshCw, Utensils, Wallet } from 'lucide-react'
+import { CalendarDays, Car, FileDown, Loader2, Phone, PlusCircle, RefreshCw, Trash2, Utensils, Wallet } from 'lucide-react'
 
 type ConveyanceBill = {
   id: string
@@ -52,6 +52,8 @@ type ConveyanceBill = {
   voucherNo: string | null
   accountsNote: string | null
   reviewedBy: { fullName: string } | null
+  financeAccount?: { id: string; name: string } | null
+  transactionId?: string | null
 }
 
 type ConveyanceRow = {
@@ -150,9 +152,12 @@ export default function AccountsConveyancePage() {
   const [exporting, setExporting] = useState(false)
 
   // Record Conveyance Modal State
+  const [accounts, setAccounts] = useState<Array<{ id: string; name: string; isActive: boolean }>>([])
   const [showRecordDialog, setShowRecordDialog] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [entryUserId, setEntryUserId] = useState('')
+  const [entryAccountId, setEntryAccountId] = useState('')
+  const [entryParticulars, setEntryParticulars] = useState('')
   const [entryCategory, setEntryCategory] = useState<ConveyanceCategoryValue>('TRAVEL')
   const [entryDate, setEntryDate] = useState(() => isoDate(new Date()))
   const [entryAmount, setEntryAmount] = useState('')
@@ -167,7 +172,6 @@ export default function AccountsConveyancePage() {
 
   // Food fields
   const [mealTime, setMealTime] = useState('LUNCH')
-  const [snacks, setSnacks] = useState('')
 
   // Mobile Bill fields
   const [phoneNumber, setPhoneNumber] = useState('')
@@ -206,9 +210,26 @@ export default function AccountsConveyancePage() {
     void load()
   }, [load])
 
+  useEffect(() => {
+    void (async () => {
+      try {
+        const res = await fetch('/api/finance/accounts', { cache: 'no-store' })
+        const json = await res.json()
+        if (json?.success) {
+          const active = (json.data || []).filter((a: { id: string; name: string; isActive: boolean }) => a.isActive)
+          setAccounts(active)
+          if (active.length > 0) {
+            setEntryAccountId((prev) => prev || active[0].id)
+          }
+        }
+      } catch {}
+    })()
+  }, [])
+
   const resetRecordForm = () => {
     setEntryDate(isoDate(new Date()))
     setEntryAmount('')
+    setEntryParticulars('')
     setClientName('')
     setProjectAddress('')
     setTravelFrom('')
@@ -216,7 +237,6 @@ export default function AccountsConveyancePage() {
     setTravelMode('CNG')
     setTravelPurpose('')
     setMealTime('LUNCH')
-    setSnacks('')
     setPhoneNumber('')
     setCallPurpose('')
     setMobileType('CALL')
@@ -226,6 +246,10 @@ export default function AccountsConveyancePage() {
     e.preventDefault()
     if (!entryUserId) {
       toast.error('Please select a user')
+      return
+    }
+    if (!entryAccountId) {
+      toast.error('Please select a Payment Account (Cash / Bank)')
       return
     }
     const amt = Number(entryAmount)
@@ -249,14 +273,14 @@ export default function AccountsConveyancePage() {
         amount: amt,
       }
     } else if (entryCategory === 'FOOD') {
-      if (!mealTime || !snacks.trim()) {
-        toast.error('Meal Time, Snacks, and Amount are required for Food Conveyance')
+      if (!mealTime) {
+        toast.error('Meal Time and Amount are required for Food Conveyance')
         return
       }
       billPayload = {
         date: entryDate,
         mealTime,
-        snacks: snacks.trim(),
+        purpose: entryParticulars.trim(),
         amount: amt,
       }
     } else {
@@ -280,6 +304,8 @@ export default function AccountsConveyancePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           requesterId: entryUserId,
+          financeAccountId: entryAccountId,
+          particulars: entryParticulars.trim() || undefined,
           category: entryCategory,
           clientName: entryCategory === 'TRAVEL' ? clientName.trim() : undefined,
           clientLocation: entryCategory === 'TRAVEL' ? projectAddress.trim() : undefined,
@@ -290,7 +316,7 @@ export default function AccountsConveyancePage() {
       if (!response.ok || !data.success) {
         throw new Error(data.error || 'Could not record conveyance')
       }
-      toast.success(`${categoryLabel(entryCategory)} recorded!`)
+      toast.success(`${categoryLabel(entryCategory)} recorded & logged on Finance!`)
       setShowRecordDialog(false)
       resetRecordForm()
       await load()
@@ -298,6 +324,22 @@ export default function AccountsConveyancePage() {
       toast.error(error instanceof Error ? error.message : 'Could not record conveyance')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const handleDeleteConveyance = async (requestId: string) => {
+    if (!confirm('Delete this conveyance and its linked Finance transaction?')) return
+    setWorkingId(requestId)
+    try {
+      const response = await fetch(`/api/conveyance/${requestId}`, { method: 'DELETE' })
+      const data = await response.json()
+      if (!response.ok || !data.success) throw new Error(data.error || 'Could not delete conveyance')
+      toast.success('Conveyance deleted from all places')
+      await load()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not delete conveyance')
+    } finally {
+      setWorkingId('')
     }
   }
 
@@ -570,8 +612,10 @@ export default function AccountsConveyancePage() {
 
                                   {cat === 'FOOD' && (
                                     <p className="mt-1.5 text-sm">
-                                      <strong>Time:</strong> {mealLabel(bill.mealTime) || bill.from} ·{' '}
-                                      <strong>Snacks:</strong> {bill.snacks || bill.to}
+                                      <strong>Time:</strong> {mealLabel(bill.mealTime) || bill.from}
+                                      {bill.purpose && bill.purpose !== (mealLabel(bill.mealTime) || bill.from)
+                                        ? ` · ${bill.purpose}`
+                                        : ''}
                                     </p>
                                   )}
 
@@ -585,6 +629,7 @@ export default function AccountsConveyancePage() {
 
                                   <p className="mt-1 text-xs text-muted-foreground">
                                     Bill {money(bill.amount)} · Submitted {formatDate(bill.submittedAt)}
+                                    {bill.financeAccount?.name ? ` · Paid from ${bill.financeAccount.name}` : ''}
                                     {bill.voucherNo ? ` · Voucher ${bill.voucherNo}` : ''}
                                   </p>
                                   {bill.accountsNote && (
@@ -627,6 +672,18 @@ export default function AccountsConveyancePage() {
                                       ) : (
                                         'Mark paid'
                                       )}
+                                    </Button>
+                                  )}
+                                  {firstBillForRequest && (
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="text-destructive hover:bg-destructive/10"
+                                      disabled={workingId === bill.requestId}
+                                      onClick={() => void handleDeleteConveyance(bill.requestId)}
+                                      title="Delete conveyance"
+                                    >
+                                      <Trash2 className="h-4 w-4" />
                                     </Button>
                                   )}
                                 </div>
@@ -753,22 +810,40 @@ export default function AccountsConveyancePage() {
           </DialogHeader>
 
           <form onSubmit={handleRecordSubmit} className="space-y-4 pt-2">
-            {/* User Selection */}
-            <div className="space-y-1.5">
-              <Label className="text-xs">Select User *</Label>
-              <select
-                className="h-9 w-full rounded-md border bg-background px-3 text-sm"
-                value={entryUserId}
-                onChange={(e) => setEntryUserId(e.target.value)}
-                required
-              >
-                <option value="">Choose a user...</option>
-                {payload?.users.map((u) => (
-                  <option key={u.id} value={u.id}>
-                    {u.fullName} {u.email ? `(${u.email})` : ''}
-                  </option>
-                ))}
-              </select>
+            {/* User & Payment Account Selection */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label className="text-xs">Select User *</Label>
+                <select
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                  value={entryUserId}
+                  onChange={(e) => setEntryUserId(e.target.value)}
+                  required
+                >
+                  <option value="">Choose a user...</option>
+                  {payload?.users.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.fullName} {u.email ? `(${u.email})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs">Payment Account *</Label>
+                <select
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                  value={entryAccountId}
+                  onChange={(e) => setEntryAccountId(e.target.value)}
+                  required
+                >
+                  <option value="">Choose account...</option>
+                  {accounts.map((acc) => (
+                    <option key={acc.id} value={acc.id}>
+                      {acc.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             {/* Category Selection */}
@@ -887,7 +962,7 @@ export default function AccountsConveyancePage() {
             {entryCategory === 'FOOD' && (
               <div className="space-y-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Meal Time *</Label>
+                  <Label className="text-xs">Time (Breakfast / Lunch / Dinner / Snacks) *</Label>
                   <select
                     className="h-9 w-full rounded-md border bg-background px-3 text-sm"
                     value={mealTime}
@@ -900,15 +975,6 @@ export default function AccountsConveyancePage() {
                       </option>
                     ))}
                   </select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-xs">Snacks *</Label>
-                  <Input
-                    placeholder="e.g. Tea, biscuits, sandwich"
-                    value={snacks}
-                    onChange={(e) => setSnacks(e.target.value)}
-                    required
-                  />
                 </div>
               </div>
             )}
@@ -953,6 +1019,17 @@ export default function AccountsConveyancePage() {
                 </div>
               </div>
             )}
+
+            {/* Particulars */}
+            <div className="space-y-1.5">
+              <Label className="text-xs">Particulars *</Label>
+              <Input
+                placeholder="e.g. Lunch for site team / Conveyance details"
+                value={entryParticulars}
+                onChange={(e) => setEntryParticulars(e.target.value)}
+                required
+              />
+            </div>
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setShowRecordDialog(false)}>

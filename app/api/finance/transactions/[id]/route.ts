@@ -111,6 +111,11 @@ export async function PATCH(
               advanceAccountId: true,
             },
           },
+          conveyanceRequest: {
+            select: {
+              id: true,
+            },
+          },
         },
       })
 
@@ -162,6 +167,33 @@ export async function PATCH(
         }
       }
 
+      if (updatedTx.conveyanceRequest) {
+        const convUpdate: Record<string, any> = {}
+        if (amount !== undefined) {
+          convUpdate.amount = amount
+          convUpdate.approvedAmount = amount
+        }
+        if (financeAccountId !== undefined) {
+          convUpdate.financeAccountId = financeAccountId
+        }
+        if (Object.keys(convUpdate).length > 0) {
+          await tx.conveyanceRequest.update({
+            where: { id: updatedTx.conveyanceRequest.id },
+            data: convUpdate,
+          })
+        }
+        if (amount !== undefined || date !== undefined || particular !== undefined) {
+          await tx.conveyanceBill.updateMany({
+            where: { requestId: updatedTx.conveyanceRequest.id },
+            data: {
+              ...(amount !== undefined ? { amount } : {}),
+              ...(date !== undefined ? { date: new Date(date) } : {}),
+              ...(particular !== undefined ? { purpose: particular } : {}),
+            },
+          })
+        }
+      }
+
       return updatedTx
     })
 
@@ -202,6 +234,7 @@ export async function DELETE(
           vendorPayment: { select: { id: true, milestoneId: true } },
           virtualDebitCardTx: { select: { id: true, cardId: true } },
           advanceTransaction: { select: { id: true, advanceAccountId: true } },
+          conveyanceRequest: { select: { id: true } },
         },
       })
 
@@ -212,6 +245,12 @@ export async function DELETE(
       if (existing.advanceTransaction) {
         await tx.advanceTransaction.delete({
           where: { id: existing.advanceTransaction.id },
+        })
+      }
+
+      if (existing.conveyanceRequest) {
+        await tx.conveyanceRequest.delete({
+          where: { id: existing.conveyanceRequest.id },
         })
       }
 

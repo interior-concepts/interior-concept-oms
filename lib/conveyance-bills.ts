@@ -10,6 +10,7 @@ export const FOOD_MEAL_TIMES = [
   { value: 'BREAKFAST', label: 'Breakfast' },
   { value: 'LUNCH', label: 'Lunch' },
   { value: 'DINNER', label: 'Dinner' },
+  { value: 'SNACKS', label: 'Snacks' },
 ] as const
 
 export const MOBILE_CONVEYANCE_TYPES = [
@@ -81,17 +82,17 @@ export function parseCategorizedConveyanceBills(
       bills.push({ date, from, to, mode, purpose, amount: cents / 100 })
     } else if (category === 'FOOD') {
       const mealTime = typeof row.mealTime === 'string' ? row.mealTime.trim().toUpperCase() : ''
-      const snacks = typeof row.snacks === 'string' ? row.snacks.trim() : ''
-      if (!mealValues.has(mealTime) || !snacks || snacks.length > 250) return null
+      const purpose = typeof row.purpose === 'string' ? row.purpose.trim() : ''
+      if (!mealValues.has(mealTime) || purpose.length > 500) return null
       const mealLabel = FOOD_MEAL_TIMES.find((m) => m.value === mealTime)?.label ?? mealTime
       bills.push({
         date,
         from: mealLabel,
-        to: snacks,
+        to: purpose || mealLabel,
         mode: 'FOOD',
-        purpose: `${mealLabel} · Snacks: ${snacks}`,
+        purpose: purpose || mealLabel,
         mealTime,
-        snacks,
+        snacks: null,
         amount: cents / 100,
       })
     } else {

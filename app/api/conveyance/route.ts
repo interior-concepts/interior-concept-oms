@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { ConveyanceCategory, Prisma } from '@/generated/prisma/client'
+import { ConveyanceCategory, Prisma, TransactionType } from '@/generated/prisma/client'
 import { canRequestConveyance, getConveyanceActor, isConveyanceAccounts, parseConveyanceRange } from '@/lib/conveyance'
 import { ConveyanceCategoryValue, parseCategorizedConveyanceBills, takaAmountInWords } from '@/lib/conveyance-bills'
 
@@ -36,6 +36,8 @@ export async function GET(request: NextRequest) {
     include: {
       requester: { select: { id: true, fullName: true, email: true, userDepartments: { select: { department: { select: { name: true } } } } } },
       reviewedBy: { select: { fullName: true } },
+      financeAccount: { select: { id: true, name: true } },
+      transaction: { select: { id: true, voucherNo: true } },
       bills: { where: billWhere, orderBy: { date: 'desc' } },
     },
     orderBy: { createdAt: 'desc' },
@@ -56,6 +58,8 @@ export async function GET(request: NextRequest) {
     voucherNo: row.voucherNo,
     accountsNote: row.accountsNote,
     reviewedBy: row.reviewedBy,
+    financeAccount: row.financeAccount,
+    transactionId: row.transactionId,
   })))
   const userTotalsMap = new Map<string, { userId: string; name: string; count: number; requestCount: Set<string>; amount: number; approvedAmount: number; paidAmount: number }>()
   const dateGroupsMap = new Map<string, { date: string; count: number; requestIds: Set<string>; amount: number; approvedAmount: number; paidAmount: number; bills: typeof billRows }>()
@@ -120,12 +124,14 @@ export async function POST(request: NextRequest) {
   }
 
   let targetRequesterId = actor.id
+  let targetRequesterName = actor.fullName
   if (isAccountsActor && requestedUserId) {
-    const targetUser = await prisma.user.findUnique({ where: { id: requestedUserId }, select: { id: true } })
+    const targetUser = await prisma.user.findUnique({ where: { id: requestedUserId }, select: { id: true, fullName: true } })
     if (!targetUser) {
       return NextResponse.json({ success: false, error: 'Selected user not found.' }, { status: 404 })
     }
     targetRequesterId = targetUser.id
+    targetRequesterName = targetUser.fullName
   } else if (!canRequestConveyance(actor)) {
     return NextResponse.json({ success: false, error: 'Please select a user to record conveyance for.' }, { status: 400 })
   }
@@ -135,6 +141,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: false, error: 'Invalid conveyance category.' }, { status: 400 })
   }
   const category = rawCategory as ConveyanceCategoryValue
+
+  const financeAccountId = typeof body?.financeAccountId === 'string' ? body.financeAccountId.trim() : ''
+  const particularsInput = typeof body?.particulars === 'string' ? body.particulars.trim() : ''
+
+  if (isAccountsActor && !financeAccountId) {
+    return NextResponse.json({ success: false, error: 'Please select a Payment Account (Cash / Bank).' }, { status: 400 })
+  }
+  if (financeAccountId) {
+    const accExists = await prisma.financeAccount.findUnique({ where: { id: financeAccountId }, select: { id: true } })
+    if (!accExists) {
+      return NextResponse.json({ success: false, error: 'Selected Payment Account not found.' }, { status: 400 })
+    }
+  }
 
   const clientName = typeof body?.clientName === 'string' ? body.clientName.trim() : ''
   const clientLocation = typeof body?.clientLocation === 'string' ? body.clientLocation.trim() : ''
@@ -149,7 +168,7 @@ export async function POST(request: NextRequest) {
         success: false,
         error:
           category === 'FOOD'
-            ? 'Enter meal time (Breakfast / Lunch / Dinner), snacks, and a valid amount.'
+            ? 'Select meal time (Breakfast / Lunch / Dinner / Snacks) and enter a valid amount.'
             : 'Enter phone number, purpose of call, type (Internet / Others / Call), and a valid amount.',
       },
       { status: 400 },
@@ -165,33 +184,74 @@ export async function POST(request: NextRequest) {
   const resolvedClientLocation =
     category === 'TRAVEL'
       ? clientLocation
-      : category === 'FOOD'
-      ? parsed!.bills.map((b) => `${b.from} (${b.to})`).join(', ').slice(0, 450)
-      : parsed!.bills.map((b) => `${b.phoneNumber} (${b.to})`).join(', ').slice(0, 450)
+      : particularsInput ||
+        (category === 'FOOD'
+          ? parsed!.bills.map((b) => b.from).join(', ').slice(0, 450)
+          : parsed!.bills.map((b) => `${b.phoneNumber} (${b.to})`).join(', ').slice(0, 450))
 
-  const created = await prisma.conveyanceRequest.create({
-    data: {
-      requesterId: targetRequesterId,
-      category: category as ConveyanceCategory,
-      amount: parsed!.total,
-      clientName: resolvedClientName,
-      clientLocation: resolvedClientLocation,
-      bills: {
-        create: parsed!.bills.map((bill) => ({
-          date: new Date(`${bill.date}T00:00:00.000Z`),
-          from: bill.from,
-          to: bill.to,
-          mode: bill.mode,
-          purpose: bill.purpose,
-          mealTime: bill.mealTime ?? null,
-          snacks: bill.snacks ?? null,
-          phoneNumber: bill.phoneNumber ?? null,
-          mobileType: bill.mobileType ?? null,
-          amount: bill.amount,
-        })),
+  const catLabel =
+    category === 'TRAVEL' ? 'Travel Conveyance' : category === 'FOOD' ? 'Food Conveyance' : 'Mobile Bill Conveyance'
+  const defaultTxParticular =
+    particularsInput ||
+    `${catLabel} – ${targetRequesterName} (${parsed!.bills.map((b) => b.purpose).filter(Boolean).join('; ').slice(0, 180) || resolvedClientLocation})`
+  const firstBillDate = parsed!.bills[0]?.date ? new Date(`${parsed!.bills[0].date}T00:00:00.000Z`) : new Date()
+
+  const created = await prisma.$transaction(async (tx) => {
+    let linkedTxId: string | null = null
+    let linkedVoucherNo: string | null = null
+
+    if (financeAccountId) {
+      const financeTx = await tx.transaction.create({
+        data: {
+          type: TransactionType.OUTFLOW,
+          category: 'CONVEYANCE',
+          categoryLabel: catLabel,
+          particular: defaultTxParticular,
+          amount: parsed!.total,
+          date: firstBillDate,
+          financeAccountId,
+          recordedById: actor.id,
+        },
+      })
+      linkedVoucherNo = `v-${String(financeTx.serialNo).padStart(6, '0')}`
+      await tx.transaction.update({
+        where: { id: financeTx.id },
+        data: { voucherNo: linkedVoucherNo },
+      })
+      linkedTxId = financeTx.id
+    }
+
+    return tx.conveyanceRequest.create({
+      data: {
+        requesterId: targetRequesterId,
+        category: category as ConveyanceCategory,
+        amount: parsed!.total,
+        approvedAmount: financeAccountId ? parsed!.total : null,
+        status: financeAccountId ? 'PAID' : 'PENDING',
+        voucherNo: linkedVoucherNo,
+        reviewedById: financeAccountId ? actor.id : null,
+        reviewedAt: financeAccountId ? new Date() : null,
+        financeAccountId: financeAccountId || null,
+        transactionId: linkedTxId,
+        clientName: resolvedClientName,
+        clientLocation: resolvedClientLocation,
+        bills: {
+          create: parsed!.bills.map((bill) => ({
+            date: new Date(`${bill.date}T00:00:00.000Z`),
+            from: bill.from,
+            to: bill.to,
+            mode: bill.mode,
+            purpose: particularsInput || bill.purpose,
+            mealTime: bill.mealTime ?? null,
+            snacks: null,
+            phoneNumber: bill.phoneNumber ?? null,
+            mobileType: bill.mobileType ?? null,
+            amount: bill.amount,
+          })),
+        },
       },
-    },
-    include: { bills: { orderBy: { date: 'asc' } } },
+      include: { bills: { orderBy: { date: 'asc' } }, financeAccount: { select: { id: true, name: true } } },
+    })
   })
   return NextResponse.json({ success: true, request: { ...created, amountInWords: takaAmountInWords(parsed!.total) } }, { status: 201 })
 }

@@ -832,6 +832,7 @@ model FinanceAccount {
   transfersFrom       InterAccountTransfer[] @relation("TransferFromAccount")
   transfersTo         InterAccountTransfer[] @relation("TransferToAccount")
   virtualDebitCardTxs VirtualDebitCardTransaction[]
+  conveyanceRequests  ConveyanceRequest[]
 }
 
 model Transaction {
@@ -861,6 +862,7 @@ model Transaction {
   transferOutflow    InterAccountTransfer? @relation("TransferOutflowTx")
   transferInflow     InterAccountTransfer? @relation("TransferInflowTx")
   virtualDebitCardTx VirtualDebitCardTransaction?
+  conveyanceRequest  ConveyanceRequest?    @relation("ConveyanceFinanceTx")
 
   @@index([leadId])
   @@index([visitId])
@@ -887,17 +889,22 @@ model ConveyanceRequest {
   voucherNo      String?            @unique
   approvedAmount Float?
   accountsNote   String?
-  reviewedById   String?
-  reviewedAt     DateTime?
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-  requester      User               @relation("ConveyanceRequester", fields: [requesterId], references: [id], onDelete: Restrict)
-  reviewedBy     User?              @relation("ConveyanceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
-  bills          ConveyanceBill[]
+  reviewedById     String?
+  reviewedAt       DateTime?
+  financeAccountId String?
+  transactionId    String?            @unique
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  requester        User               @relation("ConveyanceRequester", fields: [requesterId], references: [id], onDelete: Restrict)
+  reviewedBy       User?              @relation("ConveyanceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  financeAccount   FinanceAccount?    @relation(fields: [financeAccountId], references: [id], onDelete: SetNull)
+  transaction      Transaction?       @relation("ConveyanceFinanceTx", fields: [transactionId], references: [id], onDelete: SetNull)
+  bills            ConveyanceBill[]
 
   @@index([requesterId, createdAt])
   @@index([status, createdAt])
   @@index([category, createdAt])
+  @@index([financeAccountId])
 }
 
 model ConveyanceBill {

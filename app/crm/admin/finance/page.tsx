@@ -932,6 +932,7 @@ export default function FinanceDashboard() {
     tx?.virtualDebitCardTx?.card?.user?.fullName ||
     tx?.advanceTransaction?.user?.fullName ||
     tx?.advanceTransaction?.staffMember?.name ||
+    tx?.conveyanceRequest?.requester?.fullName ||
     tx?.collectedBy?.fullName ||
     getVendorNameForTx(tx) ||
     tx?.recordedBy?.fullName ||

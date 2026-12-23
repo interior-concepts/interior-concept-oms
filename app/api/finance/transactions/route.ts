@@ -160,6 +160,13 @@ export async function GET(request: NextRequest) {
               staffMember: { select: { id: true, name: true } },
             },
           },
+          conveyanceRequest: {
+            select: {
+              id: true,
+              category: true,
+              requester: { select: { id: true, fullName: true } },
+            },
+          },
           financeAccount: true,
         },
         orderBy: [

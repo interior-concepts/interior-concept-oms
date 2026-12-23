@@ -39,3 +39,27 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     throw error
   }
 }
+
+export async function DELETE(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const actor = await getConveyanceActor()
+  if (!actor) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+  if (!isConveyanceAccounts(actor)) return NextResponse.json({ success: false, error: 'Forbidden' }, { status: 403 })
+
+  const { id } = await context.params
+  const existing = await prisma.conveyanceRequest.findUnique({
+    where: { id },
+    select: { id: true, transactionId: true },
+  })
+  if (!existing) {
+    return NextResponse.json({ success: false, error: 'Conveyance request not found.' }, { status: 404 })
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.conveyanceRequest.delete({ where: { id } })
+    if (existing.transactionId) {
+      await tx.transaction.deleteMany({ where: { id: existing.transactionId } })
+    }
+  })
+
+  return NextResponse.json({ success: true })
+}
