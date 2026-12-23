@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
+import { recalculateAdvanceAccount } from "@/lib/advance-service"
+import { recalculateVirtualDebitCard } from "@/lib/debit-cards"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
@@ -97,6 +99,18 @@ export async function PATCH(
               agreementId: true,
             },
           },
+          virtualDebitCardTx: {
+            select: {
+              id: true,
+              cardId: true,
+            },
+          },
+          advanceTransaction: {
+            select: {
+              id: true,
+              advanceAccountId: true,
+            },
+          },
         },
       })
 
@@ -112,6 +126,39 @@ export async function PATCH(
             where: { id: updatedTx.vendorPayment.id },
             data: vpUpdate,
           })
+        }
+      }
+
+      if (updatedTx.virtualDebitCardTx) {
+        const cardTxUpdate: Record<string, any> = {}
+        if (amount !== undefined) cardTxUpdate.amount = amount
+        if (date !== undefined) cardTxUpdate.date = new Date(date)
+        if (particular !== undefined) cardTxUpdate.particular = particular
+        if (Object.keys(cardTxUpdate).length > 0) {
+          await tx.virtualDebitCardTransaction.update({
+            where: { id: updatedTx.virtualDebitCardTx.id },
+            data: cardTxUpdate,
+          })
+          const card = await recalculateVirtualDebitCard(tx, updatedTx.virtualDebitCardTx.cardId)
+          if (card.balance < 0) {
+            throw new Error("Insufficient card balance for this updated amount.")
+          }
+        }
+      }
+
+      if (updatedTx.advanceTransaction) {
+        const advUpdate: Record<string, any> = {}
+        if (amount !== undefined) advUpdate.amount = amount
+        if (date !== undefined) advUpdate.date = new Date(date)
+        if (Object.keys(advUpdate).length > 0) {
+          await tx.advanceTransaction.update({
+            where: { id: updatedTx.advanceTransaction.id },
+            data: advUpdate,
+          })
+          const advAcc = await recalculateAdvanceAccount(tx, updatedTx.advanceTransaction.advanceAccountId)
+          if (advAcc.balance < 0) {
+            throw new Error("Advance balance cannot be negative.")
+          }
         }
       }
 
@@ -148,8 +195,66 @@ export async function DELETE(
       )
     }
 
-    await prisma.transaction.delete({
-      where: { id },
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.transaction.findUnique({
+        where: { id },
+        include: {
+          vendorPayment: { select: { id: true, milestoneId: true } },
+          virtualDebitCardTx: { select: { id: true, cardId: true } },
+          advanceTransaction: { select: { id: true, advanceAccountId: true } },
+        },
+      })
+
+      if (!existing) {
+        throw new Error("Transaction not found")
+      }
+
+      if (existing.advanceTransaction) {
+        await tx.advanceTransaction.delete({
+          where: { id: existing.advanceTransaction.id },
+        })
+      }
+
+      await tx.transaction.delete({
+        where: { id },
+      })
+
+      // Recalculate Virtual Debit Card balance if this was a card load/return
+      if (existing.virtualDebitCardTx) {
+        const card = await recalculateVirtualDebitCard(tx, existing.virtualDebitCardTx.cardId)
+        if (card.balance < 0) {
+          throw new Error(
+            "Cannot delete this card load because part of the loaded balance has already been spent or returned."
+          )
+        }
+      }
+
+      // Recalculate Advance Account balance if this was an advance entry
+      if (existing.advanceTransaction) {
+        const adv = await recalculateAdvanceAccount(tx, existing.advanceTransaction.advanceAccountId)
+        if (adv.balance < 0) {
+          throw new Error(
+            "Cannot delete this advance entry because total returned would exceed total given."
+          )
+        }
+      }
+
+      // Re-check vendor milestone status if this was a vendor payment
+      if (existing.vendorPayment?.milestoneId) {
+        const remainingPayments = await tx.vendorPayment.aggregate({
+          where: { milestoneId: existing.vendorPayment.milestoneId },
+          _sum: { amount: true },
+        })
+        const milestone = await tx.vendorPaymentMilestone.findUnique({
+          where: { id: existing.vendorPayment.milestoneId },
+        })
+        if (milestone && milestone.isPaid && (remainingPayments._sum.amount ?? 0) < milestone.amount) {
+          await tx.vendorPaymentMilestone.update({
+            where: { id: milestone.id },
+            data: { isPaid: false, paidAt: null },
+          })
+        }
+      }
     })
 
     return NextResponse.json({ success: true })
