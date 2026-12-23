@@ -14,6 +14,7 @@ const VALID_COLUMNS = new Set([
   "project",
   "category",
   "account",
+  "user",
   "recorder",
   "receipt",
   "inflow",

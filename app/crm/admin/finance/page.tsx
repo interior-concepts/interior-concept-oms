@@ -172,6 +172,7 @@ type JournalColumnKey =
   | "project"
   | "category"
   | "account"
+  | "user"
   | "recorder"
   | "receipt"
   | "inflow"
@@ -185,6 +186,7 @@ const JOURNAL_COLUMNS: Array<{ key: JournalColumnKey; label: string }> = [
   { key: "project", label: "Allocated Project" },
   { key: "category", label: "Category" },
   { key: "account", label: "Account" },
+  { key: "user", label: "User" },
   { key: "recorder", label: "Recorder" },
   { key: "receipt", label: "Receipt" },
   { key: "inflow", label: "Inflow (BDT)" },
@@ -281,6 +283,9 @@ export default function FinanceDashboard() {
   const [particular, setParticular] = useState("")
   const [amount, setAmount] = useState("")
   const [account, setAccount] = useState<string>("")
+  const [paymentSource, setPaymentSource] = useState<"ACCOUNT" | "DEBIT_CARD">("ACCOUNT")
+  const [debitCards, setDebitCards] = useState<any[]>([])
+  const [selectedDebitCardId, setSelectedDebitCardId] = useState<string>("")
   const [leadId, setLeadId] = useState<string>("none")
   const [date, setDate] = useState(new Date().toISOString().split("T")[0])
 
@@ -385,6 +390,16 @@ export default function FinanceDashboard() {
         setAccounts(activeAccs)
         if (activeAccs.length > 0) {
           setAccount((prev) => (prev && prev !== "CASH" ? prev : activeAccs[0].id))
+        }
+      }
+
+      const cardsRes = await fetch('/api/finance/debit-cards', { cache: 'no-store' })
+      const cardsData = await cardsRes.json()
+      if (cardsData?.success) {
+        const activeCards = (cardsData.data || []).filter((c: any) => c.isActive)
+        setDebitCards(activeCards)
+        if (activeCards.length > 0) {
+          setSelectedDebitCardId((prev) => prev || activeCards[0].id)
         }
       }
     } catch (e) {
@@ -639,6 +654,9 @@ export default function FinanceDashboard() {
 
   const handleTypeChange = (nextType: TransactionCategoryType) => {
     setType(nextType)
+    if (nextType === "INFLOW") {
+      setPaymentSource("ACCOUNT")
+    }
     const nextList = dbCategories.filter((c) => c.type === nextType)
     setCategory(
       nextList.length > 0
@@ -744,6 +762,16 @@ export default function FinanceDashboard() {
     }
     // ── Normal path ───────────────────────────────────────────────────────────
 
+    if (paymentSource === "DEBIT_CARD" && type === "OUTFLOW" && !editingTxId) {
+      if (!selectedDebitCardId) {
+        toast.error("Please select a User Debit Card")
+        return
+      }
+    } else if (!account && !editingTxId) {
+      toast.error("Please select a Payment Account")
+      return
+    }
+
     if (!particular || !amount) {
       toast.error("Please fill in all required fields")
       return
@@ -766,13 +794,15 @@ export default function FinanceDashboard() {
       const method = editingTxId ? "PATCH" : "POST"
       const url = editingTxId ? `/api/finance/transactions/${editingTxId}` : "/api/finance/transactions"
 
+      const useCard = !editingTxId && type === "OUTFLOW" && paymentSource === "DEBIT_CARD"
       const payload: any = {
         type,
         category,
         categoryLabel: selectedCategory?.label || category,
         particular,
         amount: parseFloat(amount),
-        financeAccountId: account,
+        financeAccountId: useCard ? null : account,
+        debitCardId: useCard ? selectedDebitCardId : null,
         leadId: leadId === "none" ? null : leadId,
         visitId,
         collectedById,
@@ -864,6 +894,7 @@ export default function FinanceDashboard() {
   const resetForm = () => {
     setEditingTxId(null)
     setIsEditingVendorPayment(false)
+    setPaymentSource("ACCOUNT")
     setParticular("")
     setAmount("")
     setImageFile(null)
@@ -890,7 +921,29 @@ export default function FinanceDashboard() {
     (typeof tx?.particular === "string" && tx.particular.startsWith("Vendor Payment"))
 
   const isDebitCardTx = (tx: any): boolean =>
-    tx?.category === "VIRTUAL_DEBIT_CARD_LOAD" || tx?.category === "VIRTUAL_DEBIT_CARD_RETURN"
+    tx?.category === "VIRTUAL_DEBIT_CARD_LOAD" ||
+    tx?.category === "VIRTUAL_DEBIT_CARD_RETURN" ||
+    Boolean(tx?.virtualDebitCardTx)
+
+  const isCardExpenseTx = (tx: any): boolean =>
+    tx?.virtualDebitCardTx?.type === "EXPENSE"
+
+  const getTxUserName = (tx: any): string =>
+    tx?.virtualDebitCardTx?.card?.user?.fullName ||
+    tx?.advanceTransaction?.user?.fullName ||
+    tx?.advanceTransaction?.staffMember?.name ||
+    tx?.collectedBy?.fullName ||
+    getVendorNameForTx(tx) ||
+    tx?.recordedBy?.fullName ||
+    "—"
+
+  const getTxAccountLabel = (tx: any): string => {
+    if (tx?.financeAccount?.name) return tx.financeAccount.name
+    if (tx?.virtualDebitCardTx?.card) {
+      return `Card: ${tx.virtualDebitCardTx.card.cardName}`
+    }
+    return "Unknown"
+  }
 
   // Client-side search filter only (type/date filters go to the API)
   const filteredTransactions = transactions.filter((tx) => {
@@ -899,10 +952,12 @@ export default function FinanceDashboard() {
     const vNum = (tx.voucherNo || "").toLowerCase()
     const sNum = String(tx.serialNo || "")
     const vendorName = (getVendorNameForTx(tx) || "").toLowerCase()
+    const userName = getTxUserName(tx).toLowerCase()
     return (
       tx.particular.toLowerCase().includes(q) ||
       (tx.lead?.name || "").toLowerCase().includes(q) ||
       vendorName.includes(q) ||
+      userName.includes(q) ||
       vNum.includes(q) ||
       sNum.includes(q) ||
       `mr-${vNum}`.includes(q) ||
@@ -932,7 +987,7 @@ export default function FinanceDashboard() {
     .reduce((sum, tx) => sum + tx.amount, 0)
 
   const totalOutflow = filteredTransactions
-    .filter((tx) => tx.type === "OUTFLOW")
+    .filter((tx) => tx.type === "OUTFLOW" && !isCardExpenseTx(tx))
     .reduce((sum, tx) => sum + tx.amount, 0)
 
   const netProfit = totalInflow - totalOutflow
@@ -1384,18 +1439,73 @@ export default function FinanceDashboard() {
                 </Button>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-semibold">Payment Account</label>
-                <Select value={account} onValueChange={setAccount}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select account" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {accounts.map(acc => (
-                      <SelectItem key={acc.id} value={acc.id}>{acc.name}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold">Payment Account</label>
+                  {!editingTxId && type === "OUTFLOW" && (
+                    <div className="inline-flex rounded-md border border-border p-0.5 bg-muted/40 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentSource("ACCOUNT")}
+                        className={`px-2 py-0.5 rounded font-medium transition-colors ${
+                          paymentSource === "ACCOUNT"
+                            ? "bg-background text-foreground shadow-sm"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        Cash / Bank
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentSource("DEBIT_CARD")}
+                        className={`px-2 py-0.5 rounded font-medium transition-colors ${
+                          paymentSource === "DEBIT_CARD"
+                            ? "bg-cyan-600 text-white shadow-sm"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        User Debit Card
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {!editingTxId && type === "OUTFLOW" && paymentSource === "DEBIT_CARD" ? (
+                  <div className="space-y-1">
+                    <Select value={selectedDebitCardId} onValueChange={setSelectedDebitCardId}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select user debit card..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {debitCards.length === 0 ? (
+                          <div className="px-2 py-3 text-xs text-muted-foreground text-center">
+                            No active debit cards found. Issue one in Debit Cards.
+                          </div>
+                        ) : (
+                          debitCards.map((c) => (
+                            <SelectItem key={c.id} value={c.id}>
+                              {c.cardName} — {c.user?.fullName} (৳{Number(c.balance || 0).toLocaleString()})
+                            </SelectItem>
+                          ))
+                        )}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-[11px] text-cyan-600 dark:text-cyan-400">
+                      Deducts from the selected card balance without double-counting Cash/Bank.
+                    </p>
+                  </div>
+                ) : (
+                  <Select value={account} onValueChange={setAccount} disabled={Boolean(editingTxId && isCardExpenseTx(transactions.find((t) => t.id === editingTxId)))}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select account" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {accounts.map(acc => (
+                        <SelectItem key={acc.id} value={acc.id}>{acc.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
               </div>
 
               <div className="space-y-1">
@@ -2409,6 +2519,7 @@ export default function FinanceDashboard() {
                         {isCol("project") && <th className="p-3">Allocated Project</th>}
                         {isCol("category") && <th className="p-3">Category</th>}
                         {isCol("account") && <th className="p-3">Account</th>}
+                        {isCol("user") && <th className="p-3">User</th>}
                         {isCol("recorder") && <th className="p-3">Recorder</th>}
                         {isCol("receipt") && <th className="p-3 text-center">Receipt</th>}
                         {isCol("inflow") && <th className="p-3 text-right">Inflow (BDT)</th>}
@@ -2425,6 +2536,7 @@ export default function FinanceDashboard() {
                           {isCol("project") && <td className="p-3"><div className="h-3 w-24 rounded bg-muted" /></td>}
                           {isCol("category") && <td className="p-3"><div className="h-3 w-28 rounded bg-muted" /></td>}
                           {isCol("account") && <td className="p-3"><div className="h-5 w-16 rounded-full bg-muted" /></td>}
+                          {isCol("user") && <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>}
                           {isCol("recorder") && <td className="p-3"><div className="h-3 w-20 rounded bg-muted" /></td>}
                           {isCol("receipt") && <td className="p-3"><div className="h-6 w-6 rounded bg-muted mx-auto" /></td>}
                           {isCol("inflow") && <td className="p-3"><div className="h-3 w-16 rounded bg-muted ml-auto" /></td>}
@@ -2566,7 +2678,10 @@ export default function FinanceDashboard() {
                               </Badge>
                             )}
                             <Badge variant="outline" className="text-[11px]">
-                              {tx.financeAccount?.name || "Unknown Account"}
+                              {getTxAccountLabel(tx)}
+                            </Badge>
+                            <Badge variant="outline" className="text-[11px] text-muted-foreground">
+                              {getTxUserName(tx)}
                             </Badge>
                             {isVendorTx && vendorName ? (
                               <span className="inline-flex items-center gap-1 rounded border border-violet-500/30 bg-violet-500/10 px-1.5 py-0.5 text-[11px]">
@@ -2715,6 +2830,11 @@ export default function FinanceDashboard() {
                                 <span className="inline-flex items-center gap-1">
                                   Account <ArrowUpDown className="w-3 h-3 opacity-60" />
                                 </span>
+                              </th>
+                            )}
+                            {isCol("user") && (
+                              <th className="px-2 py-1.5 border-r border-border whitespace-nowrap">
+                                User
                               </th>
                             )}
                             {isCol("recorder") && (
@@ -2902,8 +3022,13 @@ export default function FinanceDashboard() {
                                     </td>
                                   )}
                                   {isCol("account") && (
-                                    <td className="px-2 py-1.5 border-r border-border whitespace-nowrap" title={tx.financeAccount?.name || "Unknown"}>
-                                      {tx.financeAccount?.name || "Unknown"}
+                                    <td className="px-2 py-1.5 border-r border-border whitespace-nowrap" title={getTxAccountLabel(tx)}>
+                                      {getTxAccountLabel(tx)}
+                                    </td>
+                                  )}
+                                  {isCol("user") && (
+                                    <td className="px-2 py-1.5 border-r border-border max-w-[140px] truncate font-medium" title={getTxUserName(tx)}>
+                                      {getTxUserName(tx)}
                                     </td>
                                   )}
                                   {isCol("recorder") && (
@@ -2934,7 +3059,16 @@ export default function FinanceDashboard() {
                                   )}
                                   {isCol("outflow") && (
                                     <td className="px-2.5 py-1.5 text-right font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap tabular-nums">
-                                      {tx.type === "OUTFLOW" ? tx.amount.toLocaleString() : "-"}
+                                      {tx.type === "OUTFLOW" ? (
+                                        <span className="inline-flex items-center justify-end gap-1">
+                                          {isCardExpenseTx(tx) && (
+                                            <span className="text-[9px] font-medium px-1 py-0 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300" title="Paid from User Debit Card (not double-counted in Total Outflow)">
+                                              Card
+                                            </span>
+                                          )}
+                                          {tx.amount.toLocaleString()}
+                                        </span>
+                                      ) : "-"}
                                     </td>
                                   )}
                                 </tr>

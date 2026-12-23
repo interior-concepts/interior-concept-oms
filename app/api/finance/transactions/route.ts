@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
-import { TransactionType } from "@/generated/prisma/client"
+import { TransactionType, VirtualDebitCardTxType } from "@/generated/prisma/client"
 import { DEFAULT_CATEGORY_LABELS } from "@/lib/finance-categories"
+import { recalculateVirtualDebitCard } from "@/lib/debit-cards"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
@@ -131,6 +132,34 @@ export async function GET(request: NextRequest) {
               },
             },
           },
+          virtualDebitCardTx: {
+            select: {
+              id: true,
+              type: true,
+              cardId: true,
+              card: {
+                select: {
+                  id: true,
+                  cardName: true,
+                  cardNumber: true,
+                  user: {
+                    select: {
+                      id: true,
+                      fullName: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+          advanceTransaction: {
+            select: {
+              id: true,
+              type: true,
+              user: { select: { id: true, fullName: true } },
+              staffMember: { select: { id: true, name: true } },
+            },
+          },
           financeAccount: true,
         },
         orderBy: [
@@ -176,8 +205,9 @@ export async function GET(request: NextRequest) {
     const accountTypeMap = new Map(allAccounts.map(a => [a.id, a.name.toUpperCase().includes('BANK') ? 'BANK' : 'CASH']))
 
     for (const group of aggregates) {
+      if (!group.financeAccountId) continue
       const sum = group._sum.amount ?? 0
-      const accType = group.financeAccountId ? accountTypeMap.get(group.financeAccountId) : 'CASH'
+      const accType = accountTypeMap.get(group.financeAccountId) ?? 'CASH'
       if (group.type === "INFLOW") {
         if (accType === "CASH") totalCashIn += sum
         else totalBankIn += sum
@@ -217,18 +247,26 @@ export async function POST(request: NextRequest) {
       categoryLabel?: string
       particular: string
       amount: number
-      financeAccountId: string
+      financeAccountId?: string | null
+      debitCardId?: string | null
       leadId?: string
       visitId?: string
       collectedById?: string
       date?: string
       imageUrl?: string
     }
-    const { type, category, categoryLabel, particular, amount, financeAccountId, leadId, visitId, collectedById, date, imageUrl } = body
+    const { type, category, categoryLabel, particular, amount, financeAccountId, debitCardId, leadId, visitId, collectedById, date, imageUrl } = body
 
-    if (!type || !category || !particular || typeof amount !== "number" || !financeAccountId) {
+    if (!type || !category || !particular || typeof amount !== "number" || (!financeAccountId && !debitCardId)) {
       return NextResponse.json(
-        { success: false, error: "Missing required fields (type, category, particular, amount, financeAccountId)" },
+        { success: false, error: "Missing required fields (type, category, particular, amount, financeAccountId or debitCardId)" },
+        { status: 400 }
+      )
+    }
+
+    if (debitCardId && type !== "OUTFLOW") {
+      return NextResponse.json(
+        { success: false, error: "Virtual Debit Cards can only be used for Outflow (Expense) transactions." },
         { status: 400 }
       )
     }
@@ -252,42 +290,83 @@ export async function POST(request: NextRequest) {
       resolvedCategoryLabel = dbCat?.label ?? DEFAULT_CATEGORY_LABELS[category] ?? category
     }
 
-    const transaction = await prisma.transaction.create({
-      data: {
-        type: type as any,
-        category,
-        categoryLabel: resolvedCategoryLabel,
-        particular,
-        amount,
-        financeAccountId,
-        leadId: resolvedLeadId,
-        visitId: visitId || null,
-        collectedById: collectedById || null,
-        recordedById: user.id,
-        date: date ? new Date(date) : new Date(),
-        imageUrl: imageUrl || null,
+    const txDate = date ? new Date(date) : new Date()
+
+    const updatedTransaction = await prisma.$transaction(async (tx) => {
+      if (debitCardId) {
+        const card = await tx.virtualDebitCard.findUnique({
+          where: { id: debitCardId },
+          select: { id: true, isActive: true, balance: true, cardName: true },
+        })
+        if (!card) {
+          throw new Error("Virtual Debit Card not found")
+        }
+        if (!card.isActive) {
+          throw new Error("This Virtual Debit Card is disabled")
+        }
+        if (card.balance < amount) {
+          throw new Error(`Insufficient card balance. Available: ${card.balance.toLocaleString()} BDT`)
+        }
       }
-    })
 
-    const generatedVoucherNo = `v-${String(transaction.serialNo).padStart(6, '0')}`
+      const transaction = await tx.transaction.create({
+        data: {
+          type: type as any,
+          category,
+          categoryLabel: resolvedCategoryLabel,
+          particular,
+          amount,
+          financeAccountId: debitCardId ? null : financeAccountId || null,
+          leadId: resolvedLeadId,
+          visitId: visitId || null,
+          collectedById: collectedById || null,
+          recordedById: user.id,
+          date: txDate,
+          imageUrl: imageUrl || null,
+        }
+      })
 
-    const updatedTransaction = await prisma.transaction.update({
-      where: { id: transaction.id },
-      data: { voucherNo: generatedVoucherNo },
-      include: {
-        lead: {
-          select: {
-            id: true,
-            name: true,
+      const generatedVoucherNo = `v-${String(transaction.serialNo).padStart(6, '0')}`
+
+      const updated = await tx.transaction.update({
+        where: { id: transaction.id },
+        data: { voucherNo: generatedVoucherNo },
+        include: {
+          lead: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+          collectedBy: {
+            select: {
+              id: true,
+              fullName: true,
+            },
           },
         },
-        collectedBy: {
-          select: {
-            id: true,
-            fullName: true,
+      })
+
+      if (debitCardId) {
+        await tx.virtualDebitCardTransaction.create({
+          data: {
+            cardId: debitCardId,
+            type: VirtualDebitCardTxType.EXPENSE,
+            amount,
+            date: txDate,
+            particular,
+            category,
+            categoryLabel: resolvedCategoryLabel,
+            leadId: resolvedLeadId,
+            transactionId: updated.id,
+            receiptUrl: imageUrl || null,
+            recordedById: user.id,
           },
-        },
-      },
+        })
+        await recalculateVirtualDebitCard(tx, debitCardId)
+      }
+
+      return updated
     })
 
     return NextResponse.json({ success: true, data: updatedTransaction }, { status: 201 })

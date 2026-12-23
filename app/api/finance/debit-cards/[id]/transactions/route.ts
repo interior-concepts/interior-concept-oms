@@ -117,6 +117,28 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
           data: { voucherNo },
         })
         linkedTransactionId = createdTx.id
+      } else if (txType === "EXPENSE") {
+        // Logs expense on Finance & Project Reports without deducting Cash/Bank (financeAccountId: null)
+        const createdTx = await tx.transaction.create({
+          data: {
+            type: TransactionType.OUTFLOW,
+            category: category || "OTHERS",
+            categoryLabel: resolvedCategoryLabel || "Others",
+            particular: particularInput,
+            amount,
+            date,
+            leadId,
+            financeAccountId: null,
+            recordedById: authz.actor.id,
+            imageUrl: receiptUrl,
+          },
+        })
+        const voucherNo = `v-${String(createdTx.serialNo).padStart(6, "0")}`
+        await tx.transaction.update({
+          where: { id: createdTx.id },
+          data: { voucherNo },
+        })
+        linkedTransactionId = createdTx.id
       } else if (txType === "RETURN") {
         const createdTx = await tx.transaction.create({
           data: {
