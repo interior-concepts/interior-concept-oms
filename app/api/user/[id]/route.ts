@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { clerkClient } from "@clerk/nextjs/server";
+import crypto from "node:crypto";
 import { requireDatabaseRoles } from "@/lib/authz";
 import { LeadAssignmentDepartment, NotificationType, Prisma } from "@/generated/prisma/client";
 import { VISIT_TEAM_CO_LEADER_ROLE, VISIT_TEAM_LEADER_ROLE } from "@/lib/visit-team-roles";
@@ -136,12 +137,20 @@ export async function PATCH(req: Request, { params: paramsPromise }: RouteParams
       }
       const wasPendingApproval = user.isActive && user.userDepartments.length === 0;
 
+      const resolvedEmail =
+        email !== undefined
+          ? email.trim().toLowerCase() ||
+            (user.email.endsWith("@offline.local")
+              ? user.email
+              : `noemail-${crypto.randomUUID()}@offline.local`)
+          : undefined;
+
       await tx.user.update({
         where: { id },
         data: {
-          ...(fullName !== undefined ? { fullName } : {}),
-          ...(email !== undefined ? { email } : {}),
-          ...(phone !== undefined ? { phone } : {}),
+          ...(fullName !== undefined ? { fullName: fullName.trim() } : {}),
+          ...(resolvedEmail !== undefined ? { email: resolvedEmail } : {}),
+          ...(phone !== undefined ? { phone: phone.trim() } : {}),
           ...(typeof isActive === "boolean" ? { isActive } : {}),
           ...(clerkUserId !== undefined ? { clerkUserId } : {}),
         },

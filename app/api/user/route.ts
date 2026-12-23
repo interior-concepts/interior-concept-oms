@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { requireDatabaseRoles } from "@/lib/authz";
+import crypto from "node:crypto";
 
 type CreateUserBody = {
   fullName?: string;
@@ -80,31 +81,36 @@ export async function POST(req: Request) {
     const body = (await req.json()) as CreateUserBody;
     const { fullName, email, phone, isActive, clerkUserId, roleNames = [], departmentNames = [] } = body;
 
-    if (!fullName?.trim() || !email?.trim() || !phone?.trim()) {
+    if (!fullName?.trim()) {
       return NextResponse.json(
-        { error: "fullName, email, and phone are required" },
+        { error: "Full name is required" },
         { status: 400 },
       );
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const existingByEmail = await prisma.user.findFirst({
-      where: { email: { equals: normalizedEmail, mode: "insensitive" } },
-      select: { id: true, fullName: true },
-    });
-    if (existingByEmail) {
-      return NextResponse.json(
-        { error: `A user with email "${normalizedEmail}" already exists (${existingByEmail.fullName})` },
-        { status: 409 },
-      );
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (normalizedEmail) {
+      const existingByEmail = await prisma.user.findFirst({
+        where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+        select: { id: true, fullName: true },
+      });
+      if (existingByEmail) {
+        return NextResponse.json(
+          { error: `A user with email "${normalizedEmail}" already exists (${existingByEmail.fullName})` },
+          { status: 409 },
+        );
+      }
     }
+
+    const resolvedEmail = normalizedEmail || `noemail-${crypto.randomUUID()}@offline.local`;
+    const resolvedPhone = typeof phone === "string" ? phone.trim() : "";
 
     const created = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
           fullName: fullName.trim(),
-          email: normalizedEmail,
-          phone: phone.trim(),
+          email: resolvedEmail,
+          phone: resolvedPhone,
           isActive: typeof isActive === "boolean" ? isActive : true,
           clerkUserId: clerkUserId ?? null,
         },

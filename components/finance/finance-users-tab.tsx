@@ -59,6 +59,9 @@ type DepartmentOption = {
   name: string
 }
 
+const isPlaceholderEmail = (email?: string | null) =>
+  Boolean(email && email.endsWith("@offline.local"))
+
 export function FinanceUsersTab() {
   const [users, setUsers] = useState<CrmUser[]>([])
   const [departments, setDepartments] = useState<DepartmentOption[]>([])
@@ -164,8 +167,8 @@ export function FinanceUsersTab() {
   const openEditDialog = (user: CrmUser) => {
     setEditingUser(user)
     setFormFullName(user.fullName)
-    setFormEmail(user.email)
-    setFormPhone(user.phone)
+    setFormEmail(isPlaceholderEmail(user.email) ? "" : user.email)
+    setFormPhone(user.phone || "")
     setFormIsActive(user.isActive)
     setFormDepartments((user.userDepartments || []).map((d) => d.department.name))
     setShowUserDialog(true)
@@ -179,8 +182,8 @@ export function FinanceUsersTab() {
 
   const handleSaveUser = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formFullName.trim() || !formEmail.trim() || !formPhone.trim()) {
-      toast.error("Full name, email, and phone are required")
+    if (!formFullName.trim()) {
+      toast.error("Full name is required")
       return
     }
 
@@ -367,7 +370,7 @@ export function FinanceUsersTab() {
                         <td className="px-3 py-2.5 text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
                             <Mail className="w-3 h-3 shrink-0" />
-                            {u.email}
+                            {isPlaceholderEmail(u.email) ? "—" : u.email}
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-muted-foreground whitespace-nowrap">
@@ -467,22 +470,20 @@ export function FinanceUsersTab() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs">Email *</Label>
+                <Label className="text-xs">Email (Optional)</Label>
                 <Input
                   type="email"
                   placeholder="rahim@company.com"
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
-                  required
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Phone *</Label>
+                <Label className="text-xs">Phone (Optional)</Label>
                 <Input
                   placeholder="01XXXXXXXXX"
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
-                  required
                 />
               </div>
             </div>
