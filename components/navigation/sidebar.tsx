@@ -568,11 +568,6 @@ const navigationGroups: Record<string, NavGroup[]> = {
           href: '/crm/accounts/summary',
         },
         {
-          icon: Wallet,
-          label: 'Procurement Wallets',
-          href: '/crm/accounts/procurement-wallets',
-        },
-        {
           icon: ClipboardList,
           label: 'Projects',
           href: '/crm/accounts/projects',
@@ -583,7 +578,6 @@ const navigationGroups: Record<string, NavGroup[]> = {
           href: '/crm/accounts/overheads',
         },
         { icon: ClipboardList, label: 'Visit Payments', href: '/crm/accounts/visit-payments' },
-        { icon: Receipt, label: 'Token Money', href: '/crm/accounts/token-money' },
         { icon: Wallet, label: 'Conveyance Bills', href: '/crm/accounts/conveyance' },
         { icon: HandCoins, label: 'Advances', href: '/crm/accounts/advances' },
         { icon: CreditCard, label: 'Virtual Debit Cards', href: '/crm/accounts/debit-cards' },
