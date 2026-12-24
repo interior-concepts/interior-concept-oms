@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { ConveyanceCategory, Prisma, TransactionType } from '@/generated/prisma/client'
+import { ConveyanceCategory, Prisma, TransactionType, VirtualDebitCardTxType } from '@/generated/prisma/client'
 import { canRequestConveyance, getConveyanceActor, isConveyanceAccounts, parseConveyanceRange } from '@/lib/conveyance'
 import { ConveyanceCategoryValue, parseCategorizedConveyanceBills, takaAmountInWords } from '@/lib/conveyance-bills'
+import { recalculateVirtualDebitCard } from '@/lib/debit-cards'
 
 export const runtime = 'nodejs'
 export const preferredRegion = 'sin1'
@@ -143,12 +144,13 @@ export async function POST(request: NextRequest) {
   const category = rawCategory as ConveyanceCategoryValue
 
   const financeAccountId = typeof body?.financeAccountId === 'string' ? body.financeAccountId.trim() : ''
+  const debitCardId = typeof body?.debitCardId === 'string' ? body.debitCardId.trim() : ''
   const particularsInput = typeof body?.particulars === 'string' ? body.particulars.trim() : ''
 
-  if (isAccountsActor && !financeAccountId) {
-    return NextResponse.json({ success: false, error: 'Please select a Payment Account (Cash / Bank).' }, { status: 400 })
+  if (isAccountsActor && !financeAccountId && !debitCardId) {
+    return NextResponse.json({ success: false, error: 'Please select a Payment Account (Cash / Bank) or User Debit Card.' }, { status: 400 })
   }
-  if (financeAccountId) {
+  if (!debitCardId && financeAccountId) {
     const accExists = await prisma.financeAccount.findUnique({ where: { id: financeAccountId }, select: { id: true } })
     if (!accExists) {
       return NextResponse.json({ success: false, error: 'Selected Payment Account not found.' }, { status: 400 })
@@ -199,8 +201,21 @@ export async function POST(request: NextRequest) {
   const created = await prisma.$transaction(async (tx) => {
     let linkedTxId: string | null = null
     let linkedVoucherNo: string | null = null
+    const isPaid = Boolean(financeAccountId || debitCardId)
 
-    if (financeAccountId) {
+    if (debitCardId) {
+      const card = await tx.virtualDebitCard.findUnique({
+        where: { id: debitCardId },
+        select: { id: true, isActive: true, balance: true },
+      })
+      if (!card) throw new Error('Virtual Debit Card not found')
+      if (!card.isActive) throw new Error('This Virtual Debit Card is disabled')
+      if (card.balance < parsed!.total) {
+        throw new Error(`Insufficient card balance. Available: ${card.balance.toLocaleString()} BDT`)
+      }
+    }
+
+    if (isPaid) {
       const financeTx = await tx.transaction.create({
         data: {
           type: TransactionType.OUTFLOW,
@@ -209,7 +224,7 @@ export async function POST(request: NextRequest) {
           particular: defaultTxParticular,
           amount: parsed!.total,
           date: firstBillDate,
-          financeAccountId,
+          financeAccountId: debitCardId ? null : financeAccountId,
           recordedById: actor.id,
         },
       })
@@ -219,6 +234,23 @@ export async function POST(request: NextRequest) {
         data: { voucherNo: linkedVoucherNo },
       })
       linkedTxId = financeTx.id
+
+      if (debitCardId) {
+        await tx.virtualDebitCardTransaction.create({
+          data: {
+            cardId: debitCardId,
+            type: VirtualDebitCardTxType.EXPENSE,
+            amount: parsed!.total,
+            date: firstBillDate,
+            particular: defaultTxParticular,
+            category: 'CONVEYANCE',
+            categoryLabel: catLabel,
+            transactionId: financeTx.id,
+            recordedById: actor.id,
+          },
+        })
+        await recalculateVirtualDebitCard(tx, debitCardId)
+      }
     }
 
     return tx.conveyanceRequest.create({
@@ -226,12 +258,12 @@ export async function POST(request: NextRequest) {
         requesterId: targetRequesterId,
         category: category as ConveyanceCategory,
         amount: parsed!.total,
-        approvedAmount: financeAccountId ? parsed!.total : null,
-        status: financeAccountId ? 'PAID' : 'PENDING',
+        approvedAmount: isPaid ? parsed!.total : null,
+        status: isPaid ? 'PAID' : 'PENDING',
         voucherNo: linkedVoucherNo,
-        reviewedById: financeAccountId ? actor.id : null,
-        reviewedAt: financeAccountId ? new Date() : null,
-        financeAccountId: financeAccountId || null,
+        reviewedById: isPaid ? actor.id : null,
+        reviewedAt: isPaid ? new Date() : null,
+        financeAccountId: debitCardId ? null : financeAccountId || null,
         transactionId: linkedTxId,
         clientName: resolvedClientName,
         clientLocation: resolvedClientLocation,

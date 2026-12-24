@@ -88,6 +88,13 @@ import { InterAccountTransferDialog } from "@/components/finance/inter-account-t
 import { ParticularsAutoCorrectInput } from "@/components/finance/particulars-autocorrect-input"
 import { uploadDirectGCSFile } from "@/lib/client-gcs-upload"
 import { downloadMoneyReceiptPDF } from "@/lib/money-receipt-pdf"
+import {
+  CONVEYANCE_CATEGORIES,
+  CONVEYANCE_MODES,
+  FOOD_MEAL_TIMES,
+  MOBILE_CONVEYANCE_TYPES,
+  type ConveyanceCategoryValue,
+} from "@/lib/conveyance-bills"
 
 // Category display mapping
 type TransactionCategoryType = "OUTFLOW" | "INFLOW"
@@ -101,6 +108,7 @@ type TransactionCategory = {
 
 const EXPENSE_CATEGORIES: TransactionCategory[] = [
   { key: "VENDOR_PAYMENT", label: "Vendor Payment", icon: Users },
+  { key: "CONVEYANCE", label: "Conveyance", icon: Receipt },
   { key: "OFFICE_RENT", label: "Office Rent", icon: Building },
   { key: "SALARY", label: "Staff Salary", icon: HandCoins },
   { key: "SALARY_ADVANCE", label: "Salary Advance", icon: HandCoins },
@@ -311,6 +319,21 @@ export default function FinanceDashboard() {
   const [vendorSearchQuery, setVendorSearchQuery] = useState<string>("")
   const [isEditingVendorPayment, setIsEditingVendorPayment] = useState(false)
 
+  // Conveyance Picker States (for CONVEYANCE category)
+  const [convUsers, setConvUsers] = useState<Array<{ id: string; fullName: string; email?: string }>>([])
+  const [convUsersLoading, setConvUsersLoading] = useState(false)
+  const [convUserId, setConvUserId] = useState<string>("")
+  const [convType, setConvType] = useState<ConveyanceCategoryValue>("TRAVEL")
+  const [convClientName, setConvClientName] = useState("")
+  const [convProjectAddress, setConvProjectAddress] = useState("")
+  const [convFrom, setConvFrom] = useState("")
+  const [convTo, setConvTo] = useState("")
+  const [convMode, setConvMode] = useState("CNG")
+  const [convPurpose, setConvPurpose] = useState("")
+  const [convMealTime, setConvMealTime] = useState("LUNCH")
+  const [convPhone, setConvPhone] = useState("")
+  const [convMobileType, setConvMobileType] = useState("CALL")
+
   // Project Picker Dialog States
   const [isProjectPickerOpen, setIsProjectPickerOpen] = useState(false)
   const [financeLeads, setFinanceLeads] = useState<any[]>([])
@@ -471,6 +494,22 @@ export default function FinanceDashboard() {
       toast.error("Failed to load vendors")
     } finally {
       setVendorListLoading(false)
+    }
+  }
+
+  const loadConvUsers = async () => {
+    if (convUsers.length > 0) return
+    setConvUsersLoading(true)
+    try {
+      const res = await fetch("/api/user", { cache: "no-store" })
+      const data = await res.json()
+      if (Array.isArray(data)) {
+        setConvUsers(data.filter((u: any) => u.isActive !== false))
+      }
+    } catch {
+      toast.error("Failed to load users")
+    } finally {
+      setConvUsersLoading(false)
     }
   }
 
@@ -671,6 +710,17 @@ export default function FinanceDashboard() {
     setVendorAgreements([])
     setSelectedAgreementId("")
     setVendorSearchQuery("")
+    setConvUserId("")
+    setConvType("TRAVEL")
+    setConvClientName("")
+    setConvProjectAddress("")
+    setConvFrom("")
+    setConvTo("")
+    setConvMode("CNG")
+    setConvPurpose("")
+    setConvMealTime("LUNCH")
+    setConvPhone("")
+    setConvMobileType("CALL")
   }
 
   const handleSelectCategory = (nextCategory: string) => {
@@ -684,6 +734,9 @@ export default function FinanceDashboard() {
       setSelectedAgreementId("")
       setVendorSearchQuery("")
       void loadVendors()
+    }
+    if (nextCategory === "CONVEYANCE") {
+      void loadConvUsers()
     }
   }
 
@@ -717,6 +770,95 @@ export default function FinanceDashboard() {
 
   const handleCreateTransaction = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    // ── Special path: creating a new CONVEYANCE ──────────────────────────────
+    if (!editingTxId && category === "CONVEYANCE") {
+      if (!convUserId) {
+        toast.error("Please select a user for conveyance")
+        return
+      }
+      const amt = parseFloat(amount)
+      if (!amt || amt <= 0) {
+        toast.error("Please enter a valid amount")
+        return
+      }
+      const useCard = paymentSource === "DEBIT_CARD"
+      if (useCard && !selectedDebitCardId) {
+        toast.error("Please select a User Debit Card")
+        return
+      }
+      if (!useCard && !account) {
+        toast.error("Please select a Payment Account")
+        return
+      }
+
+      let billPayload: Record<string, unknown>
+      if (convType === "TRAVEL") {
+        if (!convClientName.trim() || !convProjectAddress.trim() || !convFrom.trim() || !convTo.trim() || !convPurpose.trim()) {
+          toast.error("Client Name, Project Address, Route, Purpose, and Amount are required for Travel Conveyance")
+          return
+        }
+        billPayload = {
+          date,
+          from: convFrom.trim(),
+          to: convTo.trim(),
+          mode: convMode,
+          purpose: convPurpose.trim(),
+          amount: amt,
+        }
+      } else if (convType === "FOOD") {
+        billPayload = {
+          date,
+          mealTime: convMealTime,
+          purpose: particular.trim(),
+          amount: amt,
+        }
+      } else {
+        if (!convPhone.trim() || !convPurpose.trim()) {
+          toast.error("Phone Number, Purpose of Call, and Amount are required for Mobile Bill Conveyance")
+          return
+        }
+        billPayload = {
+          date,
+          phoneNumber: convPhone.trim(),
+          purpose: convPurpose.trim(),
+          mobileType: convMobileType,
+          amount: amt,
+        }
+      }
+
+      try {
+        setIsUploading(true)
+        const res = await fetch("/api/conveyance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            requesterId: convUserId,
+            financeAccountId: useCard ? undefined : account,
+            debitCardId: useCard ? selectedDebitCardId : undefined,
+            particulars: particular.trim() || undefined,
+            category: convType,
+            clientName: convType === "TRAVEL" ? convClientName.trim() : undefined,
+            clientLocation: convType === "TRAVEL" ? convProjectAddress.trim() : undefined,
+            bills: [billPayload],
+          }),
+        })
+        const data = await res.json()
+        if (res.ok && data.success) {
+          toast.success("Conveyance recorded & logged on Finance!")
+          setIsLogOpen(false)
+          resetForm()
+          loadData()
+        } else {
+          toast.error(data.error || "Failed to record conveyance")
+        }
+      } catch (err: any) {
+        toast.error("Error: " + err.message)
+      } finally {
+        setIsUploading(false)
+      }
+      return
+    }
 
     // ── Special path: creating a new VENDOR_PAYMENT ───────────────────────────
     if (!editingTxId && category === "VENDOR_PAYMENT") {
@@ -903,6 +1045,17 @@ export default function FinanceDashboard() {
     setVendorAgreements([])
     setSelectedAgreementId("")
     setVendorSearchQuery("")
+    setConvUserId("")
+    setConvType("TRAVEL")
+    setConvClientName("")
+    setConvProjectAddress("")
+    setConvFrom("")
+    setConvTo("")
+    setConvMode("CNG")
+    setConvPurpose("")
+    setConvMealTime("LUNCH")
+    setConvPhone("")
+    setConvMobileType("CALL")
   }
 
   const getVendorNameForTx = (tx: any): string | null => {
@@ -1377,6 +1530,20 @@ export default function FinanceDashboard() {
             variant="outline"
             className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm"
             onClick={() => {
+              resetForm()
+              setType("OUTFLOW")
+              setCategory("CONVEYANCE")
+              void loadConvUsers()
+              setIsLogOpen(true)
+            }}
+          >
+            <Receipt className="w-3 h-3 2xl:w-4 2xl:h-4 text-amber-500 shrink-0" /> Conveyance
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1 h-7 px-2 text-[11px] 2xl:h-9 2xl:px-3 2xl:text-sm"
+            onClick={() => {
               if (accounts.length < 2) {
                 toast.error("You need at least 2 active finance accounts to transfer balances")
                 return
@@ -1831,6 +1998,166 @@ export default function FinanceDashboard() {
                     </Select>
                   </div>
                 </>
+              )}
+
+              {/* ── CONVEYANCE inline picker ────────────────────────── */}
+              {!editingTxId && category === "CONVEYANCE" && (
+                <div className="space-y-2.5 rounded-lg border border-sky-500/30 bg-sky-500/5 p-3 text-xs">
+                  <p className="font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+                    <Receipt className="w-3.5 h-3.5" /> Conveyance Bill Details
+                  </p>
+
+                  <div className="space-y-1">
+                    <label className="font-medium text-muted-foreground">Select User *</label>
+                    {convUsersLoading ? (
+                      <div className="flex items-center gap-2 text-muted-foreground py-1">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading users...
+                      </div>
+                    ) : (
+                      <Select value={convUserId} onValueChange={setConvUserId}>
+                        <SelectTrigger className="h-8 text-xs">
+                          <SelectValue placeholder="Choose user..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {convUsers.map((u) => (
+                            <SelectItem key={u.id} value={u.id}>
+                              {u.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="font-medium text-muted-foreground">Conveyance Type *</label>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {CONVEYANCE_CATEGORIES.map((c) => (
+                        <button
+                          key={c.value}
+                          type="button"
+                          onClick={() => setConvType(c.value)}
+                          className={`rounded border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                            convType === c.value
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "bg-background text-muted-foreground border-border hover:bg-muted"
+                          }`}
+                        >
+                          {c.value === "TRAVEL" ? "Travel" : c.value === "FOOD" ? "Food" : "Mobile Bill"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {convType === "TRAVEL" && (
+                    <div className="space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="Client Name *"
+                          value={convClientName}
+                          onChange={(e) => setConvClientName(e.target.value)}
+                          required
+                        />
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="Project Address *"
+                          value={convProjectAddress}
+                          onChange={(e) => setConvProjectAddress(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="From (e.g. Office) *"
+                          value={convFrom}
+                          onChange={(e) => setConvFrom(e.target.value)}
+                          required
+                        />
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="To (e.g. Site) *"
+                          value={convTo}
+                          onChange={(e) => setConvTo(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Select value={convMode} onValueChange={setConvMode}>
+                          <SelectTrigger className="h-8 text-xs">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {CONVEYANCE_MODES.map((m) => (
+                              <SelectItem key={m.value} value={m.value}>
+                                {m.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="Purpose *"
+                          value={convPurpose}
+                          onChange={(e) => setConvPurpose(e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {convType === "FOOD" && (
+                    <div className="space-y-1">
+                      <label className="font-medium text-muted-foreground">Time (Breakfast / Lunch / Dinner / Snacks) *</label>
+                      <Select value={convMealTime} onValueChange={setConvMealTime}>
+                        <SelectTrigger className="h-8 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {FOOD_MEAL_TIMES.map((m) => (
+                            <SelectItem key={m.value} value={m.value}>
+                              {m.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+
+                  {convType === "MOBILE_BILL" && (
+                    <div className="space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Input
+                          className="h-8 text-xs"
+                          placeholder="Phone Number *"
+                          value={convPhone}
+                          onChange={(e) => setConvPhone(e.target.value)}
+                          required
+                        />
+                        <Select value={convMobileType} onValueChange={setConvMobileType}>
+                          <SelectTrigger className="h-8 text-xs">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {MOBILE_CONVEYANCE_TYPES.map((t) => (
+                              <SelectItem key={t.value} value={t.value}>
+                                {t.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <Input
+                        className="h-8 text-xs"
+                        placeholder="Purpose of the Call *"
+                        value={convPurpose}
+                        onChange={(e) => setConvPurpose(e.target.value)}
+                        required
+                      />
+                    </div>
+                  )}
+                </div>
               )}
 
               {/* ── VENDOR PAYMENT inline picker ─────────────────────── */}

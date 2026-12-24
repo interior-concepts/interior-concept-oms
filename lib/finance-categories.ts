@@ -10,7 +10,8 @@ export type DefaultFinanceCategory = {
 
 export const DEFAULT_EXPENSE_CATEGORIES: DefaultFinanceCategory[] = [
   { key: 'VENDOR_PAYMENT', label: 'Vendor Payment', type: 'OUTFLOW', sortOrder: 1 },
-  { key: 'OFFICE_RENT', label: 'Office Rent', type: 'OUTFLOW', sortOrder: 2 },
+  { key: 'CONVEYANCE', label: 'Conveyance', type: 'OUTFLOW', sortOrder: 2 },
+  { key: 'OFFICE_RENT', label: 'Office Rent', type: 'OUTFLOW', sortOrder: 3 },
   { key: 'SALARY', label: 'Staff Salary', type: 'OUTFLOW', sortOrder: 3 },
   { key: 'SALARY_ADVANCE', label: 'Salary Advance', type: 'OUTFLOW', sortOrder: 4 },
   { key: 'BONUS', label: 'Bonus', type: 'OUTFLOW', sortOrder: 5 },
@@ -94,7 +95,21 @@ export function buildCategoryKey(label: string, type: TransactionType, suffix?: 
  */
 export async function ensureSeededFinanceCategories() {
   const count = await prisma.financeCategory.count()
-  if (count > 0) return
+  if (count > 0) {
+    await prisma.financeCategory.upsert({
+      where: { key: 'CONVEYANCE' },
+      update: {},
+      create: {
+        key: 'CONVEYANCE',
+        label: 'Conveyance',
+        type: 'OUTFLOW',
+        isPredefined: true,
+        isActive: true,
+        sortOrder: 2,
+      },
+    })
+    return
+  }
 
   const rows = [...DEFAULT_EXPENSE_CATEGORIES, ...DEFAULT_INCOME_CATEGORIES].map((cat) => ({
     key: cat.key,
