@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server"
 import { TransactionType, VirtualDebitCardTxType } from "@/generated/prisma/client"
 import { DEFAULT_CATEGORY_LABELS } from "@/lib/finance-categories"
 import { recalculateVirtualDebitCard } from "@/lib/debit-cards"
+import { assertDateNotLocked, WeekLockedError } from "@/lib/finance-week-lock"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
@@ -298,6 +299,7 @@ export async function POST(request: NextRequest) {
     }
 
     const txDate = date ? new Date(date) : new Date()
+    await assertDateNotLocked(txDate)
 
     const updatedTransaction = await prisma.$transaction(async (tx) => {
       if (debitCardId) {
@@ -379,6 +381,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true, data: updatedTransaction }, { status: 201 })
   } catch (error: unknown) {
     console.error("[POST /api/finance/transactions] failed", error)
+    if (error instanceof WeekLockedError) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 423 })
+    }
     const message = error instanceof Error ? error.message : "Unknown error"
     return NextResponse.json({ success: false, error: message }, { status: 500 })
   }

@@ -6,6 +6,7 @@ import {
   recalculateAdvanceAccount,
   requireAccountsOrAdmin,
 } from '@/lib/advance-service'
+import { assertDateNotLocked, WeekLockedError } from '@/lib/finance-week-lock'
 
 export const runtime = 'nodejs'
 export const preferredRegion = 'sin1'
@@ -320,6 +321,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    await assertDateNotLocked(txDate)
+
     const result = await prisma.$transaction(async (tx) => {
       const account = targetUser
         ? await tx.advanceAccount.upsert({
@@ -417,6 +420,9 @@ export async function POST(request: NextRequest) {
       { status: 201 },
     )
   } catch (error: unknown) {
+    if (error instanceof WeekLockedError) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 423 })
+    }
     const message = error instanceof Error ? error.message : 'Failed to record advance'
     const status = message.includes('exceeds') ? 400 : 500
     return NextResponse.json({ success: false, error: message }, { status })

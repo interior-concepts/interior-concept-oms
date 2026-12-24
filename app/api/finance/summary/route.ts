@@ -2,25 +2,36 @@ import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
 import { getAllCategoryLabelMap } from "@/lib/finance-categories"
+import {
+  dhakaDateKeyToEnd,
+  dhakaDateKeyToStart,
+  getBusinessWeekBounds,
+  isBackdatedTransaction,
+  toDhakaDateKey,
+} from "@/lib/finance-week-lock"
 
 export const runtime = "nodejs"
 export const preferredRegion = "sin1"
 export const dynamic = "force-dynamic"
 
 async function getDbUser() {
+  const selectFields = {
+    id: true,
+    userDepartments: { select: { department: { select: { name: true } } } },
+  }
   try {
     const { userId: clerkUserId } = await auth()
     if (!clerkUserId) {
-      return prisma.user.findFirst({ select: { id: true } })
+      return prisma.user.findFirst({ select: selectFields })
     }
     const user = await prisma.user.findUnique({
       where: { clerkUserId },
-      select: { id: true },
+      select: selectFields,
     })
     if (user) return user
-    return prisma.user.findFirst({ select: { id: true } })
+    return prisma.user.findFirst({ select: selectFields })
   } catch {
-    return prisma.user.findFirst({ select: { id: true } })
+    return prisma.user.findFirst({ select: selectFields })
   }
 }
 
@@ -389,12 +400,371 @@ export async function GET(request: NextRequest) {
       runningBalance = monthClosing
     }
 
+    const isAdmin = user.userDepartments.some(
+      (d) => d.department.name.trim().toUpperCase() === "ADMIN"
+    )
+
+    // 5. Build Daily & Weekly History (Saturday–Thursday business week + Friday)
+    const effectiveEnd = endDate ?? now
+    const effectiveStart =
+      startDate ??
+      (transactions.length > 0
+        ? transactions[0].date
+        : new Date(effectiveEnd.getTime() - 29 * 24 * 60 * 60 * 1000))
+
+    const firstWeekBounds = getBusinessWeekBounds(effectiveStart)
+    const lastWeekBounds = getBusinessWeekBounds(effectiveEnd)
+
+    const [preWeekAccountGroups, weekRangeTxs, weeklyCloses, latestLocked] =
+      await Promise.all([
+        prisma.transaction.groupBy({
+          by: ["financeAccountId", "type"],
+          where: { date: { lt: firstWeekBounds.weekStart } },
+          _sum: { amount: true },
+        }),
+        prisma.transaction.findMany({
+          where: {
+            date: {
+              gte: firstWeekBounds.weekStart,
+              lte: lastWeekBounds.weekEnd,
+            },
+          },
+          select: {
+            id: true,
+            date: true,
+            createdAt: true,
+            type: true,
+            category: true,
+            categoryLabel: true,
+            particular: true,
+            amount: true,
+            financeAccountId: true,
+            financeAccount: { select: { name: true } },
+          },
+          orderBy: { date: "asc" },
+        }),
+        prisma.financeWeeklyClose.findMany({
+          where: {
+            weekStart: {
+              gte: firstWeekBounds.weekStart,
+              lte: lastWeekBounds.weekStart,
+            },
+          },
+          include: {
+            closedBy: { select: { fullName: true } },
+          },
+          orderBy: { weekStart: "asc" },
+        }),
+        prisma.financeWeeklyClose.findFirst({
+          where: { isLocked: true },
+          orderBy: { weekEnd: "desc" },
+          select: { weekLabel: true, weekEnd: true },
+        }),
+      ])
+
+    const latestLockedWeekEndKey = latestLocked
+      ? toDhakaDateKey(latestLocked.weekEnd)
+      : null
+
+    // Group weekRangeTxs by Dhaka YYYY-MM-DD
+    type SimpleTx = (typeof weekRangeTxs)[number]
+    const txsByDay = new Map<string, SimpleTx[]>()
+    for (const tx of weekRangeTxs) {
+      const k = toDhakaDateKey(tx.date)
+      const arr = txsByDay.get(k)
+      if (arr) arr.push(tx)
+      else txsByDay.set(k, [tx])
+    }
+
+    const closeByWeekStartKey = new Map(
+      weeklyCloses.map((c) => [toDhakaDateKey(c.weekStart), c])
+    )
+
+    // Running balances starting at firstWeekBounds.weekStart
+    let runGlobalBalance = 0
+    const runAccountBalances = new Map<string, number>()
+    for (const acc of allAccounts) runAccountBalances.set(acc.id, 0)
+    for (const g of preWeekAccountGroups) {
+      const amt = g._sum.amount ?? 0
+      const delta = g.type === "INFLOW" ? amt : -amt
+      runGlobalBalance += delta
+      if (g.financeAccountId) {
+        runAccountBalances.set(
+          g.financeAccountId,
+          (runAccountBalances.get(g.financeAccountId) ?? 0) + delta
+        )
+      }
+    }
+
+    const rangeStartKey = toDhakaDateKey(effectiveStart)
+    const rangeEndKey = toDhakaDateKey(effectiveEnd)
+
+    type DailyAccountRow = {
+      accountId: string
+      accountName: string
+      openingBalance: number
+      inflow: number
+      outflow: number
+      closingBalance: number
+    }
+
+    type BackdatedTxInfo = {
+      id: string
+      particular: string
+      type: string
+      amount: number
+      categoryLabel: string
+      txDateKey: string
+      createdDateKey: string
+      accountName: string
+    }
+
+    type DailyHistoryRow = {
+      dateKey: string
+      dateLabel: string
+      openingBalance: number
+      inflow: number
+      outflow: number
+      netChange: number
+      closingBalance: number
+      txCount: number
+      backdatedCount: number
+      isLocked: boolean
+      accounts: DailyAccountRow[]
+      backdatedTransactions: BackdatedTxInfo[]
+    }
+
+    type WeeklyHistoryRow = {
+      weekStartKey: string
+      thursdayKey: string
+      weekEndKey: string
+      weekLabel: string
+      openingBalance: number
+      inflow: number
+      outflow: number
+      netChange: number
+      closingBalance: number
+      txCount: number
+      backdatedCount: number
+      closeRecord: {
+        id: string
+        isLocked: boolean
+        actualClosing: number | null
+        variance: number | null
+        notes: string | null
+        closedByName: string
+        closedAt: string
+      } | null
+      accounts: DailyAccountRow[]
+    }
+
+    const dailyHistory: DailyHistoryRow[] = []
+    const weeklyHistory: WeeklyHistoryRow[] = []
+
+    const dayMs = 24 * 60 * 60 * 1000
+    let cursorWeekStart = firstWeekBounds.weekStart
+    const lastWeekStartTime = lastWeekBounds.weekStart.getTime()
+
+    while (cursorWeekStart.getTime() <= lastWeekStartTime) {
+      const wb = getBusinessWeekBounds(cursorWeekStart)
+      const weekOpening = runGlobalBalance
+      const weekAcctOpening = new Map<string, number>()
+      const weekAcctInflow = new Map<string, number>()
+      const weekAcctOutflow = new Map<string, number>()
+      for (const acc of allAccounts) {
+        weekAcctOpening.set(acc.id, runAccountBalances.get(acc.id) ?? 0)
+        weekAcctInflow.set(acc.id, 0)
+        weekAcctOutflow.set(acc.id, 0)
+      }
+
+      let weekInflow = 0
+      let weekOutflow = 0
+      let weekTxCount = 0
+      let weekBackdatedCount = 0
+
+      for (let dIdx = 0; dIdx < 7; dIdx++) {
+        const dayStart = new Date(wb.weekStart.getTime() + dIdx * dayMs)
+        const dayKey = toDhakaDateKey(dayStart)
+        const dayTxs = txsByDay.get(dayKey) ?? []
+
+        const dayOpening = runGlobalBalance
+        const dayAcctMap = new Map<string, DailyAccountRow>()
+        for (const acc of allAccounts) {
+          const openVal = runAccountBalances.get(acc.id) ?? 0
+          dayAcctMap.set(acc.id, {
+            accountId: acc.id,
+            accountName: acc.name,
+            openingBalance: openVal,
+            inflow: 0,
+            outflow: 0,
+            closingBalance: openVal,
+          })
+        }
+
+        let dayInflow = 0
+        let dayOutflow = 0
+        const backdatedTransactions: BackdatedTxInfo[] = []
+
+        for (const tx of dayTxs) {
+          const isTransfer = tx.category === "INTER_ACCOUNT_TRANSFER"
+          const isBackdated = Boolean(
+            tx.createdAt && isBackdatedTransaction(tx.date, tx.createdAt)
+          )
+          if (isBackdated && tx.createdAt) {
+            backdatedTransactions.push({
+              id: tx.id,
+              particular: tx.particular,
+              type: tx.type,
+              amount: tx.amount,
+              categoryLabel:
+                tx.categoryLabel ?? categoryLabelMap[tx.category] ?? catLabel(tx.category),
+              txDateKey: dayKey,
+              createdDateKey: toDhakaDateKey(tx.createdAt),
+              accountName: tx.financeAccount?.name ?? "Unknown",
+            })
+          }
+
+          if (tx.type === "INFLOW") {
+            if (!isTransfer) {
+              dayInflow += tx.amount
+              weekInflow += tx.amount
+            }
+            if (tx.financeAccountId) {
+              const dAcct = dayAcctMap.get(tx.financeAccountId)
+              if (dAcct) {
+                dAcct.inflow += tx.amount
+                dAcct.closingBalance += tx.amount
+              }
+              runAccountBalances.set(
+                tx.financeAccountId,
+                (runAccountBalances.get(tx.financeAccountId) ?? 0) + tx.amount
+              )
+              weekAcctInflow.set(
+                tx.financeAccountId,
+                (weekAcctInflow.get(tx.financeAccountId) ?? 0) + tx.amount
+              )
+            }
+          } else {
+            if (!isTransfer) {
+              dayOutflow += tx.amount
+              weekOutflow += tx.amount
+            }
+            if (tx.financeAccountId) {
+              const dAcct = dayAcctMap.get(tx.financeAccountId)
+              if (dAcct) {
+                dAcct.outflow += tx.amount
+                dAcct.closingBalance -= tx.amount
+              }
+              runAccountBalances.set(
+                tx.financeAccountId,
+                (runAccountBalances.get(tx.financeAccountId) ?? 0) - tx.amount
+              )
+              weekAcctOutflow.set(
+                tx.financeAccountId,
+                (weekAcctOutflow.get(tx.financeAccountId) ?? 0) + tx.amount
+              )
+            }
+          }
+        }
+
+        const dayNet = dayInflow - dayOutflow
+        const dayClosing = dayOpening + dayNet
+        runGlobalBalance = dayClosing
+
+        weekTxCount += dayTxs.length
+        weekBackdatedCount += backdatedTransactions.length
+
+        if (dayKey >= rangeStartKey && dayKey <= rangeEndKey) {
+          const parsedDay = dhakaDateKeyToStart(dayKey)
+          const dateLabel = parsedDay.toLocaleDateString("en-GB", {
+            weekday: "short",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            timeZone: "Asia/Dhaka",
+          })
+          dailyHistory.push({
+            dateKey: dayKey,
+            dateLabel,
+            openingBalance: dayOpening,
+            inflow: dayInflow,
+            outflow: dayOutflow,
+            netChange: dayNet,
+            closingBalance: dayClosing,
+            txCount: dayTxs.length,
+            backdatedCount: backdatedTransactions.length,
+            isLocked: Boolean(
+              latestLockedWeekEndKey && dayKey <= latestLockedWeekEndKey
+            ),
+            accounts: Array.from(dayAcctMap.values()),
+            backdatedTransactions,
+          })
+        }
+      }
+
+      const weekNet = weekInflow - weekOutflow
+      const weekClosing = weekOpening + weekNet
+      const closed = closeByWeekStartKey.get(wb.weekStartKey)
+
+      weeklyHistory.push({
+        weekStartKey: wb.weekStartKey,
+        thursdayKey: wb.thursdayKey,
+        weekEndKey: wb.weekEndKey,
+        weekLabel: wb.weekLabel,
+        openingBalance: weekOpening,
+        inflow: weekInflow,
+        outflow: weekOutflow,
+        netChange: weekNet,
+        closingBalance: weekClosing,
+        txCount: weekTxCount,
+        backdatedCount: weekBackdatedCount,
+        closeRecord: closed
+          ? {
+              id: closed.id,
+              isLocked: closed.isLocked,
+              actualClosing: closed.actualClosing,
+              variance: closed.variance,
+              notes: closed.notes,
+              closedByName: closed.closedBy.fullName,
+              closedAt: closed.closedAt.toISOString(),
+            }
+          : null,
+        accounts: allAccounts.map((acc) => {
+          const open = weekAcctOpening.get(acc.id) ?? 0
+          const inf = weekAcctInflow.get(acc.id) ?? 0
+          const outf = weekAcctOutflow.get(acc.id) ?? 0
+          return {
+            accountId: acc.id,
+            accountName: acc.name,
+            openingBalance: open,
+            inflow: inf,
+            outflow: outf,
+            closingBalance: open + inf - outf,
+          }
+        }),
+      })
+
+      cursorWeekStart = new Date(wb.weekStart.getTime() + 7 * dayMs)
+    }
+
+    // Keep unused helper reference clean
+    void dhakaDateKeyToEnd
+
     return NextResponse.json({
       success: true,
+      isAdmin,
+      latestLockedWeek: latestLocked
+        ? {
+            weekLabel: latestLocked.weekLabel,
+            weekEndKey: toDhakaDateKey(latestLocked.weekEnd),
+          }
+        : null,
       inflow: inflowRows,
       outflow: outflowRows,
       accountSummary,
       monthlyHistory,
+      dailyHistory,
+      weeklyHistory,
       openingBalance: globalOpeningBalance,
       totalInflow,
       totalOutflow,

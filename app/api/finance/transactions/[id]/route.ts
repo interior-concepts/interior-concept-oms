@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
 import { auth } from "@clerk/nextjs/server"
+import { assertDateNotLocked, WeekLockedError } from "@/lib/finance-week-lock"
 import { recalculateAdvanceAccount } from "@/lib/advance-service"
 import { recalculateVirtualDebitCard } from "@/lib/debit-cards"
 
@@ -60,6 +61,15 @@ export async function PATCH(
     const body = await request.json()
     const { type, category, particular, amount, financeAccountId, leadId, date, agreementId } = body
 
+    const currentTx = await prisma.transaction.findUnique({
+      where: { id },
+      select: { date: true },
+    })
+    if (!currentTx) {
+      return NextResponse.json({ success: false, error: "Transaction not found" }, { status: 404 })
+    }
+    await assertDateNotLocked(currentTx.date)
+
     const updateData: Record<string, any> = {}
     if (type !== undefined) updateData.type = type
     if (category !== undefined) updateData.category = category
@@ -67,7 +77,11 @@ export async function PATCH(
     if (amount !== undefined) updateData.amount = amount
     if (financeAccountId !== undefined) updateData.financeAccountId = financeAccountId
     if (leadId !== undefined) updateData.leadId = leadId || null
-    if (date !== undefined) updateData.date = new Date(date)
+    if (date !== undefined) {
+      const nextDate = new Date(date)
+      await assertDateNotLocked(nextDate)
+      updateData.date = nextDate
+    }
 
     const transaction = await prisma.$transaction(async (tx) => {
       const updatedTx = await tx.transaction.update({
@@ -241,6 +255,8 @@ export async function DELETE(
       if (!existing) {
         throw new Error("Transaction not found")
       }
+
+      await assertDateNotLocked(existing.date)
 
       if (existing.advanceTransaction) {
         await tx.advanceTransaction.delete({

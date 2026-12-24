@@ -5,6 +5,7 @@ import {
   recalculateAdvanceAccount,
   requireAccountsOrAdmin,
 } from '@/lib/advance-service'
+import { assertDateNotLocked, WeekLockedError } from '@/lib/finance-week-lock'
 
 export const runtime = 'nodejs'
 export const preferredRegion = 'sin1'
@@ -80,6 +81,9 @@ export async function PATCH(
         { status: 400 },
       )
     }
+
+    await assertDateNotLocked(existing.date)
+    if (date) await assertDateNotLocked(nextDate)
 
     const targetFinanceAccountId =
       financeAccountId !== undefined
@@ -225,6 +229,8 @@ export async function DELETE(
         { status: 404 },
       )
     }
+
+    await assertDateNotLocked(existing.date)
 
     const updatedAccount = await prisma.$transaction(async (tx) => {
       await tx.advanceTransaction.delete({

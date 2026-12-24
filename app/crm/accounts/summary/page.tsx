@@ -9,12 +9,17 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select"
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle,
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
 import {
   TrendingUp, TrendingDown, X, Loader2, ArrowUpRight, ArrowDownRight,
-  FileDown, Wallet, History, Scale, Paperclip,
+  FileDown, Wallet, History, Scale, Paperclip, Lock, Unlock,
+  AlertTriangle, ChevronDown, ChevronRight, CalendarDays, CheckCircle2,
 } from "lucide-react"
+import { toast } from "sonner"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type TxDetail = {
@@ -60,11 +65,74 @@ type MonthlyHistoryRow = {
   closingBalance: number
 }
 
+type DailyAccountRow = {
+  accountId: string
+  accountName: string
+  openingBalance: number
+  inflow: number
+  outflow: number
+  closingBalance: number
+}
+
+type BackdatedTxInfo = {
+  id: string
+  particular: string
+  type: string
+  amount: number
+  categoryLabel: string
+  txDateKey: string
+  createdDateKey: string
+  accountName: string
+}
+
+type DailyHistoryRow = {
+  dateKey: string
+  dateLabel: string
+  openingBalance: number
+  inflow: number
+  outflow: number
+  netChange: number
+  closingBalance: number
+  txCount: number
+  backdatedCount: number
+  isLocked: boolean
+  accounts: DailyAccountRow[]
+  backdatedTransactions: BackdatedTxInfo[]
+}
+
+type WeeklyHistoryRow = {
+  weekStartKey: string
+  thursdayKey: string
+  weekEndKey: string
+  weekLabel: string
+  openingBalance: number
+  inflow: number
+  outflow: number
+  netChange: number
+  closingBalance: number
+  txCount: number
+  backdatedCount: number
+  closeRecord: {
+    id: string
+    isLocked: boolean
+    actualClosing: number | null
+    variance: number | null
+    notes: string | null
+    closedByName: string
+    closedAt: string
+  } | null
+  accounts: DailyAccountRow[]
+}
+
 type SummaryData = {
+  isAdmin?: boolean
+  latestLockedWeek?: { weekLabel: string; weekEndKey: string } | null
   inflow: SummaryRow[]
   outflow: SummaryRow[]
   accountSummary: AccountStat[]
   monthlyHistory: MonthlyHistoryRow[]
+  dailyHistory?: DailyHistoryRow[]
+  weeklyHistory?: WeeklyHistoryRow[]
   openingBalance: number
   totalInflow: number
   totalOutflow: number
@@ -87,6 +155,11 @@ function fmtSigned(n: number) {
   if (n > 0) return `+৳${formatted}`
   if (n < 0) return `-৳${formatted}`
   return `৳0`
+}
+
+function fmtBalance(n: number) {
+  const formatted = fmt(n)
+  return n < 0 ? `-৳${formatted}` : `৳${formatted}`
 }
 
 function fmtDate(iso: string) {
@@ -113,6 +186,16 @@ export default function SummaryPage() {
   const [modalRow,  setModalRow]  = useState<SummaryRow | null>(null)
   const [modalType, setModalType] = useState<"inflow" | "outflow">("inflow")
 
+  // Cashbook (Daily / Weekly / Monthly) state
+  const [cashbookTab, setCashbookTab] = useState<"daily" | "weekly" | "monthly">("daily")
+  const [expandedDayKey, setExpandedDayKey] = useState<string | null>(null)
+  const [expandedWeekKey, setExpandedWeekKey] = useState<string | null>(null)
+  const [closeModalWeek, setCloseModalWeek] = useState<WeeklyHistoryRow | null>(null)
+  const [actualClosingInput, setActualClosingInput] = useState("")
+  const [closeNotesInput, setCloseNotesInput] = useState("")
+  const [closingWeekSubmitting, setClosingWeekSubmitting] = useState(false)
+  const [togglingLockId, setTogglingLockId] = useState<string | null>(null)
+
   const years = useMemo(() => {
     const y = today.getFullYear()
     return [y - 2, y - 1, y, y + 1]
@@ -127,11 +210,18 @@ export default function SummaryPage() {
     }
   }
 
-  const setPreset = (p: "TODAY"|"THIS_MONTH"|"LAST_7"|"LAST_30"|"ALL") => {
+  const setPreset = (p: "TODAY"|"THIS_WEEK"|"LAST_WEEK"|"THIS_MONTH"|"LAST_7"|"LAST_30"|"ALL") => {
     const t = new Date()
     if (p === "ALL") { setDateRange(undefined); return }
     if (p === "TODAY") {
       setDateRange({ from: new Date(t.getFullYear(), t.getMonth(), t.getDate()), to: new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 59, 59) })
+      return
+    }
+    if (p === "THIS_WEEK" || p === "LAST_WEEK") {
+      const diffToSat = (t.getDay() + 1) % 7
+      const sat = new Date(t.getFullYear(), t.getMonth(), t.getDate() - diffToSat - (p === "LAST_WEEK" ? 7 : 0))
+      const thuOrFri = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 5, 23, 59, 59)
+      setDateRange({ from: sat, to: thuOrFri })
       return
     }
     if (p === "THIS_MONTH") {
@@ -146,6 +236,66 @@ export default function SummaryPage() {
     if (p === "LAST_30") {
       const from = new Date(t); from.setDate(from.getDate() - 29); from.setHours(0,0,0,0)
       setDateRange({ from, to: new Date(t.getFullYear(), t.getMonth(), t.getDate(), 23, 59, 59) }); return
+    }
+  }
+
+  const openCloseWeekModal = (week: WeeklyHistoryRow) => {
+    setCloseModalWeek(week)
+    setActualClosingInput(
+      week.closeRecord?.actualClosing !== null && week.closeRecord?.actualClosing !== undefined
+        ? String(week.closeRecord.actualClosing)
+        : String(Math.round(week.closingBalance))
+    )
+    setCloseNotesInput(week.closeRecord?.notes ?? "")
+  }
+
+  const handleCloseWeekSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!closeModalWeek) return
+    setClosingWeekSubmitting(true)
+    try {
+      const res = await fetch("/api/finance/weekly-close", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          weekStartKey: closeModalWeek.weekStartKey,
+          actualClosing: actualClosingInput.trim() === "" ? null : Number(actualClosingInput),
+          notes: closeNotesInput.trim(),
+        }),
+      })
+      const json = await res.json()
+      if (!res.ok || !json.success) {
+        throw new Error(json.error ?? "Failed to close week")
+      }
+      toast.success(`Locked ${closeModalWeek.weekLabel}`)
+      setCloseModalWeek(null)
+      await fetchData()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to close week")
+    } finally {
+      setClosingWeekSubmitting(false)
+    }
+  }
+
+  const handleToggleWeekLock = async (week: WeeklyHistoryRow, action: "REOPEN" | "RELOCK") => {
+    if (!week.closeRecord) return
+    setTogglingLockId(week.closeRecord.id)
+    try {
+      const res = await fetch("/api/finance/weekly-close", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: week.closeRecord.id, action }),
+      })
+      const json = await res.json()
+      if (!res.ok || !json.success) {
+        throw new Error(json.error ?? "Failed to update lock")
+      }
+      toast.success(action === "REOPEN" ? `Re-opened ${week.weekLabel}` : `Locked ${week.weekLabel}`)
+      await fetchData()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update lock")
+    } finally {
+      setTogglingLockId(null)
     }
   }
 
@@ -570,6 +720,8 @@ export default function SummaryPage() {
             <div className="flex items-center gap-1 bg-muted/40 p-1 rounded-lg border border-border">
               <Button size="sm" variant={!isFiltered ? "secondary" : "ghost"} className="h-7 text-xs px-2" onClick={() => setPreset("ALL")}>All Time</Button>
               <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("TODAY")}>Today</Button>
+              <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("THIS_WEEK")}>This Week</Button>
+              <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("LAST_WEEK")}>Last Week</Button>
               <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("THIS_MONTH")}>This Month</Button>
               <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("LAST_7")}>7 Days</Button>
               <Button size="sm" variant="ghost" className="h-7 text-xs px-2" onClick={() => setPreset("LAST_30")}>30 Days</Button>
@@ -670,21 +822,448 @@ export default function SummaryPage() {
               </Card>
             </div>
 
-            {/* ── Monthly Balance History Ledger (Filtered for selected date range) ── */}
-            {displayMonthlyHistory.length > 0 && (
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center justify-between text-base">
-                    <div className="flex items-center gap-2">
-                      <History className="h-4 w-4 text-primary" />
-                      Monthly Balance History
-                      <span className="text-xs font-normal text-muted-foreground">
-                        — Opening balance carries forward from previous month&apos;s closing ({periodLabel})
-                      </span>
+            {/* ── Daily, Weekly (Sat–Thu), and Monthly Opening & Closing Cashbook ── */}
+            <Card>
+              <CardHeader className="pb-3 space-y-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <CalendarDays className="h-4 w-4 text-primary" />
+                      Opening &amp; Closing Cashbook
+                    </CardTitle>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Daily cashflow stays open with backdated flags; lock weeks after Thursday (Sat–Thu).
+                    </p>
+                  </div>
+
+                  <div className="inline-flex rounded-lg border bg-muted/40 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setCashbookTab("daily")}
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                        cashbookTab === "daily"
+                          ? "bg-background text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Daily ({data.dailyHistory?.length ?? 0})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCashbookTab("weekly")}
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                        cashbookTab === "weekly"
+                          ? "bg-background text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Weekly Sat–Thu ({data.weeklyHistory?.length ?? 0})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCashbookTab("monthly")}
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                        cashbookTab === "monthly"
+                          ? "bg-background text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      Monthly ({displayMonthlyHistory.length})
+                    </button>
+                  </div>
+                </div>
+
+                {data.latestLockedWeek && (
+                  <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50/70 px-3 py-1.5 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+                    <Lock className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      Locked through <strong>{data.latestLockedWeek.weekLabel}</strong> (up to{" "}
+                      {data.latestLockedWeek.weekEndKey}). Backdated entries into locked weeks are blocked.
+                    </span>
+                  </div>
+                )}
+              </CardHeader>
+
+              <CardContent className="p-0">
+                {cashbookTab === "daily" ? (
+                  !data.dailyHistory || data.dailyHistory.length === 0 ? (
+                    <div className="px-4 py-10 text-center text-sm text-muted-foreground">
+                      No daily records in this date range.
                     </div>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-t border-border bg-muted/30 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                            <th className="w-8 px-2 py-2.5"></th>
+                            <th className="text-left px-3 py-2.5">Date</th>
+                            <th className="text-right px-3 py-2.5">Opening</th>
+                            <th className="text-right px-3 py-2.5 text-emerald-600 dark:text-emerald-400">Inflow</th>
+                            <th className="text-right px-3 py-2.5 text-rose-500">Outflow</th>
+                            <th className="text-right px-3 py-2.5">Net</th>
+                            <th className="text-right px-3 py-2.5">Closing</th>
+                            <th className="text-left px-3 py-2.5">Status / Flags</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                          {data.dailyHistory.map((d) => {
+                            const isExpanded = expandedDayKey === d.dateKey
+                            return (
+                              <>
+                                <tr
+                                  key={d.dateKey}
+                                  className={`hover:bg-muted/40 transition-colors cursor-pointer ${
+                                    d.backdatedCount > 0 ? "bg-amber-50/40 dark:bg-amber-950/10" : ""
+                                  }`}
+                                  onClick={() =>
+                                    setExpandedDayKey(isExpanded ? null : d.dateKey)
+                                  }
+                                >
+                                  <td className="px-2 py-2.5 text-center text-muted-foreground">
+                                    {isExpanded ? (
+                                      <ChevronDown className="h-4 w-4 inline" />
+                                    ) : (
+                                      <ChevronRight className="h-4 w-4 inline" />
+                                    )}
+                                  </td>
+                                  <td className="px-3 py-2.5 font-medium whitespace-nowrap">
+                                    {d.dateLabel}
+                                    <span className="ml-1.5 text-[11px] text-muted-foreground">
+                                      ({d.txCount})
+                                    </span>
+                                  </td>
+                                  <td className="px-3 py-2.5 text-right text-muted-foreground tabular-nums whitespace-nowrap">
+                                    {fmtBalance(d.openingBalance)}
+                                  </td>
+                                  <td className="px-3 py-2.5 text-right text-emerald-600 dark:text-emerald-400 font-medium tabular-nums whitespace-nowrap">
+                                    +৳{fmt(d.inflow)}
+                                  </td>
+                                  <td className="px-3 py-2.5 text-right text-rose-500 font-medium tabular-nums whitespace-nowrap">
+                                    -৳{fmt(d.outflow)}
+                                  </td>
+                                  <td
+                                    className={`px-3 py-2.5 text-right font-medium tabular-nums whitespace-nowrap ${
+                                      d.netChange >= 0 ? "text-emerald-600" : "text-rose-500"
+                                    }`}
+                                  >
+                                    {fmtSigned(d.netChange)}
+                                  </td>
+                                  <td className="px-3 py-2.5 text-right font-bold tabular-nums whitespace-nowrap">
+                                    {fmtBalance(d.closingBalance)}
+                                  </td>
+                                  <td className="px-3 py-2.5 whitespace-nowrap">
+                                    <div className="flex items-center gap-1.5">
+                                      {d.isLocked ? (
+                                        <Badge variant="outline" className="text-[10px] border-slate-300 text-slate-600 dark:text-slate-300">
+                                          <Lock className="mr-1 h-2.5 w-2.5" />
+                                          Locked
+                                        </Badge>
+                                      ) : (
+                                        <Badge variant="outline" className="text-[10px] border-emerald-300 text-emerald-700 dark:text-emerald-300">
+                                          Open
+                                        </Badge>
+                                      )}
+                                      {d.backdatedCount > 0 && (
+                                        <Badge
+                                          variant="outline"
+                                          className="text-[10px] border-amber-400 bg-amber-100/70 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                                        >
+                                          <AlertTriangle className="mr-1 h-2.5 w-2.5" />
+                                          {d.backdatedCount} Backdated
+                                        </Badge>
+                                      )}
+                                    </div>
+                                  </td>
+                                </tr>
+                                {isExpanded && (
+                                  <tr key={`${d.dateKey}-details`} className="bg-muted/20">
+                                    <td colSpan={8} className="px-6 py-3 space-y-3">
+                                      <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                                        Account Breakdown — {d.dateLabel}
+                                      </div>
+                                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                        {d.accounts.map((acc) => (
+                                          <div
+                                            key={acc.accountId}
+                                            className="rounded-md border bg-background p-2.5 text-xs space-y-1"
+                                          >
+                                            <div className="font-semibold text-foreground">{acc.accountName}</div>
+                                            <div className="flex justify-between text-muted-foreground">
+                                              <span>Opening:</span>
+                                              <span className="tabular-nums">{fmtBalance(acc.openingBalance)}</span>
+                                            </div>
+                                            <div className="flex justify-between text-emerald-600">
+                                              <span>Inflow:</span>
+                                              <span className="tabular-nums">+৳{fmt(acc.inflow)}</span>
+                                            </div>
+                                            <div className="flex justify-between text-rose-500">
+                                              <span>Outflow:</span>
+                                              <span className="tabular-nums">-৳{fmt(acc.outflow)}</span>
+                                            </div>
+                                            <div className="flex justify-between border-t pt-1 font-bold text-foreground">
+                                              <span>Closing:</span>
+                                              <span className="tabular-nums">{fmtBalance(acc.closingBalance)}</span>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+
+                                      {d.backdatedTransactions.length > 0 && (
+                                        <div className="rounded-md border border-amber-300 bg-amber-50/60 p-2.5 dark:border-amber-900 dark:bg-amber-950/30">
+                                          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                                            <AlertTriangle className="h-3.5 w-3.5" />
+                                            Backdated Entries Recorded on a Later Day
+                                          </div>
+                                          <div className="space-y-1 text-xs">
+                                            {d.backdatedTransactions.map((bt) => (
+                                              <div
+                                                key={bt.id}
+                                                className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/60 pb-1 last:border-0 last:pb-0"
+                                              >
+                                                <div>
+                                                  <span className="font-medium">{bt.particular}</span>
+                                                  <span className="ml-2 text-[11px] text-muted-foreground">
+                                                    ({bt.accountName} • {bt.categoryLabel})
+                                                  </span>
+                                                </div>
+                                                <div className="flex items-center gap-3">
+                                                  <span className="text-[11px] text-amber-800 dark:text-amber-300">
+                                                    Entered on {bt.createdDateKey}
+                                                  </span>
+                                                  <span
+                                                    className={`font-semibold tabular-nums ${
+                                                      bt.type === "INFLOW" ? "text-emerald-600" : "text-rose-600"
+                                                    }`}
+                                                  >
+                                                    {bt.type === "INFLOW" ? "+" : "-"}৳{fmt(bt.amount)}
+                                                  </span>
+                                                </div>
+                                              </div>
+                                            ))}
+                                          </div>
+                                        </div>
+                                      )}
+                                    </td>
+                                  </tr>
+                                )}
+                              </>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )
+                ) : cashbookTab === "weekly" ? (
+                  !data.weeklyHistory || data.weeklyHistory.length === 0 ? (
+                    <div className="px-4 py-10 text-center text-sm text-muted-foreground">
+                      No weekly records in this date range.
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-t border-border bg-muted/30 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                            <th className="w-8 px-2 py-2.5"></th>
+                            <th className="text-left px-3 py-2.5">Business Week (Sat–Thu)</th>
+                            <th className="text-right px-3 py-2.5">Opening</th>
+                            <th className="text-right px-3 py-2.5 text-emerald-600 dark:text-emerald-400">Inflow</th>
+                            <th className="text-right px-3 py-2.5 text-rose-500">Outflow</th>
+                            <th className="text-right px-3 py-2.5">Closing</th>
+                            <th className="text-left px-3 py-2.5">Lock Status</th>
+                            <th className="text-right px-3 py-2.5">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                          {data.weeklyHistory.map((w) => {
+                            const isExpanded = expandedWeekKey === w.weekStartKey
+                            const isLocked = Boolean(w.closeRecord?.isLocked)
+                            return (
+                              <>
+                                <tr
+                                  key={w.weekStartKey}
+                                  className="hover:bg-muted/40 transition-colors cursor-pointer"
+                                  onClick={() =>
+                                    setExpandedWeekKey(isExpanded ? null : w.weekStartKey)
+                                  }
+                                >
+                                  <td className="px-2 py-3 text-center text-muted-foreground">
+                                    {isExpanded ? (
+                                      <ChevronDown className="h-4 w-4 inline" />
+                                    ) : (
+                                      <ChevronRight className="h-4 w-4 inline" />
+                                    )}
+                                  </td>
+                                  <td className="px-3 py-3 font-medium whitespace-nowrap">
+                                    <div>{w.weekLabel}</div>
+                                    <div className="text-[11px] text-muted-foreground">
+                                      {w.txCount} tx
+                                      {w.backdatedCount > 0 && (
+                                        <span className="ml-2 text-amber-700 dark:text-amber-300 font-medium">
+                                          • {w.backdatedCount} backdated
+                                        </span>
+                                      )}
+                                    </div>
+                                  </td>
+                                  <td className="px-3 py-3 text-right text-muted-foreground tabular-nums whitespace-nowrap">
+                                    {fmtBalance(w.openingBalance)}
+                                  </td>
+                                  <td className="px-3 py-3 text-right text-emerald-600 dark:text-emerald-400 font-medium tabular-nums whitespace-nowrap">
+                                    +৳{fmt(w.inflow)}
+                                  </td>
+                                  <td className="px-3 py-3 text-right text-rose-500 font-medium tabular-nums whitespace-nowrap">
+                                    -৳{fmt(w.outflow)}
+                                  </td>
+                                  <td className="px-3 py-3 text-right font-bold tabular-nums whitespace-nowrap">
+                                    {fmtBalance(w.closingBalance)}
+                                  </td>
+                                  <td className="px-3 py-3 whitespace-nowrap">
+                                    {isLocked ? (
+                                      <div className="space-y-0.5">
+                                        <Badge className="bg-slate-800 text-white text-[10px]">
+                                          <Lock className="mr-1 h-2.5 w-2.5" />
+                                          Locked
+                                        </Badge>
+                                        {w.closeRecord?.variance !== null &&
+                                          w.closeRecord?.variance !== undefined && (
+                                            <div className="text-[11px] text-muted-foreground">
+                                              Diff: {fmtSigned(w.closeRecord.variance)}
+                                            </div>
+                                          )}
+                                      </div>
+                                    ) : w.closeRecord ? (
+                                      <Badge variant="outline" className="text-[10px] border-amber-400 text-amber-700">
+                                        Re-opened
+                                      </Badge>
+                                    ) : (
+                                      <Badge variant="outline" className="text-[10px] border-emerald-300 text-emerald-700 dark:text-emerald-300">
+                                        Open
+                                      </Badge>
+                                    )}
+                                  </td>
+                                  <td
+                                    className="px-3 py-3 text-right whitespace-nowrap"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    {!isLocked ? (
+                                      <div className="inline-flex items-center gap-1.5">
+                                        <Button
+                                          size="sm"
+                                          variant="default"
+                                          className="h-7 text-xs"
+                                          onClick={() => openCloseWeekModal(w)}
+                                        >
+                                          <Lock className="mr-1 h-3 w-3" />
+                                          Close &amp; Lock
+                                        </Button>
+                                        {w.closeRecord && data.isAdmin && (
+                                          <Button
+                                            size="sm"
+                                            variant="outline"
+                                            className="h-7 text-xs"
+                                            disabled={togglingLockId === w.closeRecord.id}
+                                            onClick={() => handleToggleWeekLock(w, "RELOCK")}
+                                          >
+                                            Re-lock
+                                          </Button>
+                                        )}
+                                      </div>
+                                    ) : (
+                                      data.isAdmin &&
+                                      w.closeRecord && (
+                                        <Button
+                                          size="sm"
+                                          variant="outline"
+                                          className="h-7 text-xs border-amber-300 text-amber-700 hover:bg-amber-50"
+                                          disabled={togglingLockId === w.closeRecord.id}
+                                          onClick={() => handleToggleWeekLock(w, "REOPEN")}
+                                        >
+                                          <Unlock className="mr-1 h-3 w-3" />
+                                          Re-open
+                                        </Button>
+                                      )
+                                    )}
+                                  </td>
+                                </tr>
+                                {isExpanded && (
+                                  <tr key={`${w.weekStartKey}-details`} className="bg-muted/20">
+                                    <td colSpan={8} className="px-6 py-3 space-y-3">
+                                      {w.closeRecord && (
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-background px-3 py-2 text-xs">
+                                          <div className="flex items-center gap-2">
+                                            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                                            <span>
+                                              Closed by <strong>{w.closeRecord.closedByName}</strong> on{" "}
+                                              {fmtDate(w.closeRecord.closedAt)}
+                                            </span>
+                                          </div>
+                                          {w.closeRecord.actualClosing !== null && (
+                                            <div className="flex items-center gap-3">
+                                              <span>
+                                                Actual Counted:{" "}
+                                                <strong>{fmtBalance(w.closeRecord.actualClosing)}</strong>
+                                              </span>
+                                              <span>
+                                                Variance:{" "}
+                                                <strong
+                                                  className={
+                                                    (w.closeRecord.variance ?? 0) === 0
+                                                      ? "text-emerald-600"
+                                                      : "text-amber-600"
+                                                  }
+                                                >
+                                                  {fmtSigned(w.closeRecord.variance ?? 0)}
+                                                </strong>
+                                              </span>
+                                            </div>
+                                          )}
+                                          {w.closeRecord.notes && (
+                                            <div className="w-full text-muted-foreground">
+                                              Note: {w.closeRecord.notes}
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+                                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                        {w.accounts.map((acc) => (
+                                          <div
+                                            key={acc.accountId}
+                                            className="rounded-md border bg-background p-2.5 text-xs space-y-1"
+                                          >
+                                            <div className="font-semibold text-foreground">{acc.accountName}</div>
+                                            <div className="flex justify-between text-muted-foreground">
+                                              <span>Opening:</span>
+                                              <span className="tabular-nums">{fmtBalance(acc.openingBalance)}</span>
+                                            </div>
+                                            <div className="flex justify-between text-emerald-600">
+                                              <span>Inflow:</span>
+                                              <span className="tabular-nums">+৳{fmt(acc.inflow)}</span>
+                                            </div>
+                                            <div className="flex justify-between text-rose-500">
+                                              <span>Outflow:</span>
+                                              <span className="tabular-nums">-৳{fmt(acc.outflow)}</span>
+                                            </div>
+                                            <div className="flex justify-between border-t pt-1 font-bold text-foreground">
+                                              <span>Closing:</span>
+                                              <span className="tabular-nums">{fmtBalance(acc.closingBalance)}</span>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                )}
+                              </>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )
+                ) : displayMonthlyHistory.length === 0 ? (
+                  <div className="px-4 py-10 text-center text-sm text-muted-foreground">
+                    No monthly records in this date range.
+                  </div>
+                ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
@@ -733,9 +1312,9 @@ export default function SummaryPage() {
                       </tbody>
                     </table>
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                )}
+              </CardContent>
+            </Card>
 
             {/* ── Account Situation Table ── */}
             {data.accountSummary.length > 0 && (
@@ -1151,6 +1730,110 @@ export default function SummaryPage() {
                   </tfoot>
                 </table>
               </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ── Close & Lock Business Week Dialog ── */}
+      <Dialog open={!!closeModalWeek} onOpenChange={(o) => !o && setCloseModalWeek(null)}>
+        <DialogContent className="max-w-lg">
+          {closeModalWeek && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2">
+                  <Lock className="h-4 w-4 text-primary" />
+                  Close &amp; Lock Week — {closeModalWeek.weekLabel}
+                </DialogTitle>
+                <DialogDescription>
+                  Once locked, no new, edited, or deleted backdated entries will be allowed on or before{" "}
+                  <strong>{closeModalWeek.weekEndKey}</strong> (Admin can re-open if ever needed).
+                </DialogDescription>
+              </DialogHeader>
+
+              <form onSubmit={handleCloseWeekSubmit} className="space-y-4">
+                <div className="grid grid-cols-2 gap-2 rounded-md border bg-muted/30 p-3 text-xs">
+                  <div>
+                    <span className="text-muted-foreground">Opening Balance:</span>
+                    <div className="font-semibold tabular-nums">{fmtBalance(closeModalWeek.openingBalance)}</div>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">System Closing:</span>
+                    <div className="font-bold text-primary tabular-nums">{fmtBalance(closeModalWeek.closingBalance)}</div>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Weekly Inflow:</span>
+                    <div className="font-semibold text-emerald-600 tabular-nums">+৳{fmt(closeModalWeek.inflow)}</div>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Weekly Outflow:</span>
+                    <div className="font-semibold text-rose-500 tabular-nums">-৳{fmt(closeModalWeek.outflow)}</div>
+                  </div>
+                </div>
+
+                {closeModalWeek.backdatedCount > 0 && (
+                  <div className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
+                    <span>
+                      This week contains <strong>{closeModalWeek.backdatedCount}</strong> backdated transaction(s).
+                      Verify before locking.
+                    </span>
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="actual-closing">Actual Counted Closing Balance (BDT, Optional)</Label>
+                  <Input
+                    id="actual-closing"
+                    type="number"
+                    step="any"
+                    value={actualClosingInput}
+                    onChange={(e) => setActualClosingInput(e.target.value)}
+                    placeholder="Enter total physical + bank balance"
+                  />
+                  {actualClosingInput.trim() !== "" && !Number.isNaN(Number(actualClosingInput)) && (
+                    <p className="text-xs">
+                      Difference vs System:{" "}
+                      <strong
+                        className={
+                          Number(actualClosingInput) - closeModalWeek.closingBalance === 0
+                            ? "text-emerald-600"
+                            : "text-amber-600"
+                        }
+                      >
+                        {fmtSigned(Number(actualClosingInput) - closeModalWeek.closingBalance)}
+                      </strong>
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="close-notes">Verification Notes (Optional)</Label>
+                  <Textarea
+                    id="close-notes"
+                    rows={2}
+                    value={closeNotesInput}
+                    onChange={(e) => setCloseNotesInput(e.target.value)}
+                    placeholder="e.g., Cash & Bank statements matched on Thursday evening"
+                  />
+                </div>
+
+                <DialogFooter>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setCloseModalWeek(null)}
+                    disabled={closingWeekSubmitting}
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={closingWeekSubmitting}>
+                    {closingWeekSubmitting && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}
+                    <Lock className="mr-1.5 h-3.5 w-3.5" />
+                    Confirm Close &amp; Lock
+                  </Button>
+                </DialogFooter>
+              </form>
             </>
           )}
         </DialogContent>

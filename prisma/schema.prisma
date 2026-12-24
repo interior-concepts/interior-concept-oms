@@ -221,6 +221,7 @@ model User {
   interAccountTransfersRecorded  InterAccountTransfer[]     @relation("InterAccountTransferRecorder")
   virtualDebitCards              VirtualDebitCard[]         @relation("VirtualDebitCardOwner")
   virtualDebitCardTxRecorded     VirtualDebitCardTransaction[] @relation("VirtualDebitCardTxRecorder")
+  closedFinanceWeeks             FinanceWeeklyClose[]       @relation("FinanceWeeklyCloser")
 }
 
 model DeviceToken {
@@ -851,6 +852,7 @@ model Transaction {
   collectedById    String?
   financeAccountId String?
   imageUrl         String?
+  createdAt        DateTime?       @default(now())
   collectedBy      User?           @relation("TransactionCollector", fields: [collectedById], references: [id])
   financeAccount   FinanceAccount? @relation(fields: [financeAccountId], references: [id])
   lead             Lead?           @relation(fields: [leadId], references: [id])
@@ -2122,4 +2124,30 @@ model VirtualDebitCardTransaction {
   @@index([type])
   @@index([date])
   @@index([leadId])
+}
+
+model FinanceWeeklyClose {
+  id               String   @id @default(cuid())
+  weekStart        DateTime @unique
+  weekEnd          DateTime
+  weekLabel        String
+  openingBalance   Float
+  totalInflow      Float
+  totalOutflow     Float
+  closingBalance   Float
+  actualClosing    Float?
+  variance         Float?
+  accountSnapshots Json?
+  notes            String?
+  isLocked         Boolean  @default(true)
+  closedById       String
+  closedBy         User     @relation("FinanceWeeklyCloser", fields: [closedById], references: [id])
+  closedAt         DateTime @default(now())
+  reopenedById     String?
+  reopenedAt       DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([weekEnd])
+  @@index([isLocked])
 }
