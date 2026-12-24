@@ -107,7 +107,7 @@ export async function PATCH(
         nextType === 'GIVEN' ? 'STAFF_ADVANCE' : 'ADVANCE_RETURN'
       const particular = buildFinanceParticular(
         nextType,
-        existing.staffMember?.name || existing.user?.fullName || 'Unknown staff',
+        existing.user?.fullName || existing.staffMember?.name || 'Unknown user',
         nextPurpose,
       )
 

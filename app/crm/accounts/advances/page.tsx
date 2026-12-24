@@ -55,6 +55,7 @@ type AdvanceUser = {
 type AdvanceAccountRow = {
   id: string
   userId: string
+  isLegacyStaff?: boolean
   totalGiven: number
   totalReturned: number
   balance: number
@@ -74,6 +75,7 @@ type AdvanceTransactionRow = {
   id: string
   advanceAccountId: string
   userId: string
+  isLegacyStaff?: boolean
   type: AdvanceTxType
   amount: number
   date: string
@@ -155,14 +157,13 @@ export default function AdvancesPage() {
   const [editingTx, setEditingTx] = useState<AdvanceTransactionRow | null>(null)
   const [formType, setFormType] = useState<AdvanceTxType>('GIVEN')
   const [formUserId, setFormUserId] = useState('')
+  const [formIsLegacyStaff, setFormIsLegacyStaff] = useState(false)
   const [formAmount, setFormAmount] = useState('')
   const [formDate, setFormDate] = useState(toInputDate())
   const [formFinanceAccountId, setFormFinanceAccountId] = useState('')
   const [formPurpose, setFormPurpose] = useState('')
   const [formNote, setFormNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [newStaffName, setNewStaffName] = useState('')
-  const [addingStaff, setAddingStaff] = useState(false)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const fetchAdvances = useCallback(async () => {
@@ -214,9 +215,29 @@ export default function AdvancesPage() {
     return map
   }, [accounts])
 
+  const filterUserOptions = useMemo(() => {
+    const map = new Map<string, { id: string; fullName: string; isLegacy?: boolean }>()
+    for (const u of users) {
+      map.set(u.id, { id: u.id, fullName: u.fullName })
+    }
+    for (const acc of accounts) {
+      if (acc.userId && !map.has(acc.userId)) {
+        map.set(acc.userId, {
+          id: acc.userId,
+          fullName: acc.user.fullName,
+          isLegacy: acc.isLegacyStaff,
+        })
+      }
+    }
+    return Array.from(map.values()).sort((a, b) =>
+      a.fullName.localeCompare(b.fullName),
+    )
+  }, [users, accounts])
+
   const filteredAccounts = useMemo(() => {
     const q = search.trim().toLowerCase()
     return accounts.filter((acc) => {
+      if (filterUserId !== 'ALL' && acc.userId !== filterUserId) return false
       if (onlyDue && acc.balance <= 0) return false
       if (!q) return true
       return (
@@ -225,16 +246,26 @@ export default function AdvancesPage() {
         acc.user.phone.toLowerCase().includes(q)
       )
     })
-  }, [accounts, onlyDue, search])
+  }, [accounts, filterUserId, onlyDue, search])
 
   const selectedUserCurrentBalance = formUserId
     ? accountBalanceByUser.get(formUserId) ?? 0
     : 0
 
-  const openCreateModal = (type: AdvanceTxType, userId?: string) => {
+  const openCreateModal = (
+    type: AdvanceTxType,
+    userId?: string,
+    isLegacyStaff = false,
+  ) => {
     setEditingTx(null)
     setFormType(type)
-    setFormUserId(userId || '')
+    if (type === 'GIVEN' && isLegacyStaff) {
+      setFormUserId('')
+      setFormIsLegacyStaff(false)
+    } else {
+      setFormUserId(userId || '')
+      setFormIsLegacyStaff(Boolean(isLegacyStaff))
+    }
     setFormAmount('')
     setFormDate(toInputDate())
     setFormFinanceAccountId(financeAccounts[0]?.id || '')
@@ -247,6 +278,7 @@ export default function AdvancesPage() {
     setEditingTx(tx)
     setFormType(tx.type)
     setFormUserId(tx.userId)
+    setFormIsLegacyStaff(Boolean(tx.isLegacyStaff))
     setFormAmount(String(tx.amount))
     setFormDate(toInputDate(tx.date))
     setFormFinanceAccountId(tx.financeAccountId || financeAccounts[0]?.id || '')
@@ -258,7 +290,7 @@ export default function AdvancesPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!formUserId) {
-      toast.error('Please select a staff member')
+      toast.error('Please select a user')
       return
     }
     const amt = Number(formAmount)
@@ -286,7 +318,9 @@ export default function AdvancesPage() {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          staffMemberId: formUserId,
+          ...(formIsLegacyStaff && formType === 'RETURNED'
+            ? { staffMemberId: formUserId }
+            : { userId: formUserId }),
           type: formType,
           amount: amt,
           date: formDate,
@@ -313,32 +347,6 @@ export default function AdvancesPage() {
       toast.error(err instanceof Error ? err.message : 'Error saving advance')
     } finally {
       setSubmitting(false)
-    }
-  }
-
-  const handleAddStaff = async () => {
-    const name = newStaffName.trim()
-    if (!name) {
-      toast.error('Enter a staff member name')
-      return
-    }
-    setAddingStaff(true)
-    try {
-      const res = await fetch('/api/finance/advances/staff', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
-      })
-      const json = await res.json()
-      if (!res.ok || !json.success) throw new Error(json.error || 'Could not save staff name')
-      setNewStaffName('')
-      await fetchAdvances()
-      setFormUserId(json.data.id)
-      toast.success(json.data.created ? 'Staff name saved' : 'Staff member already exists')
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : 'Could not save staff name')
-    } finally {
-      setAddingStaff(false)
     }
   }
 
@@ -463,7 +471,7 @@ export default function AdvancesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Staff with Due Balance
+              Users with Due Balance
             </CardTitle>
             <Users className="h-4 w-4 text-primary" />
           </CardHeader>
@@ -508,7 +516,7 @@ export default function AdvancesPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="relative w-full sm:w-64">
+              <div className="relative w-full sm:w-56">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   value={search}
@@ -518,34 +526,48 @@ export default function AdvancesPage() {
                 />
               </div>
 
+              <div className="w-full sm:w-48">
+                <Select value={filterUserId} onValueChange={setFilterUserId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="All Users" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ALL">All Users</SelectItem>
+                    {filterUserOptions.map((u) => (
+                      <SelectItem key={u.id} value={u.id}>
+                        {u.fullName}
+                        {u.isLegacy ? ' (Old)' : ''}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               {activeTab === 'balances' && (
-                <Button
-                  variant={onlyDue ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setOnlyDue((v) => !v)}
-                >
-                  {onlyDue ? 'Showing Due Only' : 'Only Due Balance'}
-                </Button>
+                <>
+                  <Button
+                    variant={onlyDue ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setOnlyDue((v) => !v)}
+                  >
+                    {onlyDue ? 'Showing Due Only' : 'Only Due Balance'}
+                  </Button>
+                  {filterUserId !== 'ALL' && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setFilterUserId('ALL')}
+                    >
+                      Clear User
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           </div>
 
           {activeTab === 'history' && (
-            <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-5">
-              <Select value={filterUserId} onValueChange={setFilterUserId}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Staff" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="ALL">All Staff</SelectItem>
-                  {users.map((u) => (
-                    <SelectItem key={u.id} value={u.id}>
-                      {u.fullName}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
+            <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-4">
               <Select value={filterType} onValueChange={setFilterType}>
                 <SelectTrigger>
                   <SelectValue placeholder="All Types" />
@@ -597,7 +619,7 @@ export default function AdvancesPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-left text-xs uppercase text-muted-foreground">
-                      <th className="px-3 py-2.5 font-medium">Staff Member</th>
+                      <th className="px-3 py-2.5 font-medium">User</th>
                       <th className="px-3 py-2.5 text-right font-medium">Total Given</th>
                       <th className="px-3 py-2.5 text-right font-medium">Total Returned</th>
                       <th className="px-3 py-2.5 text-right font-medium">Current Due</th>
@@ -609,7 +631,14 @@ export default function AdvancesPage() {
                     {filteredAccounts.map((acc) => (
                       <tr key={acc.id} className="hover:bg-muted/30">
                         <td className="px-3 py-3">
-                          <div className="font-medium">{acc.user.fullName}</div>
+                          <div className="flex items-center gap-1.5 font-medium">
+                            <span>{acc.user.fullName}</span>
+                            {acc.isLegacyStaff && (
+                              <Badge variant="outline" className="text-[10px] font-normal text-muted-foreground">
+                                Old Record
+                              </Badge>
+                            )}
+                          </div>
                           <div className="text-xs text-muted-foreground">
                             {acc.user.phone || acc.user.email}
                             {acc.user.userDepartments && acc.user.userDepartments.length > 0 && (
@@ -648,19 +677,23 @@ export default function AdvancesPage() {
                         </td>
                         <td className="px-3 py-3 text-right">
                           <div className="inline-flex items-center gap-1.5">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => openCreateModal('GIVEN', acc.userId)}
-                            >
-                              <Plus className="mr-1 h-3.5 w-3.5" />
-                              Give
-                            </Button>
+                            {!acc.isLegacyStaff && (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => openCreateModal('GIVEN', acc.userId)}
+                              >
+                                <Plus className="mr-1 h-3.5 w-3.5" />
+                                Give
+                              </Button>
+                            )}
                             <Button
                               size="sm"
                               variant="outline"
                               disabled={acc.balance <= 0}
-                              onClick={() => openCreateModal('RETURNED', acc.userId)}
+                              onClick={() =>
+                                openCreateModal('RETURNED', acc.userId, acc.isLegacyStaff)
+                              }
                               className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 disabled:opacity-40 dark:border-emerald-800 dark:text-emerald-300"
                             >
                               <ArrowDownLeft className="mr-1 h-3.5 w-3.5" />
@@ -808,7 +841,7 @@ export default function AdvancesPage() {
               {editingTx
                 ? `Edit Advance Entry (${editingTx.voucherNo || ''})`
                 : formType === 'GIVEN'
-                  ? 'Give Advance to Staff'
+                  ? 'Give Advance to User'
                   : 'Record Advance Return'}
             </DialogTitle>
             <DialogDescription>
@@ -824,7 +857,13 @@ export default function AdvancesPage() {
                 <Button
                   type="button"
                   variant={formType === 'GIVEN' ? 'default' : 'outline'}
-                  onClick={() => setFormType('GIVEN')}
+                  onClick={() => {
+                    setFormType('GIVEN')
+                    if (formIsLegacyStaff) {
+                      setFormIsLegacyStaff(false)
+                      setFormUserId('')
+                    }
+                  }}
                 >
                   <ArrowUpRight className="mr-1.5 h-4 w-4" />
                   Give Advance
@@ -841,51 +880,41 @@ export default function AdvancesPage() {
             )}
 
             <div className="space-y-1.5">
-              <Label>Staff Member</Label>
-              <div className="flex gap-2">
+              <Label>
+                User <span className="text-rose-500">*</span>
+              </Label>
+              {formIsLegacyStaff || editingTx?.isLegacyStaff ? (
                 <Input
-                  value={newStaffName}
-                  onChange={(e) => setNewStaffName(e.target.value)}
-                  placeholder="Add a staff name"
-                  aria-label="New staff member name"
-                  disabled={Boolean(editingTx) || addingStaff}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault()
-                      void handleAddStaff()
-                    }
-                  }}
+                  value={
+                    editingTx?.user.fullName ||
+                    filterUserOptions.find((u) => u.id === formUserId)?.fullName ||
+                    'Old Record'
+                  }
+                  disabled
+                  readOnly
                 />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => void handleAddStaff()}
-                  disabled={Boolean(editingTx) || addingStaff || !newStaffName.trim()}
+              ) : (
+                <Select
+                  value={formUserId}
+                  onValueChange={setFormUserId}
+                  disabled={Boolean(editingTx)}
                 >
-                  {addingStaff ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-                  <span className="ml-1">Save Name</span>
-                </Button>
-              </div>
-              <Select
-                value={formUserId}
-                onValueChange={setFormUserId}
-                disabled={Boolean(editingTx)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a saved staff name" />
-                </SelectTrigger>
-                <SelectContent>
-                  {users.map((u) => {
-                    const due = accountBalanceByUser.get(u.id) ?? 0
-                    return (
-                      <SelectItem key={u.id} value={u.id}>
-                        {u.fullName}
-                        {due > 0 ? ` (Due: ${formatCurrency(due)})` : ''}
-                      </SelectItem>
-                    )
-                  })}
-                </SelectContent>
-              </Select>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a user (required)" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {users.map((u) => {
+                      const due = accountBalanceByUser.get(u.id) ?? 0
+                      return (
+                        <SelectItem key={u.id} value={u.id}>
+                          {u.fullName}
+                          {due > 0 ? ` (Due: ${formatCurrency(due)})` : ''}
+                        </SelectItem>
+                      )
+                    })}
+                  </SelectContent>
+                </Select>
+              )}
               {formUserId && (
                 <p className="text-xs text-muted-foreground">
                   Current due balance:{' '}
