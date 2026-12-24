@@ -347,6 +347,7 @@ export default function FinanceDashboard() {
   const [filterType, setFilterType] = useState<string>("all")
   const [filterCategories, setFilterCategories] = useState<string[]>([])
   const [filterAccountId, setFilterAccountId] = useState<string>("all")
+  const [filterUser, setFilterUser] = useState<string>("all")
   const [searchTerm, setSearchTerm] = useState("")
 
   // Image Upload States
@@ -567,6 +568,7 @@ export default function FinanceDashboard() {
     void loadAccounts()
     void loadCategories()
     void loadFinanceLeads()
+    void loadConvUsers()
 
     // Hydrate column preferences from localStorage first, then sync from DB
     const validSet = new Set<string>(JOURNAL_COLUMNS.map((c) => c.key))
@@ -1081,6 +1083,14 @@ export default function FinanceDashboard() {
   const isCardExpenseTx = (tx: any): boolean =>
     tx?.virtualDebitCardTx?.type === "EXPENSE"
 
+  const getTxUserId = (tx: any): string | null =>
+    tx?.virtualDebitCardTx?.card?.user?.id ||
+    tx?.advanceTransaction?.user?.id ||
+    tx?.conveyanceRequest?.requester?.id ||
+    tx?.collectedBy?.id ||
+    tx?.recordedBy?.id ||
+    null
+
   const getTxUserName = (tx: any): string =>
     tx?.virtualDebitCardTx?.card?.user?.fullName ||
     tx?.advanceTransaction?.user?.fullName ||
@@ -1091,6 +1101,26 @@ export default function FinanceDashboard() {
     tx?.recordedBy?.fullName ||
     "—"
 
+  const filterUserOptions = React.useMemo(() => {
+    const map = new Map<string, string>()
+    for (const u of convUsers) {
+      if (u?.id && u?.fullName) map.set(`id:${u.id}`, u.fullName)
+    }
+    for (const tx of transactions) {
+      const uid = getTxUserId(tx)
+      const uname = getTxUserName(tx)
+      if (uid && uname && uname !== "—") {
+        if (!map.has(`id:${uid}`)) map.set(`id:${uid}`, uname)
+      } else if (uname && uname !== "—") {
+        const nameKey = `name:${uname.toLowerCase()}`
+        if (!map.has(nameKey)) map.set(nameKey, uname)
+      }
+    }
+    return Array.from(map.entries())
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  }, [convUsers, transactions])
+
   const getTxAccountLabel = (tx: any): string => {
     if (tx?.financeAccount?.name) return tx.financeAccount.name
     if (tx?.virtualDebitCardTx?.card) {
@@ -1099,8 +1129,23 @@ export default function FinanceDashboard() {
     return "Unknown"
   }
 
-  // Client-side search filter only (type/date filters go to the API)
+  // Client-side search & user filter
   const filteredTransactions = transactions.filter((tx) => {
+    if (filterUser !== "all") {
+      if (filterUser.startsWith("id:")) {
+        const targetId = filterUser.slice(3)
+        const txUid = getTxUserId(tx)
+        const selectedLabel = filterUserOptions.find((o) => o.value === filterUser)?.label
+        if (txUid !== targetId && (!selectedLabel || getTxUserName(tx) !== selectedLabel)) {
+          return false
+        }
+      } else if (filterUser.startsWith("name:")) {
+        const targetName = filterUser.slice(5)
+        if (getTxUserName(tx).toLowerCase() !== targetName) {
+          return false
+        }
+      }
+    }
     if (!searchTerm) return true
     const q = searchTerm.toLowerCase().trim()
     const vNum = (tx.voucherNo || "").toLowerCase()
@@ -2802,10 +2847,26 @@ export default function FinanceDashboard() {
                   </SelectContent>
                 </Select>
 
+                {/* User filter */}
+                <Select value={filterUser} onValueChange={setFilterUser}>
+                  <SelectTrigger className="h-7 lg:h-8 w-[calc(50%-0.25rem)] sm:w-36 2xl:w-44 text-[11px] lg:text-xs">
+                    <SelectValue placeholder="All Users" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Users</SelectItem>
+                    {filterUserOptions.map((u) => (
+                      <SelectItem key={u.value} value={u.value}>
+                        {u.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
                 {(filterType !== "all" ||
                   filterLeadId !== "all" ||
                   filterCategories.length > 0 ||
                   filterAccountId !== "all" ||
+                  filterUser !== "all" ||
                   searchTerm !== "") && (
                   <Button
                     type="button"
@@ -2817,6 +2878,7 @@ export default function FinanceDashboard() {
                       setFilterLeadId("all")
                       setFilterCategories([])
                       setFilterAccountId("all")
+                      setFilterUser("all")
                       setSearchTerm("")
                       void loadJournalData(datePreset, customStart, customEnd, {
                         type: "all",
