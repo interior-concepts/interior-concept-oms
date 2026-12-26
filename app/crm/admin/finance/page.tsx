@@ -1088,7 +1088,6 @@ export default function FinanceDashboard() {
     tx?.advanceTransaction?.user?.id ||
     tx?.conveyanceRequest?.requester?.id ||
     tx?.collectedBy?.id ||
-    tx?.recordedBy?.id ||
     null
 
   const getTxUserName = (tx: any): string =>
@@ -1098,7 +1097,6 @@ export default function FinanceDashboard() {
     tx?.conveyanceRequest?.requester?.fullName ||
     tx?.collectedBy?.fullName ||
     getVendorNameForTx(tx) ||
-    tx?.recordedBy?.fullName ||
     "—"
 
   const filterUserOptions = React.useMemo(() => {
