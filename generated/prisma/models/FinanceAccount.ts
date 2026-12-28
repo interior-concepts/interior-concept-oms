@@ -187,6 +187,8 @@ export type FinanceAccountWhereInput = {
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   transfersFrom?: Prisma.InterAccountTransferListRelationFilter
   transfersTo?: Prisma.InterAccountTransferListRelationFilter
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionListRelationFilter
+  conveyanceRequests?: Prisma.ConveyanceRequestListRelationFilter
 }
 
 export type FinanceAccountOrderByWithRelationInput = {
@@ -200,6 +202,8 @@ export type FinanceAccountOrderByWithRelationInput = {
   advanceTransactions?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
   transfersFrom?: Prisma.InterAccountTransferOrderByRelationAggregateInput
   transfersTo?: Prisma.InterAccountTransferOrderByRelationAggregateInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionOrderByRelationAggregateInput
+  conveyanceRequests?: Prisma.ConveyanceRequestOrderByRelationAggregateInput
 }
 
 export type FinanceAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -216,6 +220,8 @@ export type FinanceAccountWhereUniqueInput = Prisma.AtLeast<{
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   transfersFrom?: Prisma.InterAccountTransferListRelationFilter
   transfersTo?: Prisma.InterAccountTransferListRelationFilter
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionListRelationFilter
+  conveyanceRequests?: Prisma.ConveyanceRequestListRelationFilter
 }, "id" | "name">
 
 export type FinanceAccountOrderByWithAggregationInput = {
@@ -251,6 +257,8 @@ export type FinanceAccountCreateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateInput = {
@@ -264,6 +272,8 @@ export type FinanceAccountUncheckedCreateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUpdateInput = {
@@ -277,6 +287,8 @@ export type FinanceAccountUpdateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateInput = {
@@ -290,6 +302,8 @@ export type FinanceAccountUncheckedUpdateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateManyInput = {
@@ -366,6 +380,22 @@ export type FinanceAccountUpdateOneWithoutTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutTransactionsInput, Prisma.FinanceAccountUpdateWithoutTransactionsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutTransactionsInput>
 }
 
+export type FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedCreateWithoutConveyanceRequestsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutConveyanceRequestsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedCreateWithoutConveyanceRequestsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutConveyanceRequestsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutConveyanceRequestsInput
+  disconnect?: Prisma.FinanceAccountWhereInput | boolean
+  delete?: Prisma.FinanceAccountWhereInput | boolean
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutConveyanceRequestsInput, Prisma.FinanceAccountUpdateWithoutConveyanceRequestsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutConveyanceRequestsInput>
+}
+
 export type FinanceAccountCreateNestedOneWithoutProcurementWalletTransactionsInput = {
   create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutProcurementWalletTransactionsInput, Prisma.FinanceAccountUncheckedCreateWithoutProcurementWalletTransactionsInput>
   connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutProcurementWalletTransactionsInput
@@ -426,6 +456,22 @@ export type FinanceAccountUpdateOneRequiredWithoutTransfersToNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutTransfersToInput, Prisma.FinanceAccountUpdateWithoutTransfersToInput>, Prisma.FinanceAccountUncheckedUpdateWithoutTransfersToInput>
 }
 
+export type FinanceAccountCreateNestedOneWithoutVirtualDebitCardTxsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutVirtualDebitCardTxsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountUpdateOneWithoutVirtualDebitCardTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutVirtualDebitCardTxsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutVirtualDebitCardTxsInput
+  disconnect?: Prisma.FinanceAccountWhereInput | boolean
+  delete?: Prisma.FinanceAccountWhereInput | boolean
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUpdateWithoutVirtualDebitCardTxsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+}
+
 export type FinanceAccountCreateWithoutTransactionsInput = {
   id?: string
   name: string
@@ -436,6 +482,8 @@ export type FinanceAccountCreateWithoutTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutTransactionsInput = {
@@ -448,6 +496,8 @@ export type FinanceAccountUncheckedCreateWithoutTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutTransactionsInput = {
@@ -476,6 +526,8 @@ export type FinanceAccountUpdateWithoutTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutTransactionsInput = {
@@ -488,6 +540,80 @@ export type FinanceAccountUncheckedUpdateWithoutTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountCreateWithoutConveyanceRequestsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
+  transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
+  transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutConveyanceRequestsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
+  transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutConveyanceRequestsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedCreateWithoutConveyanceRequestsInput>
+}
+
+export type FinanceAccountUpsertWithoutConveyanceRequestsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedUpdateWithoutConveyanceRequestsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedCreateWithoutConveyanceRequestsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutConveyanceRequestsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutConveyanceRequestsInput, Prisma.FinanceAccountUncheckedUpdateWithoutConveyanceRequestsInput>
+}
+
+export type FinanceAccountUpdateWithoutConveyanceRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
+  transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
+  transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutConveyanceRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
+  transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateWithoutProcurementWalletTransactionsInput = {
@@ -500,6 +626,8 @@ export type FinanceAccountCreateWithoutProcurementWalletTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutProcurementWalletTransactionsInput = {
@@ -512,6 +640,8 @@ export type FinanceAccountUncheckedCreateWithoutProcurementWalletTransactionsInp
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutProcurementWalletTransactionsInput = {
@@ -540,6 +670,8 @@ export type FinanceAccountUpdateWithoutProcurementWalletTransactionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInput = {
@@ -552,6 +684,8 @@ export type FinanceAccountUncheckedUpdateWithoutProcurementWalletTransactionsInp
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateWithoutAdvanceTransactionsInput = {
@@ -564,6 +698,8 @@ export type FinanceAccountCreateWithoutAdvanceTransactionsInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput = {
@@ -576,6 +712,8 @@ export type FinanceAccountUncheckedCreateWithoutAdvanceTransactionsInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
   transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutAdvanceTransactionsInput = {
@@ -604,6 +742,8 @@ export type FinanceAccountUpdateWithoutAdvanceTransactionsInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput = {
@@ -616,6 +756,8 @@ export type FinanceAccountUncheckedUpdateWithoutAdvanceTransactionsInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountCreateWithoutTransfersFromInput = {
@@ -628,6 +770,8 @@ export type FinanceAccountCreateWithoutTransfersFromInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutTransfersFromInput = {
@@ -640,6 +784,8 @@ export type FinanceAccountUncheckedCreateWithoutTransfersFromInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutTransfersFromInput = {
@@ -657,6 +803,8 @@ export type FinanceAccountCreateWithoutTransfersToInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountUncheckedCreateWithoutTransfersToInput = {
@@ -669,6 +817,8 @@ export type FinanceAccountUncheckedCreateWithoutTransfersToInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
 }
 
 export type FinanceAccountCreateOrConnectWithoutTransfersToInput = {
@@ -697,6 +847,8 @@ export type FinanceAccountUpdateWithoutTransfersFromInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutTransfersFromInput = {
@@ -709,6 +861,8 @@ export type FinanceAccountUncheckedUpdateWithoutTransfersFromInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUpsertWithoutTransfersToInput = {
@@ -732,6 +886,8 @@ export type FinanceAccountUpdateWithoutTransfersToInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
 }
 
 export type FinanceAccountUncheckedUpdateWithoutTransfersToInput = {
@@ -744,6 +900,80 @@ export type FinanceAccountUncheckedUpdateWithoutTransfersToInput = {
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
   transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountCreateWithoutVirtualDebitCardTxsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutFinanceAccountInput
+  transfersFrom?: Prisma.InterAccountTransferCreateNestedManyWithoutFromAccountInput
+  transfersTo?: Prisma.InterAccountTransferCreateNestedManyWithoutToAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutVirtualDebitCardTxsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutFinanceAccountInput
+  transfersFrom?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutFromAccountInput
+  transfersTo?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutToAccountInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutVirtualDebitCardTxsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedCreateWithoutVirtualDebitCardTxsInput>
+}
+
+export type FinanceAccountUpsertWithoutVirtualDebitCardTxsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutVirtualDebitCardTxsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutVirtualDebitCardTxsInput, Prisma.FinanceAccountUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+}
+
+export type FinanceAccountUpdateWithoutVirtualDebitCardTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutFinanceAccountNestedInput
+  transfersFrom?: Prisma.InterAccountTransferUpdateManyWithoutFromAccountNestedInput
+  transfersTo?: Prisma.InterAccountTransferUpdateManyWithoutToAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutVirtualDebitCardTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutFinanceAccountNestedInput
+  transfersFrom?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutFromAccountNestedInput
+  transfersTo?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutToAccountNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput
 }
 
 
@@ -757,6 +987,8 @@ export type FinanceAccountCountOutputType = {
   advanceTransactions: number
   transfersFrom: number
   transfersTo: number
+  virtualDebitCardTxs: number
+  conveyanceRequests: number
 }
 
 export type FinanceAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -765,6 +997,8 @@ export type FinanceAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Ex
   advanceTransactions?: boolean | FinanceAccountCountOutputTypeCountAdvanceTransactionsArgs
   transfersFrom?: boolean | FinanceAccountCountOutputTypeCountTransfersFromArgs
   transfersTo?: boolean | FinanceAccountCountOutputTypeCountTransfersToArgs
+  virtualDebitCardTxs?: boolean | FinanceAccountCountOutputTypeCountVirtualDebitCardTxsArgs
+  conveyanceRequests?: boolean | FinanceAccountCountOutputTypeCountConveyanceRequestsArgs
 }
 
 /**
@@ -812,6 +1046,20 @@ export type FinanceAccountCountOutputTypeCountTransfersToArgs<ExtArgs extends ru
   where?: Prisma.InterAccountTransferWhereInput
 }
 
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountVirtualDebitCardTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountConveyanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConveyanceRequestWhereInput
+}
+
 
 export type FinanceAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -824,6 +1072,8 @@ export type FinanceAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   advanceTransactions?: boolean | Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>
   transfersFrom?: boolean | Prisma.FinanceAccount$transfersFromArgs<ExtArgs>
   transfersTo?: boolean | Prisma.FinanceAccount$transfersToArgs<ExtArgs>
+  virtualDebitCardTxs?: boolean | Prisma.FinanceAccount$virtualDebitCardTxsArgs<ExtArgs>
+  conveyanceRequests?: boolean | Prisma.FinanceAccount$conveyanceRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["financeAccount"]>
 
@@ -858,6 +1108,8 @@ export type FinanceAccountInclude<ExtArgs extends runtime.Types.Extensions.Inter
   advanceTransactions?: boolean | Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>
   transfersFrom?: boolean | Prisma.FinanceAccount$transfersFromArgs<ExtArgs>
   transfersTo?: boolean | Prisma.FinanceAccount$transfersToArgs<ExtArgs>
+  virtualDebitCardTxs?: boolean | Prisma.FinanceAccount$virtualDebitCardTxsArgs<ExtArgs>
+  conveyanceRequests?: boolean | Prisma.FinanceAccount$conveyanceRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FinanceAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -871,6 +1123,8 @@ export type $FinanceAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
     advanceTransactions: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
     transfersFrom: Prisma.$InterAccountTransferPayload<ExtArgs>[]
     transfersTo: Prisma.$InterAccountTransferPayload<ExtArgs>[]
+    virtualDebitCardTxs: Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>[]
+    conveyanceRequests: Prisma.$ConveyanceRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1277,6 +1531,8 @@ export interface Prisma__FinanceAccountClient<T, Null = never, ExtArgs extends r
   advanceTransactions<T extends Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$advanceTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transfersFrom<T extends Prisma.FinanceAccount$transfersFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$transfersFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterAccountTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transfersTo<T extends Prisma.FinanceAccount$transfersToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$transfersToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterAccountTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virtualDebitCardTxs<T extends Prisma.FinanceAccount$virtualDebitCardTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$virtualDebitCardTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conveyanceRequests<T extends Prisma.FinanceAccount$conveyanceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$conveyanceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConveyanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1816,6 +2072,54 @@ export type FinanceAccount$transfersToArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.InterAccountTransferScalarFieldEnum | Prisma.InterAccountTransferScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.virtualDebitCardTxs
+ */
+export type FinanceAccount$virtualDebitCardTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VirtualDebitCardTransaction
+   */
+  select?: Prisma.VirtualDebitCardTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VirtualDebitCardTransaction
+   */
+  omit?: Prisma.VirtualDebitCardTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VirtualDebitCardTransactionInclude<ExtArgs> | null
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
+  orderBy?: Prisma.VirtualDebitCardTransactionOrderByWithRelationInput | Prisma.VirtualDebitCardTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.VirtualDebitCardTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VirtualDebitCardTransactionScalarFieldEnum | Prisma.VirtualDebitCardTransactionScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.conveyanceRequests
+ */
+export type FinanceAccount$conveyanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConveyanceRequest
+   */
+  select?: Prisma.ConveyanceRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConveyanceRequest
+   */
+  omit?: Prisma.ConveyanceRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConveyanceRequestInclude<ExtArgs> | null
+  where?: Prisma.ConveyanceRequestWhereInput
+  orderBy?: Prisma.ConveyanceRequestOrderByWithRelationInput | Prisma.ConveyanceRequestOrderByWithRelationInput[]
+  cursor?: Prisma.ConveyanceRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConveyanceRequestScalarFieldEnum | Prisma.ConveyanceRequestScalarFieldEnum[]
 }
 
 /**

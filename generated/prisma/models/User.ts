@@ -64,6 +64,7 @@ export type UserCountAggregateOutputType = {
   isActive: number
   approvedById: number
   approvedAt: number
+  financeJournalColumns: number
   _all: number
 }
 
@@ -108,6 +109,7 @@ export type UserCountAggregateInputType = {
   isActive?: true
   approvedById?: true
   approvedAt?: true
+  financeJournalColumns?: true
   _all?: true
 }
 
@@ -195,6 +197,7 @@ export type UserGroupByOutputType = {
   isActive: boolean
   approvedById: string | null
   approvedAt: Date | null
+  financeJournalColumns: string[]
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -230,6 +233,7 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  financeJournalColumns?: Prisma.StringNullableListFilter<"User">
   activities?: Prisma.ActivityLogListRelationFilter
   agreementValueLogs?: Prisma.AgreementValueLogListRelationFilter
   cadWorkSubmissions?: Prisma.CadWorkSubmissionListRelationFilter
@@ -278,6 +282,7 @@ export type UserWhereInput = {
   stockMovements?: Prisma.StockMovementListRelationFilter
   stockReceived?: Prisma.StockMovementListRelationFilter
   materialRequisitionsCreated?: Prisma.MaterialRequisitionListRelationFilter
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionListRelationFilter
   conveyanceRequests?: Prisma.ConveyanceRequestListRelationFilter
   conveyanceReviewed?: Prisma.ConveyanceRequestListRelationFilter
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentListRelationFilter
@@ -290,6 +295,9 @@ export type UserWhereInput = {
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionListRelationFilter
   interAccountTransfersRecorded?: Prisma.InterAccountTransferListRelationFilter
+  virtualDebitCards?: Prisma.VirtualDebitCardListRelationFilter
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionListRelationFilter
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -304,6 +312,7 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  financeJournalColumns?: Prisma.SortOrder
   activities?: Prisma.ActivityLogOrderByRelationAggregateInput
   agreementValueLogs?: Prisma.AgreementValueLogOrderByRelationAggregateInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionOrderByRelationAggregateInput
@@ -352,6 +361,7 @@ export type UserOrderByWithRelationInput = {
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   stockReceived?: Prisma.StockMovementOrderByRelationAggregateInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionOrderByRelationAggregateInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionOrderByRelationAggregateInput
   conveyanceRequests?: Prisma.ConveyanceRequestOrderByRelationAggregateInput
   conveyanceReviewed?: Prisma.ConveyanceRequestOrderByRelationAggregateInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentOrderByRelationAggregateInput
@@ -364,6 +374,9 @@ export type UserOrderByWithRelationInput = {
   advanceTransactions?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionOrderByRelationAggregateInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferOrderByRelationAggregateInput
+  virtualDebitCards?: Prisma.VirtualDebitCardOrderByRelationAggregateInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionOrderByRelationAggregateInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -381,6 +394,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  financeJournalColumns?: Prisma.StringNullableListFilter<"User">
   activities?: Prisma.ActivityLogListRelationFilter
   agreementValueLogs?: Prisma.AgreementValueLogListRelationFilter
   cadWorkSubmissions?: Prisma.CadWorkSubmissionListRelationFilter
@@ -429,6 +443,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   stockMovements?: Prisma.StockMovementListRelationFilter
   stockReceived?: Prisma.StockMovementListRelationFilter
   materialRequisitionsCreated?: Prisma.MaterialRequisitionListRelationFilter
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionListRelationFilter
   conveyanceRequests?: Prisma.ConveyanceRequestListRelationFilter
   conveyanceReviewed?: Prisma.ConveyanceRequestListRelationFilter
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentListRelationFilter
@@ -441,6 +456,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   advanceTransactions?: Prisma.AdvanceTransactionListRelationFilter
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionListRelationFilter
   interAccountTransfersRecorded?: Prisma.InterAccountTransferListRelationFilter
+  virtualDebitCards?: Prisma.VirtualDebitCardListRelationFilter
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionListRelationFilter
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseListRelationFilter
 }, "id" | "email" | "clerkUserId">
 
 export type UserOrderByWithAggregationInput = {
@@ -455,6 +473,7 @@ export type UserOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  financeJournalColumns?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -475,6 +494,7 @@ export type UserScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   approvedById?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  financeJournalColumns?: Prisma.StringNullableListFilter<"User">
 }
 
 export type UserCreateInput = {
@@ -488,6 +508,7 @@ export type UserCreateInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -536,6 +557,7 @@ export type UserCreateInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -548,6 +570,9 @@ export type UserCreateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -562,6 +587,7 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -609,6 +635,7 @@ export type UserUncheckedCreateInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -621,6 +648,9 @@ export type UserUncheckedCreateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUpdateInput = {
@@ -634,6 +664,7 @@ export type UserUpdateInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -682,6 +713,7 @@ export type UserUpdateInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -694,6 +726,9 @@ export type UserUpdateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -708,6 +743,7 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -755,6 +791,7 @@ export type UserUncheckedUpdateInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -767,6 +804,9 @@ export type UserUncheckedUpdateInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -781,6 +821,7 @@ export type UserCreateManyInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
 }
 
 export type UserUpdateManyMutationInput = {
@@ -794,6 +835,7 @@ export type UserUpdateManyMutationInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -808,6 +850,7 @@ export type UserUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -818,6 +861,14 @@ export type UserNullableScalarRelationFilter = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserListRelationFilter = {
@@ -842,6 +893,7 @@ export type UserCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  financeJournalColumns?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -974,6 +1026,10 @@ export type UserUpdateOneRequiredWithoutNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotesInput, Prisma.UserUpdateWithoutNotesInput>, Prisma.UserUncheckedUpdateWithoutNotesInput>
 }
 
+export type UserCreatefinanceJournalColumnsInput = {
+  set: string[]
+}
+
 export type UserCreateNestedOneWithoutApprovedUsersInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedUsersInput, Prisma.UserUncheckedCreateWithoutApprovedUsersInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedUsersInput
@@ -992,6 +1048,11 @@ export type UserUncheckedCreateNestedManyWithoutApprovedByInput = {
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedByInput | Prisma.UserCreateOrConnectWithoutApprovedByInput[]
   createMany?: Prisma.UserCreateManyApprovedByInputEnvelope
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdatefinanceJournalColumnsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type UserUpdateOneWithoutApprovedUsersNestedInput = {
@@ -1776,6 +1837,62 @@ export type UserUpdateOneRequiredWithoutInterAccountTransfersRecordedNestedInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInterAccountTransfersRecordedInput, Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput>, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
 }
 
+export type UserCreateNestedOneWithoutVirtualDebitCardsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVirtualDebitCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVirtualDebitCardsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVirtualDebitCardsInput
+  upsert?: Prisma.UserUpsertWithoutVirtualDebitCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVirtualDebitCardsInput, Prisma.UserUpdateWithoutVirtualDebitCardsInput>, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardsInput>
+}
+
+export type UserCreateNestedOneWithoutVirtualDebitCardTxRecordedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardTxRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVirtualDebitCardTxRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVirtualDebitCardTxRecordedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardTxRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVirtualDebitCardTxRecordedInput
+  upsert?: Prisma.UserUpsertWithoutVirtualDebitCardTxRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUpdateWithoutVirtualDebitCardTxRecordedInput>, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardTxRecordedInput>
+}
+
+export type UserCreateNestedOneWithoutClosedFinanceWeeksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedCreateWithoutClosedFinanceWeeksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClosedFinanceWeeksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutClosedFinanceWeeksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedCreateWithoutClosedFinanceWeeksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClosedFinanceWeeksInput
+  upsert?: Prisma.UserUpsertWithoutClosedFinanceWeeksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClosedFinanceWeeksInput, Prisma.UserUpdateWithoutClosedFinanceWeeksInput>, Prisma.UserUncheckedUpdateWithoutClosedFinanceWeeksInput>
+}
+
+export type UserCreateNestedOneWithoutSimpleRequisitionsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedCreateWithoutSimpleRequisitionsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSimpleRequisitionsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSimpleRequisitionsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedCreateWithoutSimpleRequisitionsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSimpleRequisitionsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutSimpleRequisitionsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSimpleRequisitionsCreatedInput, Prisma.UserUpdateWithoutSimpleRequisitionsCreatedInput>, Prisma.UserUncheckedUpdateWithoutSimpleRequisitionsCreatedInput>
+}
+
 export type UserCreateWithoutLeadsInput = {
   id?: string
   fullName: string
@@ -1787,6 +1904,7 @@ export type UserCreateWithoutLeadsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -1834,6 +1952,7 @@ export type UserCreateWithoutLeadsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -1846,6 +1965,9 @@ export type UserCreateWithoutLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadsInput = {
@@ -1860,6 +1982,7 @@ export type UserUncheckedCreateWithoutLeadsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -1906,6 +2029,7 @@ export type UserUncheckedCreateWithoutLeadsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -1918,6 +2042,9 @@ export type UserUncheckedCreateWithoutLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadsInput = {
@@ -1936,6 +2063,7 @@ export type UserCreateWithoutPrimaryOwnedLeadsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -1983,6 +2111,7 @@ export type UserCreateWithoutPrimaryOwnedLeadsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -1995,6 +2124,9 @@ export type UserCreateWithoutPrimaryOwnedLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
@@ -2009,6 +2141,7 @@ export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2055,6 +2188,7 @@ export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2067,6 +2201,9 @@ export type UserUncheckedCreateWithoutPrimaryOwnedLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPrimaryOwnedLeadsInput = {
@@ -2096,6 +2233,7 @@ export type UserUpdateWithoutLeadsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -2143,6 +2281,7 @@ export type UserUpdateWithoutLeadsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -2155,6 +2294,9 @@ export type UserUpdateWithoutLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadsInput = {
@@ -2169,6 +2311,7 @@ export type UserUncheckedUpdateWithoutLeadsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2215,6 +2358,7 @@ export type UserUncheckedUpdateWithoutLeadsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2227,6 +2371,9 @@ export type UserUncheckedUpdateWithoutLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutPrimaryOwnedLeadsInput = {
@@ -2251,6 +2398,7 @@ export type UserUpdateWithoutPrimaryOwnedLeadsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -2298,6 +2446,7 @@ export type UserUpdateWithoutPrimaryOwnedLeadsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -2310,6 +2459,9 @@ export type UserUpdateWithoutPrimaryOwnedLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
@@ -2324,6 +2476,7 @@ export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2370,6 +2523,7 @@ export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2382,6 +2536,9 @@ export type UserUncheckedUpdateWithoutPrimaryOwnedLeadsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutLeadAssignmentsInput = {
@@ -2395,6 +2552,7 @@ export type UserCreateWithoutLeadAssignmentsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -2442,6 +2600,7 @@ export type UserCreateWithoutLeadAssignmentsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -2454,6 +2613,9 @@ export type UserCreateWithoutLeadAssignmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
@@ -2468,6 +2630,7 @@ export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2514,6 +2677,7 @@ export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2526,6 +2690,9 @@ export type UserUncheckedCreateWithoutLeadAssignmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignmentsInput = {
@@ -2555,6 +2722,7 @@ export type UserUpdateWithoutLeadAssignmentsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -2602,6 +2770,7 @@ export type UserUpdateWithoutLeadAssignmentsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -2614,6 +2783,9 @@ export type UserUpdateWithoutLeadAssignmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
@@ -2628,6 +2800,7 @@ export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2674,6 +2847,7 @@ export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2686,6 +2860,9 @@ export type UserUncheckedUpdateWithoutLeadAssignmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutStatusChangesInput = {
@@ -2699,6 +2876,7 @@ export type UserCreateWithoutStatusChangesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -2746,6 +2924,7 @@ export type UserCreateWithoutStatusChangesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -2758,6 +2937,9 @@ export type UserCreateWithoutStatusChangesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutStatusChangesInput = {
@@ -2772,6 +2954,7 @@ export type UserUncheckedCreateWithoutStatusChangesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -2818,6 +3001,7 @@ export type UserUncheckedCreateWithoutStatusChangesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2830,6 +3014,9 @@ export type UserUncheckedCreateWithoutStatusChangesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutStatusChangesInput = {
@@ -2859,6 +3046,7 @@ export type UserUpdateWithoutStatusChangesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -2906,6 +3094,7 @@ export type UserUpdateWithoutStatusChangesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -2918,6 +3107,9 @@ export type UserUpdateWithoutStatusChangesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStatusChangesInput = {
@@ -2932,6 +3124,7 @@ export type UserUncheckedUpdateWithoutStatusChangesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -2978,6 +3171,7 @@ export type UserUncheckedUpdateWithoutStatusChangesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2990,6 +3184,9 @@ export type UserUncheckedUpdateWithoutStatusChangesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutActivitiesInput = {
@@ -3003,6 +3200,7 @@ export type UserCreateWithoutActivitiesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
   deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
@@ -3050,6 +3248,7 @@ export type UserCreateWithoutActivitiesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -3062,6 +3261,9 @@ export type UserCreateWithoutActivitiesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutActivitiesInput = {
@@ -3076,6 +3278,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
   deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
@@ -3122,6 +3325,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3134,6 +3338,9 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutActivitiesInput = {
@@ -3163,6 +3370,7 @@ export type UserUpdateWithoutActivitiesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
@@ -3210,6 +3418,7 @@ export type UserUpdateWithoutActivitiesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -3222,6 +3431,9 @@ export type UserUpdateWithoutActivitiesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivitiesInput = {
@@ -3236,6 +3448,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -3282,6 +3495,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3294,6 +3508,9 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutFollowUpsInput = {
@@ -3307,6 +3524,7 @@ export type UserCreateWithoutFollowUpsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -3354,6 +3572,7 @@ export type UserCreateWithoutFollowUpsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -3366,6 +3585,9 @@ export type UserCreateWithoutFollowUpsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutFollowUpsInput = {
@@ -3380,6 +3602,7 @@ export type UserUncheckedCreateWithoutFollowUpsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -3426,6 +3649,7 @@ export type UserUncheckedCreateWithoutFollowUpsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3438,6 +3662,9 @@ export type UserUncheckedCreateWithoutFollowUpsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutFollowUpsInput = {
@@ -3467,6 +3694,7 @@ export type UserUpdateWithoutFollowUpsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -3514,6 +3742,7 @@ export type UserUpdateWithoutFollowUpsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -3526,6 +3755,9 @@ export type UserUpdateWithoutFollowUpsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFollowUpsInput = {
@@ -3540,6 +3772,7 @@ export type UserUncheckedUpdateWithoutFollowUpsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -3586,6 +3819,7 @@ export type UserUncheckedUpdateWithoutFollowUpsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3598,6 +3832,9 @@ export type UserUncheckedUpdateWithoutFollowUpsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutNotesInput = {
@@ -3611,6 +3848,7 @@ export type UserCreateWithoutNotesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -3658,6 +3896,7 @@ export type UserCreateWithoutNotesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -3670,6 +3909,9 @@ export type UserCreateWithoutNotesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutNotesInput = {
@@ -3684,6 +3926,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -3730,6 +3973,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3742,6 +3986,9 @@ export type UserUncheckedCreateWithoutNotesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutNotesInput = {
@@ -3771,6 +4018,7 @@ export type UserUpdateWithoutNotesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -3818,6 +4066,7 @@ export type UserUpdateWithoutNotesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -3830,6 +4079,9 @@ export type UserUpdateWithoutNotesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotesInput = {
@@ -3844,6 +4096,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -3890,6 +4143,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3902,6 +4156,9 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutApprovedUsersInput = {
@@ -3915,6 +4172,7 @@ export type UserCreateWithoutApprovedUsersInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -3962,6 +4220,7 @@ export type UserCreateWithoutApprovedUsersInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -3974,6 +4233,9 @@ export type UserCreateWithoutApprovedUsersInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedUsersInput = {
@@ -3988,6 +4250,7 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -4034,6 +4297,7 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4046,6 +4310,9 @@ export type UserUncheckedCreateWithoutApprovedUsersInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedUsersInput = {
@@ -4064,6 +4331,7 @@ export type UserCreateWithoutApprovedByInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -4111,6 +4379,7 @@ export type UserCreateWithoutApprovedByInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -4123,6 +4392,9 @@ export type UserCreateWithoutApprovedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedByInput = {
@@ -4136,6 +4408,7 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -4183,6 +4456,7 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4195,6 +4469,9 @@ export type UserUncheckedCreateWithoutApprovedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedByInput = {
@@ -4229,6 +4506,7 @@ export type UserUpdateWithoutApprovedUsersInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -4276,6 +4554,7 @@ export type UserUpdateWithoutApprovedUsersInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -4288,6 +4567,9 @@ export type UserUpdateWithoutApprovedUsersInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedUsersInput = {
@@ -4302,6 +4584,7 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -4348,6 +4631,7 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4360,6 +4644,9 @@ export type UserUncheckedUpdateWithoutApprovedUsersInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutApprovedByInput = {
@@ -4393,6 +4680,7 @@ export type UserScalarWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   approvedById?: Prisma.StringNullableFilter<"User"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  financeJournalColumns?: Prisma.StringNullableListFilter<"User">
 }
 
 export type UserCreateWithoutDeviceTokensInput = {
@@ -4406,6 +4694,7 @@ export type UserCreateWithoutDeviceTokensInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -4453,6 +4742,7 @@ export type UserCreateWithoutDeviceTokensInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -4465,6 +4755,9 @@ export type UserCreateWithoutDeviceTokensInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDeviceTokensInput = {
@@ -4479,6 +4772,7 @@ export type UserUncheckedCreateWithoutDeviceTokensInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -4525,6 +4819,7 @@ export type UserUncheckedCreateWithoutDeviceTokensInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4537,6 +4832,9 @@ export type UserUncheckedCreateWithoutDeviceTokensInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDeviceTokensInput = {
@@ -4566,6 +4864,7 @@ export type UserUpdateWithoutDeviceTokensInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -4613,6 +4912,7 @@ export type UserUpdateWithoutDeviceTokensInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -4625,6 +4925,9 @@ export type UserUpdateWithoutDeviceTokensInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeviceTokensInput = {
@@ -4639,6 +4942,7 @@ export type UserUncheckedUpdateWithoutDeviceTokensInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -4685,6 +4989,7 @@ export type UserUncheckedUpdateWithoutDeviceTokensInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4697,6 +5002,9 @@ export type UserUncheckedUpdateWithoutDeviceTokensInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutAgreementValueLogsInput = {
@@ -4710,6 +5018,7 @@ export type UserCreateWithoutAgreementValueLogsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
   deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
@@ -4757,6 +5066,7 @@ export type UserCreateWithoutAgreementValueLogsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -4769,6 +5079,9 @@ export type UserCreateWithoutAgreementValueLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
@@ -4783,6 +5096,7 @@ export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
   deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
@@ -4829,6 +5143,7 @@ export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4841,6 +5156,9 @@ export type UserUncheckedCreateWithoutAgreementValueLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutAgreementValueLogsInput = {
@@ -4870,6 +5188,7 @@ export type UserUpdateWithoutAgreementValueLogsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
@@ -4917,6 +5236,7 @@ export type UserUpdateWithoutAgreementValueLogsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -4929,6 +5249,9 @@ export type UserUpdateWithoutAgreementValueLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
@@ -4943,6 +5266,7 @@ export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -4989,6 +5313,7 @@ export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5001,6 +5326,9 @@ export type UserUncheckedUpdateWithoutAgreementValueLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutPhaseTasksAssignedInput = {
@@ -5014,6 +5342,7 @@ export type UserCreateWithoutPhaseTasksAssignedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -5061,6 +5390,7 @@ export type UserCreateWithoutPhaseTasksAssignedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -5073,6 +5403,9 @@ export type UserCreateWithoutPhaseTasksAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
@@ -5087,6 +5420,7 @@ export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -5133,6 +5467,7 @@ export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5145,6 +5480,9 @@ export type UserUncheckedCreateWithoutPhaseTasksAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseTasksAssignedInput = {
@@ -5163,6 +5501,7 @@ export type UserCreateWithoutPhaseTasksCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -5210,6 +5549,7 @@ export type UserCreateWithoutPhaseTasksCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -5222,6 +5562,9 @@ export type UserCreateWithoutPhaseTasksCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
@@ -5236,6 +5579,7 @@ export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -5282,6 +5626,7 @@ export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5294,6 +5639,9 @@ export type UserUncheckedCreateWithoutPhaseTasksCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseTasksCreatedInput = {
@@ -5323,6 +5671,7 @@ export type UserUpdateWithoutPhaseTasksAssignedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -5370,6 +5719,7 @@ export type UserUpdateWithoutPhaseTasksAssignedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -5382,6 +5732,9 @@ export type UserUpdateWithoutPhaseTasksAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
@@ -5396,6 +5749,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -5442,6 +5796,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5454,6 +5809,9 @@ export type UserUncheckedUpdateWithoutPhaseTasksAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutPhaseTasksCreatedInput = {
@@ -5478,6 +5836,7 @@ export type UserUpdateWithoutPhaseTasksCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -5525,6 +5884,7 @@ export type UserUpdateWithoutPhaseTasksCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -5537,6 +5897,9 @@ export type UserUpdateWithoutPhaseTasksCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
@@ -5551,6 +5914,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -5597,6 +5961,7 @@ export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5609,6 +5974,9 @@ export type UserUncheckedUpdateWithoutPhaseTasksCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutJrArchitectRequestsInput = {
@@ -5622,6 +5990,7 @@ export type UserCreateWithoutJrArchitectRequestsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -5669,6 +6038,7 @@ export type UserCreateWithoutJrArchitectRequestsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -5681,6 +6051,9 @@ export type UserCreateWithoutJrArchitectRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
@@ -5695,6 +6068,7 @@ export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -5741,6 +6115,7 @@ export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5753,6 +6128,9 @@ export type UserUncheckedCreateWithoutJrArchitectRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectRequestsInput = {
@@ -5771,6 +6149,7 @@ export type UserCreateWithoutJrArchitectReviewedRequestsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -5818,6 +6197,7 @@ export type UserCreateWithoutJrArchitectReviewedRequestsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -5830,6 +6210,9 @@ export type UserCreateWithoutJrArchitectReviewedRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
@@ -5844,6 +6227,7 @@ export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -5890,6 +6274,7 @@ export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5902,6 +6287,9 @@ export type UserUncheckedCreateWithoutJrArchitectReviewedRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectReviewedRequestsInput = {
@@ -5931,6 +6319,7 @@ export type UserUpdateWithoutJrArchitectRequestsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -5978,6 +6367,7 @@ export type UserUpdateWithoutJrArchitectRequestsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -5990,6 +6380,9 @@ export type UserUpdateWithoutJrArchitectRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
@@ -6004,6 +6397,7 @@ export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -6050,6 +6444,7 @@ export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6062,6 +6457,9 @@ export type UserUncheckedUpdateWithoutJrArchitectRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutJrArchitectReviewedRequestsInput = {
@@ -6086,6 +6484,7 @@ export type UserUpdateWithoutJrArchitectReviewedRequestsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -6133,6 +6532,7 @@ export type UserUpdateWithoutJrArchitectReviewedRequestsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -6145,6 +6545,9 @@ export type UserUpdateWithoutJrArchitectReviewedRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
@@ -6159,6 +6562,7 @@ export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -6205,6 +6609,7 @@ export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6217,6 +6622,9 @@ export type UserUncheckedUpdateWithoutJrArchitectReviewedRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutPhaseReviewsInput = {
@@ -6230,6 +6638,7 @@ export type UserCreateWithoutPhaseReviewsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -6277,6 +6686,7 @@ export type UserCreateWithoutPhaseReviewsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -6289,6 +6699,9 @@ export type UserCreateWithoutPhaseReviewsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPhaseReviewsInput = {
@@ -6303,6 +6716,7 @@ export type UserUncheckedCreateWithoutPhaseReviewsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -6349,6 +6763,7 @@ export type UserUncheckedCreateWithoutPhaseReviewsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6361,6 +6776,9 @@ export type UserUncheckedCreateWithoutPhaseReviewsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPhaseReviewsInput = {
@@ -6390,6 +6808,7 @@ export type UserUpdateWithoutPhaseReviewsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -6437,6 +6856,7 @@ export type UserUpdateWithoutPhaseReviewsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -6449,6 +6869,9 @@ export type UserUpdateWithoutPhaseReviewsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
@@ -6463,6 +6886,7 @@ export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -6509,6 +6933,7 @@ export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6521,6 +6946,9 @@ export type UserUncheckedUpdateWithoutPhaseReviewsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutMeetingEventsCreatedInput = {
@@ -6534,6 +6962,7 @@ export type UserCreateWithoutMeetingEventsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -6581,6 +7010,7 @@ export type UserCreateWithoutMeetingEventsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -6593,6 +7023,9 @@ export type UserCreateWithoutMeetingEventsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
@@ -6607,6 +7040,7 @@ export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -6653,6 +7087,7 @@ export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6665,6 +7100,9 @@ export type UserUncheckedCreateWithoutMeetingEventsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutMeetingEventsCreatedInput = {
@@ -6694,6 +7132,7 @@ export type UserUpdateWithoutMeetingEventsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -6741,6 +7180,7 @@ export type UserUpdateWithoutMeetingEventsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -6753,6 +7193,9 @@ export type UserUpdateWithoutMeetingEventsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
@@ -6767,6 +7210,7 @@ export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -6813,6 +7257,7 @@ export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6825,6 +7270,9 @@ export type UserUncheckedUpdateWithoutMeetingEventsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutCadWorkSubmissionsInput = {
@@ -6838,6 +7286,7 @@ export type UserCreateWithoutCadWorkSubmissionsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
@@ -6885,6 +7334,7 @@ export type UserCreateWithoutCadWorkSubmissionsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -6897,6 +7347,9 @@ export type UserCreateWithoutCadWorkSubmissionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
@@ -6911,6 +7364,7 @@ export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
@@ -6957,6 +7411,7 @@ export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6969,6 +7424,9 @@ export type UserUncheckedCreateWithoutCadWorkSubmissionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutCadWorkSubmissionsInput = {
@@ -6998,6 +7456,7 @@ export type UserUpdateWithoutCadWorkSubmissionsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
@@ -7045,6 +7504,7 @@ export type UserUpdateWithoutCadWorkSubmissionsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -7057,6 +7517,9 @@ export type UserUpdateWithoutCadWorkSubmissionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
@@ -7071,6 +7534,7 @@ export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -7117,6 +7581,7 @@ export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7129,6 +7594,9 @@ export type UserUncheckedUpdateWithoutCadWorkSubmissionsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutQuotationDraftsCreatedInput = {
@@ -7142,6 +7610,7 @@ export type UserCreateWithoutQuotationDraftsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -7189,6 +7658,7 @@ export type UserCreateWithoutQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -7201,6 +7671,9 @@ export type UserCreateWithoutQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
@@ -7215,6 +7688,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -7261,6 +7735,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7273,6 +7748,9 @@ export type UserUncheckedCreateWithoutQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDraftsCreatedInput = {
@@ -7291,6 +7769,7 @@ export type UserCreateWithoutQuotationDraftsUpdatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -7338,6 +7817,7 @@ export type UserCreateWithoutQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -7350,6 +7830,9 @@ export type UserCreateWithoutQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
@@ -7364,6 +7847,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -7410,6 +7894,7 @@ export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7422,6 +7907,9 @@ export type UserUncheckedCreateWithoutQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDraftsUpdatedInput = {
@@ -7451,6 +7939,7 @@ export type UserUpdateWithoutQuotationDraftsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -7498,6 +7987,7 @@ export type UserUpdateWithoutQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -7510,6 +8000,9 @@ export type UserUpdateWithoutQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
@@ -7524,6 +8017,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -7570,6 +8064,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7582,6 +8077,9 @@ export type UserUncheckedUpdateWithoutQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutQuotationDraftsUpdatedInput = {
@@ -7606,6 +8104,7 @@ export type UserUpdateWithoutQuotationDraftsUpdatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -7653,6 +8152,7 @@ export type UserUpdateWithoutQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -7665,6 +8165,9 @@ export type UserUpdateWithoutQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
@@ -7679,6 +8182,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -7725,6 +8229,7 @@ export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7737,6 +8242,9 @@ export type UserUncheckedUpdateWithoutQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7750,6 +8258,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -7797,6 +8306,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -7809,6 +8319,9 @@ export type UserCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7823,6 +8336,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -7869,6 +8383,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7881,6 +8396,9 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -7899,6 +8417,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -7946,6 +8465,7 @@ export type UserCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -7958,6 +8478,9 @@ export type UserCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -7972,6 +8495,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -8018,6 +8542,7 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8030,6 +8555,9 @@ export type UserUncheckedCreateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8059,6 +8587,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -8106,6 +8635,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -8118,6 +8648,9 @@ export type UserUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
@@ -8132,6 +8665,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -8178,6 +8712,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8190,6 +8725,9 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8214,6 +8752,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -8261,6 +8800,7 @@ export type UserUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -8273,6 +8813,9 @@ export type UserUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
@@ -8287,6 +8830,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -8333,6 +8877,7 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8345,6 +8890,9 @@ export type UserUncheckedUpdateWithoutFurnitureQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8358,6 +8906,7 @@ export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -8405,6 +8954,7 @@ export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -8417,6 +8967,9 @@ export type UserCreateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8431,6 +8984,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -8477,6 +9031,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8489,6 +9044,9 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8507,6 +9065,7 @@ export type UserCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -8554,6 +9113,7 @@ export type UserCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -8566,6 +9126,9 @@ export type UserCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8580,6 +9143,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -8626,6 +9190,7 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8638,6 +9203,9 @@ export type UserUncheckedCreateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8667,6 +9235,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -8714,6 +9283,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -8726,6 +9296,9 @@ export type UserUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
@@ -8740,6 +9313,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -8786,6 +9360,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8798,6 +9373,9 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8822,6 +9400,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -8869,6 +9448,7 @@ export type UserUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -8881,6 +9461,9 @@ export type UserUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
@@ -8895,6 +9478,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -8941,6 +9525,7 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8953,6 +9538,9 @@ export type UserUncheckedUpdateWithoutElectricalQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
@@ -8966,6 +9554,7 @@ export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -9013,6 +9602,7 @@ export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -9025,6 +9615,9 @@ export type UserCreateWithoutPartialQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
@@ -9039,6 +9632,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -9085,6 +9679,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9097,6 +9692,9 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPartialQuotationDraftsCreatedInput = {
@@ -9115,6 +9713,7 @@ export type UserCreateWithoutPartialQuotationDraftsUpdatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -9162,6 +9761,7 @@ export type UserCreateWithoutPartialQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -9174,6 +9774,9 @@ export type UserCreateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9188,6 +9791,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -9234,6 +9838,7 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9246,6 +9851,9 @@ export type UserUncheckedCreateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9275,6 +9883,7 @@ export type UserUpdateWithoutPartialQuotationDraftsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -9322,6 +9931,7 @@ export type UserUpdateWithoutPartialQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -9334,6 +9944,9 @@ export type UserUpdateWithoutPartialQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
@@ -9348,6 +9961,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -9394,6 +10008,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9406,6 +10021,9 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9430,6 +10048,7 @@ export type UserUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -9477,6 +10096,7 @@ export type UserUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -9489,6 +10109,9 @@ export type UserUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
@@ -9503,6 +10126,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -9549,6 +10173,7 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9561,6 +10186,9 @@ export type UserUncheckedUpdateWithoutPartialQuotationDraftsUpdatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutVisitsAssignedInput = {
@@ -9574,6 +10202,7 @@ export type UserCreateWithoutVisitsAssignedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -9621,6 +10250,7 @@ export type UserCreateWithoutVisitsAssignedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -9633,6 +10263,9 @@ export type UserCreateWithoutVisitsAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitsAssignedInput = {
@@ -9647,6 +10280,7 @@ export type UserUncheckedCreateWithoutVisitsAssignedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -9693,6 +10327,7 @@ export type UserUncheckedCreateWithoutVisitsAssignedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9705,6 +10340,9 @@ export type UserUncheckedCreateWithoutVisitsAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitsAssignedInput = {
@@ -9723,6 +10361,7 @@ export type UserCreateWithoutVisitsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -9770,6 +10409,7 @@ export type UserCreateWithoutVisitsCreatedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -9782,6 +10422,9 @@ export type UserCreateWithoutVisitsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitsCreatedInput = {
@@ -9796,6 +10439,7 @@ export type UserUncheckedCreateWithoutVisitsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -9842,6 +10486,7 @@ export type UserUncheckedCreateWithoutVisitsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9854,6 +10499,9 @@ export type UserUncheckedCreateWithoutVisitsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitsCreatedInput = {
@@ -9883,6 +10531,7 @@ export type UserUpdateWithoutVisitsAssignedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -9930,6 +10579,7 @@ export type UserUpdateWithoutVisitsAssignedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -9942,6 +10592,9 @@ export type UserUpdateWithoutVisitsAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
@@ -9956,6 +10609,7 @@ export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -10002,6 +10656,7 @@ export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10014,6 +10669,9 @@ export type UserUncheckedUpdateWithoutVisitsAssignedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutVisitsCreatedInput = {
@@ -10038,6 +10696,7 @@ export type UserUpdateWithoutVisitsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -10085,6 +10744,7 @@ export type UserUpdateWithoutVisitsCreatedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -10097,6 +10757,9 @@ export type UserUpdateWithoutVisitsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
@@ -10111,6 +10774,7 @@ export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -10157,6 +10821,7 @@ export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10169,6 +10834,9 @@ export type UserUncheckedUpdateWithoutVisitsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutVisitUpdateRequestsInput = {
@@ -10182,6 +10850,7 @@ export type UserCreateWithoutVisitUpdateRequestsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -10229,6 +10898,7 @@ export type UserCreateWithoutVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -10241,6 +10911,9 @@ export type UserCreateWithoutVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
@@ -10255,6 +10928,7 @@ export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -10301,6 +10975,7 @@ export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10313,6 +10988,9 @@ export type UserUncheckedCreateWithoutVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitUpdateRequestsInput = {
@@ -10331,6 +11009,7 @@ export type UserCreateWithoutResolvedVisitUpdateRequestsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -10378,6 +11057,7 @@ export type UserCreateWithoutResolvedVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -10390,6 +11070,9 @@ export type UserCreateWithoutResolvedVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
@@ -10404,6 +11087,7 @@ export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -10450,6 +11134,7 @@ export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10462,6 +11147,9 @@ export type UserUncheckedCreateWithoutResolvedVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutResolvedVisitUpdateRequestsInput = {
@@ -10491,6 +11179,7 @@ export type UserUpdateWithoutVisitUpdateRequestsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -10538,6 +11227,7 @@ export type UserUpdateWithoutVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -10550,6 +11240,9 @@ export type UserUpdateWithoutVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
@@ -10564,6 +11257,7 @@ export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -10610,6 +11304,7 @@ export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10622,6 +11317,9 @@ export type UserUncheckedUpdateWithoutVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutResolvedVisitUpdateRequestsInput = {
@@ -10646,6 +11344,7 @@ export type UserUpdateWithoutResolvedVisitUpdateRequestsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -10693,6 +11392,7 @@ export type UserUpdateWithoutResolvedVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -10705,6 +11405,9 @@ export type UserUpdateWithoutResolvedVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
@@ -10719,6 +11422,7 @@ export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -10765,6 +11469,7 @@ export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10777,6 +11482,9 @@ export type UserUncheckedUpdateWithoutResolvedVisitUpdateRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSupportVisitsAssignedByInput = {
@@ -10790,6 +11498,7 @@ export type UserCreateWithoutSupportVisitsAssignedByInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -10837,6 +11546,7 @@ export type UserCreateWithoutSupportVisitsAssignedByInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -10849,6 +11559,9 @@ export type UserCreateWithoutSupportVisitsAssignedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
@@ -10863,6 +11576,7 @@ export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -10909,6 +11623,7 @@ export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10921,6 +11636,9 @@ export type UserUncheckedCreateWithoutSupportVisitsAssignedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitsAssignedByInput = {
@@ -10939,6 +11657,7 @@ export type UserCreateWithoutSupportVisitsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -10986,6 +11705,7 @@ export type UserCreateWithoutSupportVisitsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -10998,6 +11718,9 @@ export type UserCreateWithoutSupportVisitsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitsInput = {
@@ -11012,6 +11735,7 @@ export type UserUncheckedCreateWithoutSupportVisitsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -11058,6 +11782,7 @@ export type UserUncheckedCreateWithoutSupportVisitsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11070,6 +11795,9 @@ export type UserUncheckedCreateWithoutSupportVisitsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitsInput = {
@@ -11099,6 +11827,7 @@ export type UserUpdateWithoutSupportVisitsAssignedByInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -11146,6 +11875,7 @@ export type UserUpdateWithoutSupportVisitsAssignedByInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -11158,6 +11888,9 @@ export type UserUpdateWithoutSupportVisitsAssignedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
@@ -11172,6 +11905,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -11218,6 +11952,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11230,6 +11965,9 @@ export type UserUncheckedUpdateWithoutSupportVisitsAssignedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSupportVisitsInput = {
@@ -11254,6 +11992,7 @@ export type UserUpdateWithoutSupportVisitsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -11301,6 +12040,7 @@ export type UserUpdateWithoutSupportVisitsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -11313,6 +12053,9 @@ export type UserUpdateWithoutSupportVisitsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitsInput = {
@@ -11327,6 +12070,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -11373,6 +12117,7 @@ export type UserUncheckedUpdateWithoutSupportVisitsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11385,6 +12130,9 @@ export type UserUncheckedUpdateWithoutSupportVisitsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSupportVisitResultsInput = {
@@ -11398,6 +12146,7 @@ export type UserCreateWithoutSupportVisitResultsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -11445,6 +12194,7 @@ export type UserCreateWithoutSupportVisitResultsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -11457,6 +12207,9 @@ export type UserCreateWithoutSupportVisitResultsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
@@ -11471,6 +12224,7 @@ export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -11517,6 +12271,7 @@ export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11529,6 +12284,9 @@ export type UserUncheckedCreateWithoutSupportVisitResultsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSupportVisitResultsInput = {
@@ -11558,6 +12316,7 @@ export type UserUpdateWithoutSupportVisitResultsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -11605,6 +12364,7 @@ export type UserUpdateWithoutSupportVisitResultsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -11617,6 +12377,9 @@ export type UserUpdateWithoutSupportVisitResultsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
@@ -11631,6 +12394,7 @@ export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -11677,6 +12441,7 @@ export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11689,6 +12454,9 @@ export type UserUncheckedUpdateWithoutSupportVisitResultsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSignupNotificationsInput = {
@@ -11702,6 +12470,7 @@ export type UserCreateWithoutSignupNotificationsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -11749,6 +12518,7 @@ export type UserCreateWithoutSignupNotificationsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -11761,6 +12531,9 @@ export type UserCreateWithoutSignupNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSignupNotificationsInput = {
@@ -11775,6 +12548,7 @@ export type UserUncheckedCreateWithoutSignupNotificationsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -11821,6 +12595,7 @@ export type UserUncheckedCreateWithoutSignupNotificationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11833,6 +12608,9 @@ export type UserUncheckedCreateWithoutSignupNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSignupNotificationsInput = {
@@ -11851,6 +12629,7 @@ export type UserCreateWithoutNotificationsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -11898,6 +12677,7 @@ export type UserCreateWithoutNotificationsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -11910,6 +12690,9 @@ export type UserCreateWithoutNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -11924,6 +12707,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -11970,6 +12754,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11982,6 +12767,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -12011,6 +12799,7 @@ export type UserUpdateWithoutSignupNotificationsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -12058,6 +12847,7 @@ export type UserUpdateWithoutSignupNotificationsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -12070,6 +12860,9 @@ export type UserUpdateWithoutSignupNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
@@ -12084,6 +12877,7 @@ export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -12130,6 +12924,7 @@ export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12142,6 +12937,9 @@ export type UserUncheckedUpdateWithoutSignupNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutNotificationsInput = {
@@ -12166,6 +12964,7 @@ export type UserUpdateWithoutNotificationsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -12213,6 +13012,7 @@ export type UserUpdateWithoutNotificationsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -12225,6 +13025,9 @@ export type UserUpdateWithoutNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -12239,6 +13042,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -12285,6 +13089,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12297,6 +13102,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutUserRolesInput = {
@@ -12310,6 +13118,7 @@ export type UserCreateWithoutUserRolesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -12357,6 +13166,7 @@ export type UserCreateWithoutUserRolesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -12369,6 +13179,9 @@ export type UserCreateWithoutUserRolesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -12383,6 +13196,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -12429,6 +13243,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12441,6 +13256,9 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -12470,6 +13288,7 @@ export type UserUpdateWithoutUserRolesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -12517,6 +13336,7 @@ export type UserUpdateWithoutUserRolesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -12529,6 +13349,9 @@ export type UserUpdateWithoutUserRolesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -12543,6 +13366,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -12589,6 +13413,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12601,6 +13426,9 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutUserDepartmentsInput = {
@@ -12614,6 +13442,7 @@ export type UserCreateWithoutUserDepartmentsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -12661,6 +13490,7 @@ export type UserCreateWithoutUserDepartmentsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -12673,6 +13503,9 @@ export type UserCreateWithoutUserDepartmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutUserDepartmentsInput = {
@@ -12687,6 +13520,7 @@ export type UserUncheckedCreateWithoutUserDepartmentsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -12733,6 +13567,7 @@ export type UserUncheckedCreateWithoutUserDepartmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12745,6 +13580,9 @@ export type UserUncheckedCreateWithoutUserDepartmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutUserDepartmentsInput = {
@@ -12774,6 +13612,7 @@ export type UserUpdateWithoutUserDepartmentsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -12821,6 +13660,7 @@ export type UserUpdateWithoutUserDepartmentsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -12833,6 +13673,9 @@ export type UserUpdateWithoutUserDepartmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
@@ -12847,6 +13690,7 @@ export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -12893,6 +13737,7 @@ export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12905,6 +13750,9 @@ export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutTransactionsCollectedInput = {
@@ -12918,6 +13766,7 @@ export type UserCreateWithoutTransactionsCollectedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -12965,6 +13814,7 @@ export type UserCreateWithoutTransactionsCollectedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -12977,6 +13827,9 @@ export type UserCreateWithoutTransactionsCollectedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
@@ -12991,6 +13844,7 @@ export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -13037,6 +13891,7 @@ export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13049,6 +13904,9 @@ export type UserUncheckedCreateWithoutTransactionsCollectedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsCollectedInput = {
@@ -13067,6 +13925,7 @@ export type UserCreateWithoutTransactionsRecordedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -13114,6 +13973,7 @@ export type UserCreateWithoutTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -13126,6 +13986,9 @@ export type UserCreateWithoutTransactionsRecordedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
@@ -13140,6 +14003,7 @@ export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -13186,6 +14050,7 @@ export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13198,6 +14063,9 @@ export type UserUncheckedCreateWithoutTransactionsRecordedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutTransactionsRecordedInput = {
@@ -13227,6 +14095,7 @@ export type UserUpdateWithoutTransactionsCollectedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -13274,6 +14143,7 @@ export type UserUpdateWithoutTransactionsCollectedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -13286,6 +14156,9 @@ export type UserUpdateWithoutTransactionsCollectedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
@@ -13300,6 +14173,7 @@ export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -13346,6 +14220,7 @@ export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -13358,6 +14233,9 @@ export type UserUncheckedUpdateWithoutTransactionsCollectedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutTransactionsRecordedInput = {
@@ -13382,6 +14260,7 @@ export type UserUpdateWithoutTransactionsRecordedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -13429,6 +14308,7 @@ export type UserUpdateWithoutTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -13441,6 +14321,9 @@ export type UserUpdateWithoutTransactionsRecordedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
@@ -13455,6 +14338,7 @@ export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -13501,6 +14385,7 @@ export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -13513,6 +14398,9 @@ export type UserUncheckedUpdateWithoutTransactionsRecordedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutConveyanceRequestsInput = {
@@ -13526,6 +14414,7 @@ export type UserCreateWithoutConveyanceRequestsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -13574,6 +14463,7 @@ export type UserCreateWithoutConveyanceRequestsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
@@ -13585,6 +14475,9 @@ export type UserCreateWithoutConveyanceRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
@@ -13599,6 +14492,7 @@ export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -13646,6 +14540,7 @@ export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
@@ -13657,6 +14552,9 @@ export type UserUncheckedCreateWithoutConveyanceRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutConveyanceRequestsInput = {
@@ -13675,6 +14573,7 @@ export type UserCreateWithoutConveyanceReviewedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -13723,6 +14622,7 @@ export type UserCreateWithoutConveyanceReviewedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
@@ -13734,6 +14634,9 @@ export type UserCreateWithoutConveyanceReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
@@ -13748,6 +14651,7 @@ export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -13795,6 +14699,7 @@ export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
@@ -13806,6 +14711,9 @@ export type UserUncheckedCreateWithoutConveyanceReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutConveyanceReviewedInput = {
@@ -13835,6 +14743,7 @@ export type UserUpdateWithoutConveyanceRequestsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -13883,6 +14792,7 @@ export type UserUpdateWithoutConveyanceRequestsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
@@ -13894,6 +14804,9 @@ export type UserUpdateWithoutConveyanceRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
@@ -13908,6 +14821,7 @@ export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -13955,6 +14869,7 @@ export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
@@ -13966,6 +14881,9 @@ export type UserUncheckedUpdateWithoutConveyanceRequestsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutConveyanceReviewedInput = {
@@ -13990,6 +14908,7 @@ export type UserUpdateWithoutConveyanceReviewedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -14038,6 +14957,7 @@ export type UserUpdateWithoutConveyanceReviewedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
@@ -14049,6 +14969,9 @@ export type UserUpdateWithoutConveyanceReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
@@ -14063,6 +14986,7 @@ export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -14110,6 +15034,7 @@ export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
@@ -14121,6 +15046,9 @@ export type UserUncheckedUpdateWithoutConveyanceReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutJrArchitectPerformancesInput = {
@@ -14134,6 +15062,7 @@ export type UserCreateWithoutJrArchitectPerformancesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -14181,6 +15110,7 @@ export type UserCreateWithoutJrArchitectPerformancesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -14193,6 +15123,9 @@ export type UserCreateWithoutJrArchitectPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
@@ -14207,6 +15140,7 @@ export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -14253,6 +15187,7 @@ export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14265,6 +15200,9 @@ export type UserUncheckedCreateWithoutJrArchitectPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutJrArchitectPerformancesInput = {
@@ -14294,6 +15232,7 @@ export type UserUpdateWithoutJrArchitectPerformancesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -14341,6 +15280,7 @@ export type UserUpdateWithoutJrArchitectPerformancesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -14353,6 +15293,9 @@ export type UserUpdateWithoutJrArchitectPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
@@ -14367,6 +15310,7 @@ export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -14413,6 +15357,7 @@ export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14425,6 +15370,9 @@ export type UserUncheckedUpdateWithoutJrArchitectPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutQuotationPerformancesInput = {
@@ -14438,6 +15386,7 @@ export type UserCreateWithoutQuotationPerformancesInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -14485,6 +15434,7 @@ export type UserCreateWithoutQuotationPerformancesInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -14497,6 +15447,9 @@ export type UserCreateWithoutQuotationPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
@@ -14511,6 +15464,7 @@ export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -14557,6 +15511,7 @@ export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14569,6 +15524,9 @@ export type UserUncheckedCreateWithoutQuotationPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationPerformancesInput = {
@@ -14598,6 +15556,7 @@ export type UserUpdateWithoutQuotationPerformancesInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -14645,6 +15604,7 @@ export type UserUpdateWithoutQuotationPerformancesInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -14657,6 +15617,9 @@ export type UserUpdateWithoutQuotationPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
@@ -14671,6 +15634,7 @@ export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -14717,6 +15681,7 @@ export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14729,6 +15694,9 @@ export type UserUncheckedUpdateWithoutQuotationPerformancesInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
@@ -14742,6 +15710,7 @@ export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -14789,6 +15758,7 @@ export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -14801,6 +15771,9 @@ export type UserCreateWithoutVisitMonthlyAssessmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
@@ -14815,6 +15788,7 @@ export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -14861,6 +15835,7 @@ export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14873,6 +15848,9 @@ export type UserUncheckedCreateWithoutVisitMonthlyAssessmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutVisitMonthlyAssessmentsInput = {
@@ -14902,6 +15880,7 @@ export type UserUpdateWithoutVisitMonthlyAssessmentsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -14949,6 +15928,7 @@ export type UserUpdateWithoutVisitMonthlyAssessmentsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -14961,6 +15941,9 @@ export type UserUpdateWithoutVisitMonthlyAssessmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
@@ -14975,6 +15958,7 @@ export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -15021,6 +16005,7 @@ export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15033,6 +16018,9 @@ export type UserUncheckedUpdateWithoutVisitMonthlyAssessmentsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15046,6 +16034,7 @@ export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -15093,6 +16082,7 @@ export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -15105,6 +16095,9 @@ export type UserCreateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15119,6 +16112,7 @@ export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -15165,6 +16159,7 @@ export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15177,6 +16172,9 @@ export type UserUncheckedCreateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15206,6 +16204,7 @@ export type UserUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -15253,6 +16252,7 @@ export type UserUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -15265,6 +16265,9 @@ export type UserUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
@@ -15279,6 +16282,7 @@ export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -15325,6 +16329,7 @@ export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15337,6 +16342,9 @@ export type UserUncheckedUpdateWithoutDepartmentMemberMonthlySettingsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutStockMovementsInput = {
@@ -15350,6 +16358,7 @@ export type UserCreateWithoutStockMovementsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -15397,6 +16406,7 @@ export type UserCreateWithoutStockMovementsInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -15409,6 +16419,9 @@ export type UserCreateWithoutStockMovementsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -15423,6 +16436,7 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -15469,6 +16483,7 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15481,6 +16496,9 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -15499,6 +16517,7 @@ export type UserCreateWithoutStockReceivedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -15546,6 +16565,7 @@ export type UserCreateWithoutStockReceivedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -15558,6 +16578,9 @@ export type UserCreateWithoutStockReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutStockReceivedInput = {
@@ -15572,6 +16595,7 @@ export type UserUncheckedCreateWithoutStockReceivedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -15618,6 +16642,7 @@ export type UserUncheckedCreateWithoutStockReceivedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15630,6 +16655,9 @@ export type UserUncheckedCreateWithoutStockReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutStockReceivedInput = {
@@ -15659,6 +16687,7 @@ export type UserUpdateWithoutStockMovementsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -15706,6 +16735,7 @@ export type UserUpdateWithoutStockMovementsInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -15718,6 +16748,9 @@ export type UserUpdateWithoutStockMovementsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -15732,6 +16765,7 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -15778,6 +16812,7 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15790,6 +16825,9 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutStockReceivedInput = {
@@ -15814,6 +16852,7 @@ export type UserUpdateWithoutStockReceivedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -15861,6 +16900,7 @@ export type UserUpdateWithoutStockReceivedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -15873,6 +16913,9 @@ export type UserUpdateWithoutStockReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockReceivedInput = {
@@ -15887,6 +16930,7 @@ export type UserUncheckedUpdateWithoutStockReceivedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -15933,6 +16977,7 @@ export type UserUncheckedUpdateWithoutStockReceivedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15945,6 +16990,9 @@ export type UserUncheckedUpdateWithoutStockReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
@@ -15958,6 +17006,7 @@ export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -16005,6 +17054,7 @@ export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -16017,6 +17067,9 @@ export type UserCreateWithoutMaterialRequisitionsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
@@ -16031,6 +17084,7 @@ export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -16077,6 +17131,7 @@ export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -16089,6 +17144,9 @@ export type UserUncheckedCreateWithoutMaterialRequisitionsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutMaterialRequisitionsCreatedInput = {
@@ -16118,6 +17176,7 @@ export type UserUpdateWithoutMaterialRequisitionsCreatedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -16165,6 +17224,7 @@ export type UserUpdateWithoutMaterialRequisitionsCreatedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -16177,6 +17237,9 @@ export type UserUpdateWithoutMaterialRequisitionsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
@@ -16191,6 +17254,7 @@ export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -16237,6 +17301,7 @@ export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
   resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16249,6 +17314,9 @@ export type UserUncheckedUpdateWithoutMaterialRequisitionsCreatedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16262,6 +17330,7 @@ export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -16310,6 +17379,7 @@ export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
@@ -16321,6 +17391,9 @@ export type UserCreateWithoutRequisitionAmendmentsRequestedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16335,6 +17408,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -16382,6 +17456,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
@@ -16393,6 +17468,9 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsRequestedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionAmendmentsRequestedInput = {
@@ -16411,6 +17489,7 @@ export type UserCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -16459,6 +17538,7 @@ export type UserCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -16470,6 +17550,9 @@ export type UserCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16484,6 +17567,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -16531,6 +17615,7 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -16542,6 +17627,9 @@ export type UserUncheckedCreateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16571,6 +17659,7 @@ export type UserUpdateWithoutRequisitionAmendmentsRequestedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -16619,6 +17708,7 @@ export type UserUpdateWithoutRequisitionAmendmentsRequestedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
@@ -16630,6 +17720,9 @@ export type UserUpdateWithoutRequisitionAmendmentsRequestedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
@@ -16644,6 +17737,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -16691,6 +17785,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
@@ -16702,6 +17797,9 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsRequestedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16726,6 +17824,7 @@ export type UserUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -16774,6 +17873,7 @@ export type UserUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -16785,6 +17885,9 @@ export type UserUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
@@ -16799,6 +17902,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -16846,6 +17950,7 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16857,6 +17962,9 @@ export type UserUncheckedUpdateWithoutRequisitionAmendmentsAcknowledgedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutProcurementWalletInput = {
@@ -16870,6 +17978,7 @@ export type UserCreateWithoutProcurementWalletInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -16918,6 +18027,7 @@ export type UserCreateWithoutProcurementWalletInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -16929,6 +18039,9 @@ export type UserCreateWithoutProcurementWalletInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletInput = {
@@ -16943,6 +18056,7 @@ export type UserUncheckedCreateWithoutProcurementWalletInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -16990,6 +18104,7 @@ export type UserUncheckedCreateWithoutProcurementWalletInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17001,6 +18116,9 @@ export type UserUncheckedCreateWithoutProcurementWalletInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletInput = {
@@ -17030,6 +18148,7 @@ export type UserUpdateWithoutProcurementWalletInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -17078,6 +18197,7 @@ export type UserUpdateWithoutProcurementWalletInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -17089,6 +18209,9 @@ export type UserUpdateWithoutProcurementWalletInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletInput = {
@@ -17103,6 +18226,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -17150,6 +18274,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17161,6 +18286,9 @@ export type UserUncheckedUpdateWithoutProcurementWalletInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
@@ -17174,6 +18302,7 @@ export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -17222,6 +18351,7 @@ export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -17233,6 +18363,9 @@ export type UserCreateWithoutProcurementWalletTxSubmittedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
@@ -17247,6 +18380,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -17294,6 +18428,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17305,6 +18440,9 @@ export type UserUncheckedCreateWithoutProcurementWalletTxSubmittedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletTxSubmittedInput = {
@@ -17323,6 +18461,7 @@ export type UserCreateWithoutProcurementWalletTxReviewedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -17371,6 +18510,7 @@ export type UserCreateWithoutProcurementWalletTxReviewedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -17382,6 +18522,9 @@ export type UserCreateWithoutProcurementWalletTxReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
@@ -17396,6 +18539,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -17443,6 +18587,7 @@ export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17454,6 +18599,9 @@ export type UserUncheckedCreateWithoutProcurementWalletTxReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutProcurementWalletTxReviewedInput = {
@@ -17483,6 +18631,7 @@ export type UserUpdateWithoutProcurementWalletTxSubmittedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -17531,6 +18680,7 @@ export type UserUpdateWithoutProcurementWalletTxSubmittedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -17542,6 +18692,9 @@ export type UserUpdateWithoutProcurementWalletTxSubmittedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
@@ -17556,6 +18709,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -17603,6 +18757,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17614,6 +18769,9 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxSubmittedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutProcurementWalletTxReviewedInput = {
@@ -17638,6 +18796,7 @@ export type UserUpdateWithoutProcurementWalletTxReviewedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -17686,6 +18845,7 @@ export type UserUpdateWithoutProcurementWalletTxReviewedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -17697,6 +18857,9 @@ export type UserUpdateWithoutProcurementWalletTxReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
@@ -17711,6 +18874,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -17758,6 +18922,7 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17769,6 +18934,9 @@ export type UserUncheckedUpdateWithoutProcurementWalletTxReviewedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSiteDeliveriesReceivedInput = {
@@ -17782,6 +18950,7 @@ export type UserCreateWithoutSiteDeliveriesReceivedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -17830,6 +18999,7 @@ export type UserCreateWithoutSiteDeliveriesReceivedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -17841,6 +19011,9 @@ export type UserCreateWithoutSiteDeliveriesReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
@@ -17855,6 +19028,7 @@ export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -17902,6 +19076,7 @@ export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17913,6 +19088,9 @@ export type UserUncheckedCreateWithoutSiteDeliveriesReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSiteDeliveriesReceivedInput = {
@@ -17942,6 +19120,7 @@ export type UserUpdateWithoutSiteDeliveriesReceivedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -17990,6 +19169,7 @@ export type UserUpdateWithoutSiteDeliveriesReceivedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -18001,6 +19181,9 @@ export type UserUpdateWithoutSiteDeliveriesReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
@@ -18015,6 +19198,7 @@ export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -18062,6 +19246,7 @@ export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -18073,6 +19258,9 @@ export type UserUncheckedUpdateWithoutSiteDeliveriesReceivedInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutQuotationDailyWorkReportsInput = {
@@ -18086,6 +19274,7 @@ export type UserCreateWithoutQuotationDailyWorkReportsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -18133,6 +19322,7 @@ export type UserCreateWithoutQuotationDailyWorkReportsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -18145,6 +19335,9 @@ export type UserCreateWithoutQuotationDailyWorkReportsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
@@ -18159,6 +19352,7 @@ export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -18205,6 +19399,7 @@ export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -18217,6 +19412,9 @@ export type UserUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationDailyWorkReportsInput = {
@@ -18246,6 +19444,7 @@ export type UserUpdateWithoutQuotationDailyWorkReportsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -18293,6 +19492,7 @@ export type UserUpdateWithoutQuotationDailyWorkReportsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -18305,6 +19505,9 @@ export type UserUpdateWithoutQuotationDailyWorkReportsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
@@ -18319,6 +19522,7 @@ export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -18365,6 +19569,7 @@ export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -18377,6 +19582,9 @@ export type UserUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutQuotationWorkActivityLogsInput = {
@@ -18390,6 +19598,7 @@ export type UserCreateWithoutQuotationWorkActivityLogsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -18437,6 +19646,7 @@ export type UserCreateWithoutQuotationWorkActivityLogsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -18449,6 +19659,9 @@ export type UserCreateWithoutQuotationWorkActivityLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
@@ -18463,6 +19676,7 @@ export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -18509,6 +19723,7 @@ export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -18521,6 +19736,9 @@ export type UserUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutQuotationWorkActivityLogsInput = {
@@ -18550,6 +19768,7 @@ export type UserUpdateWithoutQuotationWorkActivityLogsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -18597,6 +19816,7 @@ export type UserUpdateWithoutQuotationWorkActivityLogsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -18609,6 +19829,9 @@ export type UserUpdateWithoutQuotationWorkActivityLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
@@ -18623,6 +19846,7 @@ export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -18669,6 +19893,7 @@ export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -18681,6 +19906,9 @@ export type UserUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutAdvanceAccountInput = {
@@ -18694,6 +19922,7 @@ export type UserCreateWithoutAdvanceAccountInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -18742,6 +19971,7 @@ export type UserCreateWithoutAdvanceAccountInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -18753,6 +19983,9 @@ export type UserCreateWithoutAdvanceAccountInput = {
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceAccountInput = {
@@ -18767,6 +20000,7 @@ export type UserUncheckedCreateWithoutAdvanceAccountInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -18814,6 +20048,7 @@ export type UserUncheckedCreateWithoutAdvanceAccountInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -18825,6 +20060,9 @@ export type UserUncheckedCreateWithoutAdvanceAccountInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceAccountInput = {
@@ -18854,6 +20092,7 @@ export type UserUpdateWithoutAdvanceAccountInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -18902,6 +20141,7 @@ export type UserUpdateWithoutAdvanceAccountInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -18913,6 +20153,9 @@ export type UserUpdateWithoutAdvanceAccountInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
@@ -18927,6 +20170,7 @@ export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -18974,6 +20218,7 @@ export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -18985,6 +20230,9 @@ export type UserUncheckedUpdateWithoutAdvanceAccountInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutAdvanceTransactionsInput = {
@@ -18998,6 +20246,7 @@ export type UserCreateWithoutAdvanceTransactionsInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -19046,6 +20295,7 @@ export type UserCreateWithoutAdvanceTransactionsInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -19057,6 +20307,9 @@ export type UserCreateWithoutAdvanceTransactionsInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
@@ -19071,6 +20324,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -19118,6 +20372,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -19129,6 +20384,9 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceTransactionsInput = {
@@ -19147,6 +20405,7 @@ export type UserCreateWithoutAdvanceTransactionsRecordedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -19195,6 +20454,7 @@ export type UserCreateWithoutAdvanceTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
@@ -19206,6 +20466,9 @@ export type UserCreateWithoutAdvanceTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
@@ -19220,6 +20483,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -19267,6 +20531,7 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
   stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
@@ -19278,6 +20543,9 @@ export type UserUncheckedCreateWithoutAdvanceTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutAdvanceTransactionsRecordedInput = {
@@ -19307,6 +20575,7 @@ export type UserUpdateWithoutAdvanceTransactionsInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -19355,6 +20624,7 @@ export type UserUpdateWithoutAdvanceTransactionsInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -19366,6 +20636,9 @@ export type UserUpdateWithoutAdvanceTransactionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
@@ -19380,6 +20653,7 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -19427,6 +20701,7 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -19438,6 +20713,9 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutAdvanceTransactionsRecordedInput = {
@@ -19462,6 +20740,7 @@ export type UserUpdateWithoutAdvanceTransactionsRecordedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -19510,6 +20789,7 @@ export type UserUpdateWithoutAdvanceTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
@@ -19521,6 +20801,9 @@ export type UserUpdateWithoutAdvanceTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
@@ -19535,6 +20818,7 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -19582,6 +20866,7 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
   stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
   materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
   conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
   conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -19593,6 +20878,9 @@ export type UserUncheckedUpdateWithoutAdvanceTransactionsRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutInterAccountTransfersRecordedInput = {
@@ -19606,6 +20894,1303 @@ export type UserCreateWithoutInterAccountTransfersRecordedInput = {
   clerkUserId?: string | null
   isActive?: boolean
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionCreateNestedManyWithoutRecordedByInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutInterAccountTransfersRecordedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionUncheckedCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitUncheckedCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitUncheckedCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutInterAccountTransfersRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+}
+
+export type UserUpsertWithoutInterAccountTransfersRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInterAccountTransfersRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+}
+
+export type UserUpdateWithoutInterAccountTransfersRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateWithoutVirtualDebitCardsInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionCreateNestedManyWithoutRecordedByInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutVirtualDebitCardsInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionUncheckedCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitUncheckedCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitUncheckedCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutVirtualDebitCardsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardsInput>
+}
+
+export type UserUpsertWithoutVirtualDebitCardsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVirtualDebitCardsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVirtualDebitCardsInput, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardsInput>
+}
+
+export type UserUpdateWithoutVirtualDebitCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVirtualDebitCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateWithoutVirtualDebitCardTxRecordedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionCreateNestedManyWithoutRecordedByInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutVirtualDebitCardTxRecordedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionUncheckedCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitUncheckedCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitUncheckedCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutVirtualDebitCardTxRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardTxRecordedInput>
+}
+
+export type UserUpsertWithoutVirtualDebitCardTxRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardTxRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedCreateWithoutVirtualDebitCardTxRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVirtualDebitCardTxRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVirtualDebitCardTxRecordedInput, Prisma.UserUncheckedUpdateWithoutVirtualDebitCardTxRecordedInput>
+}
+
+export type UserUpdateWithoutVirtualDebitCardTxRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVirtualDebitCardTxRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateWithoutClosedFinanceWeeksInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionCreateNestedManyWithoutRecordedByInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedUsersInput
+  approvedUsers?: Prisma.UserCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutClosedFinanceWeeksInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedCreateNestedManyWithoutUserInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedCreateNestedManyWithoutUserInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutPrimaryOwnerInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutUserInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutCreatedByInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedCreateNestedManyWithoutReviewedByInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  signupNotifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSubjectUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutCreatedByInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedCreateNestedManyWithoutUpdatedByInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedCreateNestedManyWithoutUserInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutUserInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutUserInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedCreateNestedManyWithoutUserInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedCreateNestedManyWithoutUserInput
+  transactionsCollected?: Prisma.TransactionUncheckedCreateNestedManyWithoutCollectedByInput
+  transactionsRecorded?: Prisma.TransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedUsers?: Prisma.UserUncheckedCreateNestedManyWithoutApprovedByInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  visitsAssigned?: Prisma.VisitUncheckedCreateNestedManyWithoutAssignedToInput
+  visitsCreated?: Prisma.VisitUncheckedCreateNestedManyWithoutCreatedByInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedCreateNestedManyWithoutSupportUserInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedCreateNestedManyWithoutSupportUserInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedCreateNestedManyWithoutResolvedByInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  stockReceived?: Prisma.StockMovementUncheckedCreateNestedManyWithoutRecipientUserInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutRequesterInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedCreateNestedManyWithoutAcknowledgedByInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedCreateNestedOneWithoutUserInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutSubmittedByInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutReviewedByInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutReceivedByInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutClosedFinanceWeeksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedCreateWithoutClosedFinanceWeeksInput>
+}
+
+export type UserUpsertWithoutClosedFinanceWeeksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedUpdateWithoutClosedFinanceWeeksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedCreateWithoutClosedFinanceWeeksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClosedFinanceWeeksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClosedFinanceWeeksInput, Prisma.UserUncheckedUpdateWithoutClosedFinanceWeeksInput>
+}
+
+export type UserUpdateWithoutClosedFinanceWeeksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedUsersNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClosedFinanceWeeksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutSimpleRequisitionsCreatedInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutSubmittedByInput
@@ -19665,9 +22250,13 @@ export type UserCreateWithoutInterAccountTransfersRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseCreateNestedManyWithoutClosedByInput
 }
 
-export type UserUncheckedCreateWithoutInterAccountTransfersRecordedInput = {
+export type UserUncheckedCreateWithoutSimpleRequisitionsCreatedInput = {
   id?: string
   fullName: string
   email: string
@@ -19679,6 +22268,7 @@ export type UserUncheckedCreateWithoutInterAccountTransfersRecordedInput = {
   isActive?: boolean
   approvedById?: string | null
   approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutUserInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutCreatedByInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutSubmittedByInput
@@ -19737,25 +22327,29 @@ export type UserUncheckedCreateWithoutInterAccountTransfersRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUncheckedCreateNestedOneWithoutUserInput
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutUserInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedCreateNestedManyWithoutRecordedByInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedCreateNestedManyWithoutUserInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedCreateNestedManyWithoutClosedByInput
 }
 
-export type UserCreateOrConnectWithoutInterAccountTransfersRecordedInput = {
+export type UserCreateOrConnectWithoutSimpleRequisitionsCreatedInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedCreateWithoutSimpleRequisitionsCreatedInput>
 }
 
-export type UserUpsertWithoutInterAccountTransfersRecordedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedCreateWithoutInterAccountTransfersRecordedInput>
+export type UserUpsertWithoutSimpleRequisitionsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedUpdateWithoutSimpleRequisitionsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedCreateWithoutSimpleRequisitionsCreatedInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutInterAccountTransfersRecordedInput = {
+export type UserUpdateToOneWithWhereWithoutSimpleRequisitionsCreatedInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutInterAccountTransfersRecordedInput, Prisma.UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSimpleRequisitionsCreatedInput, Prisma.UserUncheckedUpdateWithoutSimpleRequisitionsCreatedInput>
 }
 
-export type UserUpdateWithoutInterAccountTransfersRecordedInput = {
+export type UserUpdateWithoutSimpleRequisitionsCreatedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -19766,6 +22360,7 @@ export type UserUpdateWithoutInterAccountTransfersRecordedInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
@@ -19825,9 +22420,13 @@ export type UserUpdateWithoutInterAccountTransfersRecordedInput = {
   advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
   advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput = {
+export type UserUncheckedUpdateWithoutSimpleRequisitionsCreatedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -19839,162 +22438,7 @@ export type UserUncheckedUpdateWithoutInterAccountTransfersRecordedInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
-  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
-  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
-  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
-  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
-  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
-  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
-  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
-  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
-  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
-  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
-  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
-  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
-  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
-  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
-  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
-  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
-  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
-  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
-  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
-  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
-  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
-  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
-  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
-  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
-  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
-  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
-  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
-  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
-  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
-  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
-  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
-  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
-  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
-  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
-  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
-  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
-  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
-  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
-  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
-  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
-  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
-  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
-  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
-  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
-  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
-  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
-  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
-  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
-  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
-  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
-  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
-  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
-}
-
-export type UserCreateManyApprovedByInput = {
-  id?: string
-  fullName: string
-  email: string
-  phone: string
-  passwordHash?: string | null
-  created_at?: Date | string
-  updated_at?: Date | string
-  clerkUserId?: string | null
-  isActive?: boolean
-  approvedAt?: Date | string | null
-}
-
-export type UserUpdateWithoutApprovedByInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
-  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
-  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
-  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
-  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
-  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
-  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
-  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
-  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
-  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
-  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
-  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
-  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
-  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
-  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
-  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
-  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
-  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
-  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
-  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
-  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
-  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
-  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
-  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
-  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
-  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
-  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
-  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
-  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
-  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
-  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
-  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
-  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
-  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
-  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
-  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
-  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
-  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
-  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
-  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
-  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
-  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
-  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
-  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
-  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
-  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
-  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
-  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
-  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
-  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
-  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
-  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
-  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
-  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
-  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
-  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutApprovedByInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
   activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
   agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
   cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
@@ -20054,6 +22498,177 @@ export type UserUncheckedUpdateWithoutApprovedByInput = {
   advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
   advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
   interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateManyApprovedByInput = {
+  id?: string
+  fullName: string
+  email: string
+  phone: string
+  passwordHash?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  clerkUserId?: string | null
+  isActive?: boolean
+  approvedAt?: Date | string | null
+  financeJournalColumns?: Prisma.UserCreatefinanceJournalColumnsInput | string[]
+}
+
+export type UserUpdateWithoutApprovedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutCreatedByNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  deviceTokens?: Prisma.DeviceTokenUncheckedUpdateManyWithoutUserNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
+  jrArchitectPerformances?: Prisma.JrArchitectPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  primaryOwnedLeads?: Prisma.LeadUncheckedUpdateManyWithoutPrimaryOwnerNestedInput
+  leadAssignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  jrArchitectReviewedRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  meetingEventsCreated?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutCreatedByNestedInput
+  phaseReviews?: Prisma.LeadPhaseReviewUncheckedUpdateManyWithoutReviewedByNestedInput
+  phaseTasksAssigned?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  phaseTasksCreated?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  statusChanges?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  signupNotifications?: Prisma.NotificationUncheckedUpdateManyWithoutSubjectUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  quotationDraftsCreated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  quotationDraftsUpdated?: Prisma.QuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  furnitureQuotationDraftsCreated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  furnitureQuotationDraftsUpdated?: Prisma.FurnitureQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  electricalQuotationDraftsCreated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  electricalQuotationDraftsUpdated?: Prisma.ElectricalQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  partialQuotationDraftsCreated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutCreatedByNestedInput
+  partialQuotationDraftsUpdated?: Prisma.PartialQuotationDraftUncheckedUpdateManyWithoutUpdatedByNestedInput
+  quotationPerformances?: Prisma.QuotationUserPerformanceUncheckedUpdateManyWithoutUserNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutUserNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutUserNestedInput
+  visitMonthlyAssessments?: Prisma.VisitMemberMonthlyAssessmentUncheckedUpdateManyWithoutUserNestedInput
+  departmentMemberMonthlySettings?: Prisma.DepartmentMemberMonthlySettingUncheckedUpdateManyWithoutUserNestedInput
+  transactionsCollected?: Prisma.TransactionUncheckedUpdateManyWithoutCollectedByNestedInput
+  transactionsRecorded?: Prisma.TransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedUsers?: Prisma.UserUncheckedUpdateManyWithoutApprovedByNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  visitsAssigned?: Prisma.VisitUncheckedUpdateManyWithoutAssignedToNestedInput
+  visitsCreated?: Prisma.VisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportVisitsAssignedBy?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  supportVisits?: Prisma.VisitSupportAssignmentUncheckedUpdateManyWithoutSupportUserNestedInput
+  supportVisitResults?: Prisma.VisitSupportResultUncheckedUpdateManyWithoutSupportUserNestedInput
+  visitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  resolvedVisitUpdateRequests?: Prisma.VisitUpdateRequestUncheckedUpdateManyWithoutResolvedByNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockReceived?: Prisma.StockMovementUncheckedUpdateManyWithoutRecipientUserNestedInput
+  materialRequisitionsCreated?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  simpleRequisitionsCreated?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  conveyanceRequests?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  conveyanceReviewed?: Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionAmendmentsRequested?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionAmendmentsAcknowledged?: Prisma.RequisitionAmendmentUncheckedUpdateManyWithoutAcknowledgedByNestedInput
+  procurementWallet?: Prisma.ProcurementWalletUncheckedUpdateOneWithoutUserNestedInput
+  procurementWalletTxSubmitted?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutSubmittedByNestedInput
+  procurementWalletTxReviewed?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutReviewedByNestedInput
+  siteDeliveriesReceived?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutReceivedByNestedInput
+  advanceAccount?: Prisma.AdvanceAccountUncheckedUpdateOneWithoutUserNestedInput
+  advanceTransactions?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutUserNestedInput
+  advanceTransactionsRecorded?: Prisma.AdvanceTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  interAccountTransfersRecorded?: Prisma.InterAccountTransferUncheckedUpdateManyWithoutRecordedByNestedInput
+  virtualDebitCards?: Prisma.VirtualDebitCardUncheckedUpdateManyWithoutUserNestedInput
+  virtualDebitCardTxRecorded?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  closedFinanceWeeks?: Prisma.FinanceWeeklyCloseUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutApprovedByInput = {
@@ -20067,6 +22682,7 @@ export type UserUncheckedUpdateManyWithoutApprovedByInput = {
   clerkUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeJournalColumns?: Prisma.UserUpdatefinanceJournalColumnsInput | string[]
 }
 
 
@@ -20122,6 +22738,7 @@ export type UserCountOutputType = {
   stockMovements: number
   stockReceived: number
   materialRequisitionsCreated: number
+  simpleRequisitionsCreated: number
   conveyanceRequests: number
   conveyanceReviewed: number
   requisitionAmendmentsRequested: number
@@ -20132,6 +22749,9 @@ export type UserCountOutputType = {
   advanceTransactions: number
   advanceTransactionsRecorded: number
   interAccountTransfersRecorded: number
+  virtualDebitCards: number
+  virtualDebitCardTxRecorded: number
+  closedFinanceWeeks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -20182,6 +22802,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   stockMovements?: boolean | UserCountOutputTypeCountStockMovementsArgs
   stockReceived?: boolean | UserCountOutputTypeCountStockReceivedArgs
   materialRequisitionsCreated?: boolean | UserCountOutputTypeCountMaterialRequisitionsCreatedArgs
+  simpleRequisitionsCreated?: boolean | UserCountOutputTypeCountSimpleRequisitionsCreatedArgs
   conveyanceRequests?: boolean | UserCountOutputTypeCountConveyanceRequestsArgs
   conveyanceReviewed?: boolean | UserCountOutputTypeCountConveyanceReviewedArgs
   requisitionAmendmentsRequested?: boolean | UserCountOutputTypeCountRequisitionAmendmentsRequestedArgs
@@ -20192,6 +22813,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   advanceTransactions?: boolean | UserCountOutputTypeCountAdvanceTransactionsArgs
   advanceTransactionsRecorded?: boolean | UserCountOutputTypeCountAdvanceTransactionsRecordedArgs
   interAccountTransfersRecorded?: boolean | UserCountOutputTypeCountInterAccountTransfersRecordedArgs
+  virtualDebitCards?: boolean | UserCountOutputTypeCountVirtualDebitCardsArgs
+  virtualDebitCardTxRecorded?: boolean | UserCountOutputTypeCountVirtualDebitCardTxRecordedArgs
+  closedFinanceWeeks?: boolean | UserCountOutputTypeCountClosedFinanceWeeksArgs
 }
 
 /**
@@ -20536,6 +23160,13 @@ export type UserCountOutputTypeCountMaterialRequisitionsCreatedArgs<ExtArgs exte
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountSimpleRequisitionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SimpleRequisitionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountConveyanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ConveyanceRequestWhereInput
 }
@@ -20603,6 +23234,27 @@ export type UserCountOutputTypeCountInterAccountTransfersRecordedArgs<ExtArgs ex
   where?: Prisma.InterAccountTransferWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVirtualDebitCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VirtualDebitCardWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVirtualDebitCardTxRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClosedFinanceWeeksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceWeeklyCloseWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -20616,6 +23268,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   approvedById?: boolean
   approvedAt?: boolean
+  financeJournalColumns?: boolean
   activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   agreementValueLogs?: boolean | Prisma.User$agreementValueLogsArgs<ExtArgs>
   cadWorkSubmissions?: boolean | Prisma.User$cadWorkSubmissionsArgs<ExtArgs>
@@ -20664,6 +23317,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
   stockReceived?: boolean | Prisma.User$stockReceivedArgs<ExtArgs>
   materialRequisitionsCreated?: boolean | Prisma.User$materialRequisitionsCreatedArgs<ExtArgs>
+  simpleRequisitionsCreated?: boolean | Prisma.User$simpleRequisitionsCreatedArgs<ExtArgs>
   conveyanceRequests?: boolean | Prisma.User$conveyanceRequestsArgs<ExtArgs>
   conveyanceReviewed?: boolean | Prisma.User$conveyanceReviewedArgs<ExtArgs>
   requisitionAmendmentsRequested?: boolean | Prisma.User$requisitionAmendmentsRequestedArgs<ExtArgs>
@@ -20676,6 +23330,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   advanceTransactions?: boolean | Prisma.User$advanceTransactionsArgs<ExtArgs>
   advanceTransactionsRecorded?: boolean | Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>
   interAccountTransfersRecorded?: boolean | Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>
+  virtualDebitCards?: boolean | Prisma.User$virtualDebitCardsArgs<ExtArgs>
+  virtualDebitCardTxRecorded?: boolean | Prisma.User$virtualDebitCardTxRecordedArgs<ExtArgs>
+  closedFinanceWeeks?: boolean | Prisma.User$closedFinanceWeeksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -20691,6 +23348,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   approvedById?: boolean
   approvedAt?: boolean
+  financeJournalColumns?: boolean
   approvedBy?: boolean | Prisma.User$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -20706,6 +23364,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   approvedById?: boolean
   approvedAt?: boolean
+  financeJournalColumns?: boolean
   approvedBy?: boolean | Prisma.User$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -20721,9 +23380,10 @@ export type UserSelectScalar = {
   isActive?: boolean
   approvedById?: boolean
   approvedAt?: boolean
+  financeJournalColumns?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "phone" | "passwordHash" | "created_at" | "updated_at" | "clerkUserId" | "isActive" | "approvedById" | "approvedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "phone" | "passwordHash" | "created_at" | "updated_at" | "clerkUserId" | "isActive" | "approvedById" | "approvedAt" | "financeJournalColumns", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   agreementValueLogs?: boolean | Prisma.User$agreementValueLogsArgs<ExtArgs>
@@ -20773,6 +23433,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
   stockReceived?: boolean | Prisma.User$stockReceivedArgs<ExtArgs>
   materialRequisitionsCreated?: boolean | Prisma.User$materialRequisitionsCreatedArgs<ExtArgs>
+  simpleRequisitionsCreated?: boolean | Prisma.User$simpleRequisitionsCreatedArgs<ExtArgs>
   conveyanceRequests?: boolean | Prisma.User$conveyanceRequestsArgs<ExtArgs>
   conveyanceReviewed?: boolean | Prisma.User$conveyanceReviewedArgs<ExtArgs>
   requisitionAmendmentsRequested?: boolean | Prisma.User$requisitionAmendmentsRequestedArgs<ExtArgs>
@@ -20785,6 +23446,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   advanceTransactions?: boolean | Prisma.User$advanceTransactionsArgs<ExtArgs>
   advanceTransactionsRecorded?: boolean | Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>
   interAccountTransfersRecorded?: boolean | Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>
+  virtualDebitCards?: boolean | Prisma.User$virtualDebitCardsArgs<ExtArgs>
+  virtualDebitCardTxRecorded?: boolean | Prisma.User$virtualDebitCardTxRecordedArgs<ExtArgs>
+  closedFinanceWeeks?: boolean | Prisma.User$closedFinanceWeeksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -20845,6 +23509,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     stockReceived: Prisma.$StockMovementPayload<ExtArgs>[]
     materialRequisitionsCreated: Prisma.$MaterialRequisitionPayload<ExtArgs>[]
+    simpleRequisitionsCreated: Prisma.$SimpleRequisitionPayload<ExtArgs>[]
     conveyanceRequests: Prisma.$ConveyanceRequestPayload<ExtArgs>[]
     conveyanceReviewed: Prisma.$ConveyanceRequestPayload<ExtArgs>[]
     requisitionAmendmentsRequested: Prisma.$RequisitionAmendmentPayload<ExtArgs>[]
@@ -20857,6 +23522,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     advanceTransactions: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
     advanceTransactionsRecorded: Prisma.$AdvanceTransactionPayload<ExtArgs>[]
     interAccountTransfersRecorded: Prisma.$InterAccountTransferPayload<ExtArgs>[]
+    virtualDebitCards: Prisma.$VirtualDebitCardPayload<ExtArgs>[]
+    virtualDebitCardTxRecorded: Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>[]
+    closedFinanceWeeks: Prisma.$FinanceWeeklyClosePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -20870,6 +23538,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isActive: boolean
     approvedById: string | null
     approvedAt: Date | null
+    financeJournalColumns: string[]
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -21312,6 +23981,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   stockMovements<T extends Prisma.User$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockReceived<T extends Prisma.User$stockReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialRequisitionsCreated<T extends Prisma.User$materialRequisitionsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialRequisitionsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialRequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  simpleRequisitionsCreated<T extends Prisma.User$simpleRequisitionsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$simpleRequisitionsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SimpleRequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conveyanceRequests<T extends Prisma.User$conveyanceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conveyanceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConveyanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conveyanceReviewed<T extends Prisma.User$conveyanceReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conveyanceReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConveyanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requisitionAmendmentsRequested<T extends Prisma.User$requisitionAmendmentsRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requisitionAmendmentsRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequisitionAmendmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -21324,6 +23994,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   advanceTransactions<T extends Prisma.User$advanceTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$advanceTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   advanceTransactionsRecorded<T extends Prisma.User$advanceTransactionsRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$advanceTransactionsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   interAccountTransfersRecorded<T extends Prisma.User$interAccountTransfersRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interAccountTransfersRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterAccountTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virtualDebitCards<T extends Prisma.User$virtualDebitCardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$virtualDebitCardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VirtualDebitCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virtualDebitCardTxRecorded<T extends Prisma.User$virtualDebitCardTxRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$virtualDebitCardTxRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  closedFinanceWeeks<T extends Prisma.User$closedFinanceWeeksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$closedFinanceWeeksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceWeeklyClosePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21364,6 +24037,7 @@ export interface UserFieldRefs {
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly approvedById: Prisma.FieldRef<"User", 'String'>
   readonly approvedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly financeJournalColumns: Prisma.FieldRef<"User", 'String[]'>
 }
     
 
@@ -22907,6 +25581,30 @@ export type User$materialRequisitionsCreatedArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
+ * User.simpleRequisitionsCreated
+ */
+export type User$simpleRequisitionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SimpleRequisition
+   */
+  select?: Prisma.SimpleRequisitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SimpleRequisition
+   */
+  omit?: Prisma.SimpleRequisitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SimpleRequisitionInclude<ExtArgs> | null
+  where?: Prisma.SimpleRequisitionWhereInput
+  orderBy?: Prisma.SimpleRequisitionOrderByWithRelationInput | Prisma.SimpleRequisitionOrderByWithRelationInput[]
+  cursor?: Prisma.SimpleRequisitionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SimpleRequisitionScalarFieldEnum | Prisma.SimpleRequisitionScalarFieldEnum[]
+}
+
+/**
  * User.conveyanceRequests
  */
 export type User$conveyanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -23182,6 +25880,78 @@ export type User$interAccountTransfersRecordedArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.InterAccountTransferScalarFieldEnum | Prisma.InterAccountTransferScalarFieldEnum[]
+}
+
+/**
+ * User.virtualDebitCards
+ */
+export type User$virtualDebitCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VirtualDebitCard
+   */
+  select?: Prisma.VirtualDebitCardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VirtualDebitCard
+   */
+  omit?: Prisma.VirtualDebitCardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VirtualDebitCardInclude<ExtArgs> | null
+  where?: Prisma.VirtualDebitCardWhereInput
+  orderBy?: Prisma.VirtualDebitCardOrderByWithRelationInput | Prisma.VirtualDebitCardOrderByWithRelationInput[]
+  cursor?: Prisma.VirtualDebitCardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VirtualDebitCardScalarFieldEnum | Prisma.VirtualDebitCardScalarFieldEnum[]
+}
+
+/**
+ * User.virtualDebitCardTxRecorded
+ */
+export type User$virtualDebitCardTxRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VirtualDebitCardTransaction
+   */
+  select?: Prisma.VirtualDebitCardTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VirtualDebitCardTransaction
+   */
+  omit?: Prisma.VirtualDebitCardTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VirtualDebitCardTransactionInclude<ExtArgs> | null
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
+  orderBy?: Prisma.VirtualDebitCardTransactionOrderByWithRelationInput | Prisma.VirtualDebitCardTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.VirtualDebitCardTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VirtualDebitCardTransactionScalarFieldEnum | Prisma.VirtualDebitCardTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.closedFinanceWeeks
+ */
+export type User$closedFinanceWeeksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceWeeklyClose
+   */
+  select?: Prisma.FinanceWeeklyCloseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceWeeklyClose
+   */
+  omit?: Prisma.FinanceWeeklyCloseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceWeeklyCloseInclude<ExtArgs> | null
+  where?: Prisma.FinanceWeeklyCloseWhereInput
+  orderBy?: Prisma.FinanceWeeklyCloseOrderByWithRelationInput | Prisma.FinanceWeeklyCloseOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceWeeklyCloseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceWeeklyCloseScalarFieldEnum | Prisma.FinanceWeeklyCloseScalarFieldEnum[]
 }
 
 /**

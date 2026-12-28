@@ -766,6 +766,23 @@ export type EnumTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumTransactionTypeFilter<$PrismaModel>
 }
 
+export type EnumConveyanceCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConveyanceCategory | Prisma.EnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel> | $Enums.ConveyanceCategory
+}
+
+export type EnumConveyanceCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConveyanceCategory | Prisma.EnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConveyanceCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ConveyanceCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel>
+}
+
 export type EnumVendorStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.VendorStatus | Prisma.EnumVendorStatusFieldRefInput<$PrismaModel>
   in?: $Enums.VendorStatus[] | Prisma.ListEnumVendorStatusFieldRefInput<$PrismaModel>
@@ -1002,6 +1019,57 @@ export type EnumAdvanceTransactionTypeWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAdvanceTransactionTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAdvanceTransactionTypeFilter<$PrismaModel>
+}
+
+export type EnumVirtualDebitCardTxTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.VirtualDebitCardTxType | Prisma.EnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel> | $Enums.VirtualDebitCardTxType
+}
+
+export type EnumVirtualDebitCardTxTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VirtualDebitCardTxType | Prisma.EnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumVirtualDebitCardTxTypeWithAggregatesFilter<$PrismaModel> | $Enums.VirtualDebitCardTxType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel>
+}
+
+export type EnumSimpleRequisitionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionStatus | Prisma.EnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel> | $Enums.SimpleRequisitionStatus
+}
+
+export type EnumSimpleRequisitionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionStatus | Prisma.EnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SimpleRequisitionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel>
+}
+
+export type EnumSimpleRequisitionCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionCategory | Prisma.EnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel> | $Enums.SimpleRequisitionCategory
+}
+
+export type EnumSimpleRequisitionCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionCategory | Prisma.EnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SimpleRequisitionCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -1693,6 +1761,23 @@ export type NestedEnumTransactionTypeWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumTransactionTypeFilter<$PrismaModel>
 }
 
+export type NestedEnumConveyanceCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConveyanceCategory | Prisma.EnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel> | $Enums.ConveyanceCategory
+}
+
+export type NestedEnumConveyanceCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ConveyanceCategory | Prisma.EnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ConveyanceCategory[] | Prisma.ListEnumConveyanceCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumConveyanceCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ConveyanceCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumConveyanceCategoryFilter<$PrismaModel>
+}
+
 export type NestedEnumVendorStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.VendorStatus | Prisma.EnumVendorStatusFieldRefInput<$PrismaModel>
   in?: $Enums.VendorStatus[] | Prisma.ListEnumVendorStatusFieldRefInput<$PrismaModel>
@@ -1929,6 +2014,57 @@ export type NestedEnumAdvanceTransactionTypeWithAggregatesFilter<$PrismaModel = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAdvanceTransactionTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAdvanceTransactionTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.VirtualDebitCardTxType | Prisma.EnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel> | $Enums.VirtualDebitCardTxType
+}
+
+export type NestedEnumVirtualDebitCardTxTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.VirtualDebitCardTxType | Prisma.EnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.VirtualDebitCardTxType[] | Prisma.ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumVirtualDebitCardTxTypeWithAggregatesFilter<$PrismaModel> | $Enums.VirtualDebitCardTxType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumVirtualDebitCardTxTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumSimpleRequisitionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionStatus | Prisma.EnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel> | $Enums.SimpleRequisitionStatus
+}
+
+export type NestedEnumSimpleRequisitionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionStatus | Prisma.EnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionStatus[] | Prisma.ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SimpleRequisitionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSimpleRequisitionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionCategory | Prisma.EnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel> | $Enums.SimpleRequisitionCategory
+}
+
+export type NestedEnumSimpleRequisitionCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SimpleRequisitionCategory | Prisma.EnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SimpleRequisitionCategory[] | Prisma.ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSimpleRequisitionCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SimpleRequisitionCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSimpleRequisitionCategoryFilter<$PrismaModel>
 }
 
 

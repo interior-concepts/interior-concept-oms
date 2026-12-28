@@ -42,6 +42,10 @@ export type ConveyanceBillMinAggregateOutputType = {
   to: string | null
   mode: string | null
   purpose: string | null
+  mealTime: string | null
+  snacks: string | null
+  phoneNumber: string | null
+  mobileType: string | null
   amount: number | null
   createdAt: Date | null
 }
@@ -54,6 +58,10 @@ export type ConveyanceBillMaxAggregateOutputType = {
   to: string | null
   mode: string | null
   purpose: string | null
+  mealTime: string | null
+  snacks: string | null
+  phoneNumber: string | null
+  mobileType: string | null
   amount: number | null
   createdAt: Date | null
 }
@@ -66,6 +74,10 @@ export type ConveyanceBillCountAggregateOutputType = {
   to: number
   mode: number
   purpose: number
+  mealTime: number
+  snacks: number
+  phoneNumber: number
+  mobileType: number
   amount: number
   createdAt: number
   _all: number
@@ -88,6 +100,10 @@ export type ConveyanceBillMinAggregateInputType = {
   to?: true
   mode?: true
   purpose?: true
+  mealTime?: true
+  snacks?: true
+  phoneNumber?: true
+  mobileType?: true
   amount?: true
   createdAt?: true
 }
@@ -100,6 +116,10 @@ export type ConveyanceBillMaxAggregateInputType = {
   to?: true
   mode?: true
   purpose?: true
+  mealTime?: true
+  snacks?: true
+  phoneNumber?: true
+  mobileType?: true
   amount?: true
   createdAt?: true
 }
@@ -112,6 +132,10 @@ export type ConveyanceBillCountAggregateInputType = {
   to?: true
   mode?: true
   purpose?: true
+  mealTime?: true
+  snacks?: true
+  phoneNumber?: true
+  mobileType?: true
   amount?: true
   createdAt?: true
   _all?: true
@@ -211,6 +235,10 @@ export type ConveyanceBillGroupByOutputType = {
   to: string
   mode: string
   purpose: string
+  mealTime: string | null
+  snacks: string | null
+  phoneNumber: string | null
+  mobileType: string | null
   amount: number
   createdAt: Date
   _count: ConveyanceBillCountAggregateOutputType | null
@@ -246,6 +274,10 @@ export type ConveyanceBillWhereInput = {
   to?: Prisma.StringFilter<"ConveyanceBill"> | string
   mode?: Prisma.StringFilter<"ConveyanceBill"> | string
   purpose?: Prisma.StringFilter<"ConveyanceBill"> | string
+  mealTime?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  snacks?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  phoneNumber?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  mobileType?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
   amount?: Prisma.FloatFilter<"ConveyanceBill"> | number
   createdAt?: Prisma.DateTimeFilter<"ConveyanceBill"> | Date | string
   request?: Prisma.XOR<Prisma.ConveyanceRequestScalarRelationFilter, Prisma.ConveyanceRequestWhereInput>
@@ -259,6 +291,10 @@ export type ConveyanceBillOrderByWithRelationInput = {
   to?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  mealTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  snacks?: Prisma.SortOrderInput | Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  mobileType?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   request?: Prisma.ConveyanceRequestOrderByWithRelationInput
@@ -275,6 +311,10 @@ export type ConveyanceBillWhereUniqueInput = Prisma.AtLeast<{
   to?: Prisma.StringFilter<"ConveyanceBill"> | string
   mode?: Prisma.StringFilter<"ConveyanceBill"> | string
   purpose?: Prisma.StringFilter<"ConveyanceBill"> | string
+  mealTime?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  snacks?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  phoneNumber?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  mobileType?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
   amount?: Prisma.FloatFilter<"ConveyanceBill"> | number
   createdAt?: Prisma.DateTimeFilter<"ConveyanceBill"> | Date | string
   request?: Prisma.XOR<Prisma.ConveyanceRequestScalarRelationFilter, Prisma.ConveyanceRequestWhereInput>
@@ -288,6 +328,10 @@ export type ConveyanceBillOrderByWithAggregationInput = {
   to?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  mealTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  snacks?: Prisma.SortOrderInput | Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  mobileType?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ConveyanceBillCountOrderByAggregateInput
@@ -308,6 +352,10 @@ export type ConveyanceBillScalarWhereWithAggregatesInput = {
   to?: Prisma.StringWithAggregatesFilter<"ConveyanceBill"> | string
   mode?: Prisma.StringWithAggregatesFilter<"ConveyanceBill"> | string
   purpose?: Prisma.StringWithAggregatesFilter<"ConveyanceBill"> | string
+  mealTime?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceBill"> | string | null
+  snacks?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceBill"> | string | null
+  phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceBill"> | string | null
+  mobileType?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceBill"> | string | null
   amount?: Prisma.FloatWithAggregatesFilter<"ConveyanceBill"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ConveyanceBill"> | Date | string
 }
@@ -319,6 +367,10 @@ export type ConveyanceBillCreateInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
   request: Prisma.ConveyanceRequestCreateNestedOneWithoutBillsInput
@@ -332,6 +384,10 @@ export type ConveyanceBillUncheckedCreateInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
 }
@@ -343,6 +399,10 @@ export type ConveyanceBillUpdateInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   request?: Prisma.ConveyanceRequestUpdateOneRequiredWithoutBillsNestedInput
@@ -356,6 +416,10 @@ export type ConveyanceBillUncheckedUpdateInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -368,6 +432,10 @@ export type ConveyanceBillCreateManyInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
 }
@@ -379,6 +447,10 @@ export type ConveyanceBillUpdateManyMutationInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -391,6 +463,10 @@ export type ConveyanceBillUncheckedUpdateManyInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -413,6 +489,10 @@ export type ConveyanceBillCountOrderByAggregateInput = {
   to?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  mealTime?: Prisma.SortOrder
+  snacks?: Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrder
+  mobileType?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -429,6 +509,10 @@ export type ConveyanceBillMaxOrderByAggregateInput = {
   to?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  mealTime?: Prisma.SortOrder
+  snacks?: Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrder
+  mobileType?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -441,6 +525,10 @@ export type ConveyanceBillMinOrderByAggregateInput = {
   to?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
+  mealTime?: Prisma.SortOrder
+  snacks?: Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrder
+  mobileType?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -498,6 +586,10 @@ export type ConveyanceBillCreateWithoutRequestInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
 }
@@ -509,6 +601,10 @@ export type ConveyanceBillUncheckedCreateWithoutRequestInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
 }
@@ -550,6 +646,10 @@ export type ConveyanceBillScalarWhereInput = {
   to?: Prisma.StringFilter<"ConveyanceBill"> | string
   mode?: Prisma.StringFilter<"ConveyanceBill"> | string
   purpose?: Prisma.StringFilter<"ConveyanceBill"> | string
+  mealTime?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  snacks?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  phoneNumber?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
+  mobileType?: Prisma.StringNullableFilter<"ConveyanceBill"> | string | null
   amount?: Prisma.FloatFilter<"ConveyanceBill"> | number
   createdAt?: Prisma.DateTimeFilter<"ConveyanceBill"> | Date | string
 }
@@ -561,6 +661,10 @@ export type ConveyanceBillCreateManyRequestInput = {
   to: string
   mode: string
   purpose: string
+  mealTime?: string | null
+  snacks?: string | null
+  phoneNumber?: string | null
+  mobileType?: string | null
   amount: number
   createdAt?: Date | string
 }
@@ -572,6 +676,10 @@ export type ConveyanceBillUpdateWithoutRequestInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -583,6 +691,10 @@ export type ConveyanceBillUncheckedUpdateWithoutRequestInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -594,6 +706,10 @@ export type ConveyanceBillUncheckedUpdateManyWithoutRequestInput = {
   to?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  mealTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snacks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -608,6 +724,10 @@ export type ConveyanceBillSelect<ExtArgs extends runtime.Types.Extensions.Intern
   to?: boolean
   mode?: boolean
   purpose?: boolean
+  mealTime?: boolean
+  snacks?: boolean
+  phoneNumber?: boolean
+  mobileType?: boolean
   amount?: boolean
   createdAt?: boolean
   request?: boolean | Prisma.ConveyanceRequestDefaultArgs<ExtArgs>
@@ -621,6 +741,10 @@ export type ConveyanceBillSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   to?: boolean
   mode?: boolean
   purpose?: boolean
+  mealTime?: boolean
+  snacks?: boolean
+  phoneNumber?: boolean
+  mobileType?: boolean
   amount?: boolean
   createdAt?: boolean
   request?: boolean | Prisma.ConveyanceRequestDefaultArgs<ExtArgs>
@@ -634,6 +758,10 @@ export type ConveyanceBillSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   to?: boolean
   mode?: boolean
   purpose?: boolean
+  mealTime?: boolean
+  snacks?: boolean
+  phoneNumber?: boolean
+  mobileType?: boolean
   amount?: boolean
   createdAt?: boolean
   request?: boolean | Prisma.ConveyanceRequestDefaultArgs<ExtArgs>
@@ -647,11 +775,15 @@ export type ConveyanceBillSelectScalar = {
   to?: boolean
   mode?: boolean
   purpose?: boolean
+  mealTime?: boolean
+  snacks?: boolean
+  phoneNumber?: boolean
+  mobileType?: boolean
   amount?: boolean
   createdAt?: boolean
 }
 
-export type ConveyanceBillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestId" | "date" | "from" | "to" | "mode" | "purpose" | "amount" | "createdAt", ExtArgs["result"]["conveyanceBill"]>
+export type ConveyanceBillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestId" | "date" | "from" | "to" | "mode" | "purpose" | "mealTime" | "snacks" | "phoneNumber" | "mobileType" | "amount" | "createdAt", ExtArgs["result"]["conveyanceBill"]>
 export type ConveyanceBillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   request?: boolean | Prisma.ConveyanceRequestDefaultArgs<ExtArgs>
 }
@@ -675,6 +807,10 @@ export type $ConveyanceBillPayload<ExtArgs extends runtime.Types.Extensions.Inte
     to: string
     mode: string
     purpose: string
+    mealTime: string | null
+    snacks: string | null
+    phoneNumber: string | null
+    mobileType: string | null
     amount: number
     createdAt: Date
   }, ExtArgs["result"]["conveyanceBill"]>
@@ -1108,6 +1244,10 @@ export interface ConveyanceBillFieldRefs {
   readonly to: Prisma.FieldRef<"ConveyanceBill", 'String'>
   readonly mode: Prisma.FieldRef<"ConveyanceBill", 'String'>
   readonly purpose: Prisma.FieldRef<"ConveyanceBill", 'String'>
+  readonly mealTime: Prisma.FieldRef<"ConveyanceBill", 'String'>
+  readonly snacks: Prisma.FieldRef<"ConveyanceBill", 'String'>
+  readonly phoneNumber: Prisma.FieldRef<"ConveyanceBill", 'String'>
+  readonly mobileType: Prisma.FieldRef<"ConveyanceBill", 'String'>
   readonly amount: Prisma.FieldRef<"ConveyanceBill", 'Float'>
   readonly createdAt: Prisma.FieldRef<"ConveyanceBill", 'DateTime'>
 }

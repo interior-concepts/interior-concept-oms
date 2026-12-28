@@ -19,6 +19,15 @@ export const VisitType = {
 export type VisitType = (typeof VisitType)[keyof typeof VisitType]
 
 
+export const ConveyanceCategory = {
+  TRAVEL: 'TRAVEL',
+  FOOD: 'FOOD',
+  MOBILE_BILL: 'MOBILE_BILL'
+} as const
+
+export type ConveyanceCategory = (typeof ConveyanceCategory)[keyof typeof ConveyanceCategory]
+
+
 export const LeadAssignmentDepartment = {
   SR_CRM: 'SR_CRM',
   JR_CRM: 'JR_CRM',
@@ -532,3 +541,30 @@ export const AdvanceTransactionType = {
 } as const
 
 export type AdvanceTransactionType = (typeof AdvanceTransactionType)[keyof typeof AdvanceTransactionType]
+
+
+export const VirtualDebitCardTxType = {
+  LOAD: 'LOAD',
+  EXPENSE: 'EXPENSE',
+  RETURN: 'RETURN'
+} as const
+
+export type VirtualDebitCardTxType = (typeof VirtualDebitCardTxType)[keyof typeof VirtualDebitCardTxType]
+
+
+export const SimpleRequisitionCategory = {
+  WALL_PANELLING: 'WALL_PANELLING',
+  CABINETS: 'CABINETS'
+} as const
+
+export type SimpleRequisitionCategory = (typeof SimpleRequisitionCategory)[keyof typeof SimpleRequisitionCategory]
+
+
+export const SimpleRequisitionStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  FULFILLED: 'FULFILLED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SimpleRequisitionStatus = (typeof SimpleRequisitionStatus)[keyof typeof SimpleRequisitionStatus]

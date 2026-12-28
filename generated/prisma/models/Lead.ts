@@ -430,8 +430,10 @@ export type LeadWhereInput = {
   vendorAgreements?: Prisma.VendorAgreementListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   materialRequisitions?: Prisma.MaterialRequisitionListRelationFilter
+  simpleRequisitions?: Prisma.SimpleRequisitionListRelationFilter
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionListRelationFilter
   siteDeliveryLogs?: Prisma.SiteDeliveryLogListRelationFilter
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionListRelationFilter
 }
 
 export type LeadOrderByWithRelationInput = {
@@ -488,8 +490,10 @@ export type LeadOrderByWithRelationInput = {
   vendorAgreements?: Prisma.VendorAgreementOrderByRelationAggregateInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   materialRequisitions?: Prisma.MaterialRequisitionOrderByRelationAggregateInput
+  simpleRequisitions?: Prisma.SimpleRequisitionOrderByRelationAggregateInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionOrderByRelationAggregateInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogOrderByRelationAggregateInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionOrderByRelationAggregateInput
 }
 
 export type LeadWhereUniqueInput = Prisma.AtLeast<{
@@ -549,8 +553,10 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   vendorAgreements?: Prisma.VendorAgreementListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   materialRequisitions?: Prisma.MaterialRequisitionListRelationFilter
+  simpleRequisitions?: Prisma.SimpleRequisitionListRelationFilter
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionListRelationFilter
   siteDeliveryLogs?: Prisma.SiteDeliveryLogListRelationFilter
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionListRelationFilter
 }, "id" | "phone">
 
 export type LeadOrderByWithAggregationInput = {
@@ -673,8 +679,10 @@ export type LeadCreateInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateInput = {
@@ -729,8 +737,10 @@ export type LeadUncheckedCreateInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUpdateInput = {
@@ -785,8 +795,10 @@ export type LeadUpdateInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateInput = {
@@ -841,8 +853,10 @@ export type LeadUncheckedUpdateInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateManyInput = {
@@ -1469,10 +1483,12 @@ export type LeadCreateNestedOneWithoutVendorAgreementsInput = {
   connect?: Prisma.LeadWhereUniqueInput
 }
 
-export type LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput = {
+export type LeadUpdateOneWithoutVendorAgreementsNestedInput = {
   create?: Prisma.XOR<Prisma.LeadCreateWithoutVendorAgreementsInput, Prisma.LeadUncheckedCreateWithoutVendorAgreementsInput>
   connectOrCreate?: Prisma.LeadCreateOrConnectWithoutVendorAgreementsInput
   upsert?: Prisma.LeadUpsertWithoutVendorAgreementsInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
   connect?: Prisma.LeadWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutVendorAgreementsInput, Prisma.LeadUpdateWithoutVendorAgreementsInput>, Prisma.LeadUncheckedUpdateWithoutVendorAgreementsInput>
 }
@@ -1565,6 +1581,36 @@ export type LeadUpdateOneRequiredWithoutQuotationWorkActivityLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutQuotationWorkActivityLogsInput, Prisma.LeadUpdateWithoutQuotationWorkActivityLogsInput>, Prisma.LeadUncheckedUpdateWithoutQuotationWorkActivityLogsInput>
 }
 
+export type LeadCreateNestedOneWithoutVirtualDebitCardTxsInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutVirtualDebitCardTxsInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutVirtualDebitCardTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutVirtualDebitCardTxsInput
+  upsert?: Prisma.LeadUpsertWithoutVirtualDebitCardTxsInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutVirtualDebitCardTxsInput, Prisma.LeadUpdateWithoutVirtualDebitCardTxsInput>, Prisma.LeadUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+}
+
+export type LeadCreateNestedOneWithoutSimpleRequisitionsInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedCreateWithoutSimpleRequisitionsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSimpleRequisitionsInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneRequiredWithoutSimpleRequisitionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedCreateWithoutSimpleRequisitionsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSimpleRequisitionsInput
+  upsert?: Prisma.LeadUpsertWithoutSimpleRequisitionsInput
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutSimpleRequisitionsInput, Prisma.LeadUpdateWithoutSimpleRequisitionsInput>, Prisma.LeadUncheckedUpdateWithoutSimpleRequisitionsInput>
+}
+
 export type LeadCreateWithoutAssignmentsInput = {
   id?: string
   name: string
@@ -1616,8 +1662,10 @@ export type LeadCreateWithoutAssignmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAssignmentsInput = {
@@ -1671,8 +1719,10 @@ export type LeadUncheckedCreateWithoutAssignmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAssignmentsInput = {
@@ -1742,8 +1792,10 @@ export type LeadUpdateWithoutAssignmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAssignmentsInput = {
@@ -1797,8 +1849,10 @@ export type LeadUncheckedUpdateWithoutAssignmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutStatusHistoryInput = {
@@ -1852,8 +1906,10 @@ export type LeadCreateWithoutStatusHistoryInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutStatusHistoryInput = {
@@ -1907,8 +1963,10 @@ export type LeadUncheckedCreateWithoutStatusHistoryInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutStatusHistoryInput = {
@@ -1978,8 +2036,10 @@ export type LeadUpdateWithoutStatusHistoryInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
@@ -2033,8 +2093,10 @@ export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutActivitiesInput = {
@@ -2088,8 +2150,10 @@ export type LeadCreateWithoutActivitiesInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutActivitiesInput = {
@@ -2143,8 +2207,10 @@ export type LeadUncheckedCreateWithoutActivitiesInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutActivitiesInput = {
@@ -2214,8 +2280,10 @@ export type LeadUpdateWithoutActivitiesInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutActivitiesInput = {
@@ -2269,8 +2337,10 @@ export type LeadUncheckedUpdateWithoutActivitiesInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutFollowUpsInput = {
@@ -2324,8 +2394,10 @@ export type LeadCreateWithoutFollowUpsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutFollowUpsInput = {
@@ -2379,8 +2451,10 @@ export type LeadUncheckedCreateWithoutFollowUpsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutFollowUpsInput = {
@@ -2450,8 +2524,10 @@ export type LeadUpdateWithoutFollowUpsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutFollowUpsInput = {
@@ -2505,8 +2581,10 @@ export type LeadUncheckedUpdateWithoutFollowUpsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutNotesInput = {
@@ -2560,8 +2638,10 @@ export type LeadCreateWithoutNotesInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutNotesInput = {
@@ -2615,8 +2695,10 @@ export type LeadUncheckedCreateWithoutNotesInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutNotesInput = {
@@ -2686,8 +2768,10 @@ export type LeadUpdateWithoutNotesInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutNotesInput = {
@@ -2741,8 +2825,10 @@ export type LeadUncheckedUpdateWithoutNotesInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutAssigneeInput = {
@@ -2796,8 +2882,10 @@ export type LeadCreateWithoutAssigneeInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAssigneeInput = {
@@ -2851,8 +2939,10 @@ export type LeadUncheckedCreateWithoutAssigneeInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAssigneeInput = {
@@ -2916,8 +3006,10 @@ export type LeadCreateWithoutPrimaryOwnerInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutPrimaryOwnerInput = {
@@ -2971,8 +3063,10 @@ export type LeadUncheckedCreateWithoutPrimaryOwnerInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutPrimaryOwnerInput = {
@@ -3101,8 +3195,10 @@ export type LeadCreateWithoutAgreementValueLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAgreementValueLogsInput = {
@@ -3156,8 +3252,10 @@ export type LeadUncheckedCreateWithoutAgreementValueLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAgreementValueLogsInput = {
@@ -3227,8 +3325,10 @@ export type LeadUpdateWithoutAgreementValueLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAgreementValueLogsInput = {
@@ -3282,8 +3382,10 @@ export type LeadUncheckedUpdateWithoutAgreementValueLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutPhaseTasksInput = {
@@ -3337,8 +3439,10 @@ export type LeadCreateWithoutPhaseTasksInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutPhaseTasksInput = {
@@ -3392,8 +3496,10 @@ export type LeadUncheckedCreateWithoutPhaseTasksInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutPhaseTasksInput = {
@@ -3463,8 +3569,10 @@ export type LeadUpdateWithoutPhaseTasksInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutPhaseTasksInput = {
@@ -3518,8 +3626,10 @@ export type LeadUncheckedUpdateWithoutPhaseTasksInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutJrArchitectRequestsInput = {
@@ -3573,8 +3683,10 @@ export type LeadCreateWithoutJrArchitectRequestsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutJrArchitectRequestsInput = {
@@ -3628,8 +3740,10 @@ export type LeadUncheckedCreateWithoutJrArchitectRequestsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutJrArchitectRequestsInput = {
@@ -3699,8 +3813,10 @@ export type LeadUpdateWithoutJrArchitectRequestsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutJrArchitectRequestsInput = {
@@ -3754,8 +3870,10 @@ export type LeadUncheckedUpdateWithoutJrArchitectRequestsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutMeetingEventsInput = {
@@ -3809,8 +3927,10 @@ export type LeadCreateWithoutMeetingEventsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutMeetingEventsInput = {
@@ -3864,8 +3984,10 @@ export type LeadUncheckedCreateWithoutMeetingEventsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutMeetingEventsInput = {
@@ -3935,8 +4057,10 @@ export type LeadUpdateWithoutMeetingEventsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutMeetingEventsInput = {
@@ -3990,8 +4114,10 @@ export type LeadUncheckedUpdateWithoutMeetingEventsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutCadWorkSubmissionsInput = {
@@ -4045,8 +4171,10 @@ export type LeadCreateWithoutCadWorkSubmissionsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutCadWorkSubmissionsInput = {
@@ -4100,8 +4228,10 @@ export type LeadUncheckedCreateWithoutCadWorkSubmissionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutCadWorkSubmissionsInput = {
@@ -4171,8 +4301,10 @@ export type LeadUpdateWithoutCadWorkSubmissionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutCadWorkSubmissionsInput = {
@@ -4226,8 +4358,10 @@ export type LeadUncheckedUpdateWithoutCadWorkSubmissionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutQuotationDraftsInput = {
@@ -4281,8 +4415,10 @@ export type LeadCreateWithoutQuotationDraftsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutQuotationDraftsInput = {
@@ -4336,8 +4472,10 @@ export type LeadUncheckedCreateWithoutQuotationDraftsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutQuotationDraftsInput = {
@@ -4407,8 +4545,10 @@ export type LeadUpdateWithoutQuotationDraftsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutQuotationDraftsInput = {
@@ -4462,8 +4602,10 @@ export type LeadUncheckedUpdateWithoutQuotationDraftsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutAgreementDocumentInput = {
@@ -4517,8 +4659,10 @@ export type LeadCreateWithoutAgreementDocumentInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAgreementDocumentInput = {
@@ -4572,8 +4716,10 @@ export type LeadUncheckedCreateWithoutAgreementDocumentInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAgreementDocumentInput = {
@@ -4643,8 +4789,10 @@ export type LeadUpdateWithoutAgreementDocumentInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAgreementDocumentInput = {
@@ -4698,8 +4846,10 @@ export type LeadUncheckedUpdateWithoutAgreementDocumentInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutFurnitureQuotationDraftInput = {
@@ -4753,8 +4903,10 @@ export type LeadCreateWithoutFurnitureQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutFurnitureQuotationDraftInput = {
@@ -4808,8 +4960,10 @@ export type LeadUncheckedCreateWithoutFurnitureQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutFurnitureQuotationDraftInput = {
@@ -4879,8 +5033,10 @@ export type LeadUpdateWithoutFurnitureQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutFurnitureQuotationDraftInput = {
@@ -4934,8 +5090,10 @@ export type LeadUncheckedUpdateWithoutFurnitureQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutElectricalQuotationDraftInput = {
@@ -4989,8 +5147,10 @@ export type LeadCreateWithoutElectricalQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutElectricalQuotationDraftInput = {
@@ -5044,8 +5204,10 @@ export type LeadUncheckedCreateWithoutElectricalQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutElectricalQuotationDraftInput = {
@@ -5115,8 +5277,10 @@ export type LeadUpdateWithoutElectricalQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutElectricalQuotationDraftInput = {
@@ -5170,8 +5334,10 @@ export type LeadUncheckedUpdateWithoutElectricalQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutPartialQuotationDraftInput = {
@@ -5225,8 +5391,10 @@ export type LeadCreateWithoutPartialQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutPartialQuotationDraftInput = {
@@ -5280,8 +5448,10 @@ export type LeadUncheckedCreateWithoutPartialQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutPartialQuotationDraftInput = {
@@ -5351,8 +5521,10 @@ export type LeadUpdateWithoutPartialQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutPartialQuotationDraftInput = {
@@ -5406,8 +5578,10 @@ export type LeadUncheckedUpdateWithoutPartialQuotationDraftInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutVisitsInput = {
@@ -5461,8 +5635,10 @@ export type LeadCreateWithoutVisitsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutVisitsInput = {
@@ -5516,8 +5692,10 @@ export type LeadUncheckedCreateWithoutVisitsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutVisitsInput = {
@@ -5587,8 +5765,10 @@ export type LeadUpdateWithoutVisitsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutVisitsInput = {
@@ -5642,8 +5822,10 @@ export type LeadUncheckedUpdateWithoutVisitsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutAttachmentsInput = {
@@ -5697,8 +5879,10 @@ export type LeadCreateWithoutAttachmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAttachmentsInput = {
@@ -5752,8 +5936,10 @@ export type LeadUncheckedCreateWithoutAttachmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAttachmentsInput = {
@@ -5823,8 +6009,10 @@ export type LeadUpdateWithoutAttachmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAttachmentsInput = {
@@ -5878,8 +6066,10 @@ export type LeadUncheckedUpdateWithoutAttachmentsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutNotificationsInput = {
@@ -5933,8 +6123,10 @@ export type LeadCreateWithoutNotificationsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutNotificationsInput = {
@@ -5988,8 +6180,10 @@ export type LeadUncheckedCreateWithoutNotificationsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutNotificationsInput = {
@@ -6059,8 +6253,10 @@ export type LeadUpdateWithoutNotificationsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutNotificationsInput = {
@@ -6114,8 +6310,10 @@ export type LeadUncheckedUpdateWithoutNotificationsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutTransactionsInput = {
@@ -6169,8 +6367,10 @@ export type LeadCreateWithoutTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutTransactionsInput = {
@@ -6224,8 +6424,10 @@ export type LeadUncheckedCreateWithoutTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutTransactionsInput = {
@@ -6295,8 +6497,10 @@ export type LeadUpdateWithoutTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutTransactionsInput = {
@@ -6350,8 +6554,10 @@ export type LeadUncheckedUpdateWithoutTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutVendorAgreementsInput = {
@@ -6405,8 +6611,10 @@ export type LeadCreateWithoutVendorAgreementsInput = {
   visits?: Prisma.VisitCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutVendorAgreementsInput = {
@@ -6460,8 +6668,10 @@ export type LeadUncheckedCreateWithoutVendorAgreementsInput = {
   visits?: Prisma.VisitUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutVendorAgreementsInput = {
@@ -6531,8 +6741,10 @@ export type LeadUpdateWithoutVendorAgreementsInput = {
   visits?: Prisma.VisitUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutVendorAgreementsInput = {
@@ -6586,8 +6798,10 @@ export type LeadUncheckedUpdateWithoutVendorAgreementsInput = {
   visits?: Prisma.VisitUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutStockMovementsInput = {
@@ -6641,8 +6855,10 @@ export type LeadCreateWithoutStockMovementsInput = {
   visits?: Prisma.VisitCreateNestedManyWithoutLeadInput
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutStockMovementsInput = {
@@ -6696,8 +6912,10 @@ export type LeadUncheckedCreateWithoutStockMovementsInput = {
   visits?: Prisma.VisitUncheckedCreateNestedManyWithoutLeadInput
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutStockMovementsInput = {
@@ -6767,8 +6985,10 @@ export type LeadUpdateWithoutStockMovementsInput = {
   visits?: Prisma.VisitUpdateManyWithoutLeadNestedInput
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutStockMovementsInput = {
@@ -6822,8 +7042,10 @@ export type LeadUncheckedUpdateWithoutStockMovementsInput = {
   visits?: Prisma.VisitUncheckedUpdateManyWithoutLeadNestedInput
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutMaterialRequisitionsInput = {
@@ -6877,8 +7099,10 @@ export type LeadCreateWithoutMaterialRequisitionsInput = {
   visits?: Prisma.VisitCreateNestedManyWithoutLeadInput
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutMaterialRequisitionsInput = {
@@ -6932,8 +7156,10 @@ export type LeadUncheckedCreateWithoutMaterialRequisitionsInput = {
   visits?: Prisma.VisitUncheckedCreateNestedManyWithoutLeadInput
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutMaterialRequisitionsInput = {
@@ -7003,8 +7229,10 @@ export type LeadUpdateWithoutMaterialRequisitionsInput = {
   visits?: Prisma.VisitUpdateManyWithoutLeadNestedInput
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutMaterialRequisitionsInput = {
@@ -7058,8 +7286,10 @@ export type LeadUncheckedUpdateWithoutMaterialRequisitionsInput = {
   visits?: Prisma.VisitUncheckedUpdateManyWithoutLeadNestedInput
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutProcurementWalletTransactionsInput = {
@@ -7114,7 +7344,9 @@ export type LeadCreateWithoutProcurementWalletTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutProcurementWalletTransactionsInput = {
@@ -7169,7 +7401,9 @@ export type LeadUncheckedCreateWithoutProcurementWalletTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutProcurementWalletTransactionsInput = {
@@ -7240,7 +7474,9 @@ export type LeadUpdateWithoutProcurementWalletTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutProcurementWalletTransactionsInput = {
@@ -7295,7 +7531,9 @@ export type LeadUncheckedUpdateWithoutProcurementWalletTransactionsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutSiteDeliveryLogsInput = {
@@ -7350,7 +7588,9 @@ export type LeadCreateWithoutSiteDeliveryLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutSiteDeliveryLogsInput = {
@@ -7405,7 +7645,9 @@ export type LeadUncheckedCreateWithoutSiteDeliveryLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutSiteDeliveryLogsInput = {
@@ -7476,7 +7718,9 @@ export type LeadUpdateWithoutSiteDeliveryLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutSiteDeliveryLogsInput = {
@@ -7531,7 +7775,9 @@ export type LeadUncheckedUpdateWithoutSiteDeliveryLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutQuotationDailyWorkReportsInput = {
@@ -7585,8 +7831,10 @@ export type LeadCreateWithoutQuotationDailyWorkReportsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
@@ -7640,8 +7888,10 @@ export type LeadUncheckedCreateWithoutQuotationDailyWorkReportsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutQuotationDailyWorkReportsInput = {
@@ -7711,8 +7961,10 @@ export type LeadUpdateWithoutQuotationDailyWorkReportsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
@@ -7766,8 +8018,10 @@ export type LeadUncheckedUpdateWithoutQuotationDailyWorkReportsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutQuotationWorkActivityLogsInput = {
@@ -7821,8 +8075,10 @@ export type LeadCreateWithoutQuotationWorkActivityLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
@@ -7876,8 +8132,10 @@ export type LeadUncheckedCreateWithoutQuotationWorkActivityLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutQuotationWorkActivityLogsInput = {
@@ -7947,8 +8205,10 @@ export type LeadUpdateWithoutQuotationWorkActivityLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
@@ -8002,8 +8262,498 @@ export type LeadUncheckedUpdateWithoutQuotationWorkActivityLogsInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutVirtualDebitCardTxsInput = {
+  id?: string
+  name: string
+  clientId?: string | null
+  phone?: string | null
+  email?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  budget?: number | null
+  location?: string | null
+  remarks?: string | null
+  source?: string | null
+  stage?: $Enums.LeadStage
+  subStatus?: $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: $Enums.LeadPrimaryOwnerDepartment | null
+  quotationType?: string | null
+  agreementType?: string | null
+  agreementValue?: number | null
+  accountStatus?: $Enums.AccountStatus | null
+  isInstantQuotation?: boolean
+  agreementSqft?: number | null
+  initialAgreementValue?: number | null
+  sentiment?: $Enums.ClientSentiment | null
+  objection?: $Enums.ClientObjection | null
+  objectionNote?: string | null
+  lastContactedAt?: Date | string | null
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutLeadInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutLeadInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutLeadInput
+  assignee?: Prisma.UserCreateNestedOneWithoutLeadsInput
+  primaryOwner?: Prisma.UserCreateNestedOneWithoutPrimaryOwnedLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  attachments?: Prisma.LeadAttachmentCreateNestedManyWithoutLeadInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutLeadInput
+  meetingEvents?: Prisma.LeadMeetingEventCreateNestedManyWithoutLeadInput
+  phaseTasks?: Prisma.LeadPhaseTaskCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  notes?: Prisma.NoteCreateNestedManyWithoutLeadInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
+  quotationDrafts?: Prisma.QuotationDraftCreateNestedManyWithoutLeadInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutLeadInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutLeadInput
+  agreementDocument?: Prisma.AgreementDocumentCreateNestedOneWithoutLeadInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftCreateNestedOneWithoutLeadInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftCreateNestedOneWithoutLeadInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftCreateNestedOneWithoutLeadInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutLeadInput
+  visits?: Prisma.VisitCreateNestedManyWithoutLeadInput
+  vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
+  materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionCreateNestedManyWithoutLeadInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutVirtualDebitCardTxsInput = {
+  id?: string
+  name: string
+  clientId?: string | null
+  phone?: string | null
+  email?: string | null
+  assignedTo?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  budget?: number | null
+  location?: string | null
+  remarks?: string | null
+  source?: string | null
+  stage?: $Enums.LeadStage
+  subStatus?: $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: $Enums.LeadPrimaryOwnerDepartment | null
+  primaryOwnerUserId?: string | null
+  quotationType?: string | null
+  agreementType?: string | null
+  agreementValue?: number | null
+  accountStatus?: $Enums.AccountStatus | null
+  isInstantQuotation?: boolean
+  agreementSqft?: number | null
+  initialAgreementValue?: number | null
+  sentiment?: $Enums.ClientSentiment | null
+  objection?: $Enums.ClientObjection | null
+  objectionNote?: string | null
+  lastContactedAt?: Date | string | null
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutLeadInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutLeadInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutLeadInput
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  attachments?: Prisma.LeadAttachmentUncheckedCreateNestedManyWithoutLeadInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutLeadInput
+  meetingEvents?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutLeadInput
+  phaseTasks?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutLeadInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLeadInput
+  quotationDrafts?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutLeadInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutLeadInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutLeadInput
+  agreementDocument?: Prisma.AgreementDocumentUncheckedCreateNestedOneWithoutLeadInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutLeadInput
+  visits?: Prisma.VisitUncheckedCreateNestedManyWithoutLeadInput
+  vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
+  materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutVirtualDebitCardTxsInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedCreateWithoutVirtualDebitCardTxsInput>
+}
+
+export type LeadUpsertWithoutVirtualDebitCardTxsInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedCreateWithoutVirtualDebitCardTxsInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutVirtualDebitCardTxsInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutVirtualDebitCardTxsInput, Prisma.LeadUncheckedUpdateWithoutVirtualDebitCardTxsInput>
+}
+
+export type LeadUpdateWithoutVirtualDebitCardTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  budget?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumLeadStageFieldUpdateOperationsInput | $Enums.LeadStage
+  subStatus?: Prisma.NullableEnumLeadSubStatusFieldUpdateOperationsInput | $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: Prisma.NullableEnumLeadPrimaryOwnerDepartmentFieldUpdateOperationsInput | $Enums.LeadPrimaryOwnerDepartment | null
+  quotationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountStatus?: Prisma.NullableEnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus | null
+  isInstantQuotation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  agreementSqft?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  initialAgreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sentiment?: Prisma.NullableEnumClientSentimentFieldUpdateOperationsInput | $Enums.ClientSentiment | null
+  objection?: Prisma.NullableEnumClientObjectionFieldUpdateOperationsInput | $Enums.ClientObjection | null
+  objectionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUpdateManyWithoutLeadNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutLeadNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutLeadNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutLeadsNestedInput
+  primaryOwner?: Prisma.UserUpdateOneWithoutPrimaryOwnedLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  attachments?: Prisma.LeadAttachmentUpdateManyWithoutLeadNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutLeadNestedInput
+  meetingEvents?: Prisma.LeadMeetingEventUpdateManyWithoutLeadNestedInput
+  phaseTasks?: Prisma.LeadPhaseTaskUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutLeadNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
+  quotationDrafts?: Prisma.QuotationDraftUpdateManyWithoutLeadNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutLeadNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutLeadNestedInput
+  agreementDocument?: Prisma.AgreementDocumentUpdateOneWithoutLeadNestedInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUpdateOneWithoutLeadNestedInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUpdateOneWithoutLeadNestedInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUpdateOneWithoutLeadNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutLeadNestedInput
+  visits?: Prisma.VisitUpdateManyWithoutLeadNestedInput
+  vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
+  materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutVirtualDebitCardTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  budget?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumLeadStageFieldUpdateOperationsInput | $Enums.LeadStage
+  subStatus?: Prisma.NullableEnumLeadSubStatusFieldUpdateOperationsInput | $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: Prisma.NullableEnumLeadPrimaryOwnerDepartmentFieldUpdateOperationsInput | $Enums.LeadPrimaryOwnerDepartment | null
+  primaryOwnerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quotationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountStatus?: Prisma.NullableEnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus | null
+  isInstantQuotation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  agreementSqft?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  initialAgreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sentiment?: Prisma.NullableEnumClientSentimentFieldUpdateOperationsInput | $Enums.ClientSentiment | null
+  objection?: Prisma.NullableEnumClientObjectionFieldUpdateOperationsInput | $Enums.ClientObjection | null
+  objectionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutLeadNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutLeadNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutLeadNestedInput
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  attachments?: Prisma.LeadAttachmentUncheckedUpdateManyWithoutLeadNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutLeadNestedInput
+  meetingEvents?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutLeadNestedInput
+  phaseTasks?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutLeadNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLeadNestedInput
+  quotationDrafts?: Prisma.QuotationDraftUncheckedUpdateManyWithoutLeadNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutLeadNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutLeadNestedInput
+  agreementDocument?: Prisma.AgreementDocumentUncheckedUpdateOneWithoutLeadNestedInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutLeadNestedInput
+  visits?: Prisma.VisitUncheckedUpdateManyWithoutLeadNestedInput
+  vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
+  materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutSimpleRequisitionsInput = {
+  id?: string
+  name: string
+  clientId?: string | null
+  phone?: string | null
+  email?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  budget?: number | null
+  location?: string | null
+  remarks?: string | null
+  source?: string | null
+  stage?: $Enums.LeadStage
+  subStatus?: $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: $Enums.LeadPrimaryOwnerDepartment | null
+  quotationType?: string | null
+  agreementType?: string | null
+  agreementValue?: number | null
+  accountStatus?: $Enums.AccountStatus | null
+  isInstantQuotation?: boolean
+  agreementSqft?: number | null
+  initialAgreementValue?: number | null
+  sentiment?: $Enums.ClientSentiment | null
+  objection?: $Enums.ClientObjection | null
+  objectionNote?: string | null
+  lastContactedAt?: Date | string | null
+  activities?: Prisma.ActivityLogCreateNestedManyWithoutLeadInput
+  agreementValueLogs?: Prisma.AgreementValueLogCreateNestedManyWithoutLeadInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.FollowUpCreateNestedManyWithoutLeadInput
+  assignee?: Prisma.UserCreateNestedOneWithoutLeadsInput
+  primaryOwner?: Prisma.UserCreateNestedOneWithoutPrimaryOwnedLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  attachments?: Prisma.LeadAttachmentCreateNestedManyWithoutLeadInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestCreateNestedManyWithoutLeadInput
+  meetingEvents?: Prisma.LeadMeetingEventCreateNestedManyWithoutLeadInput
+  phaseTasks?: Prisma.LeadPhaseTaskCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  notes?: Prisma.NoteCreateNestedManyWithoutLeadInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutLeadInput
+  quotationDrafts?: Prisma.QuotationDraftCreateNestedManyWithoutLeadInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportCreateNestedManyWithoutLeadInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogCreateNestedManyWithoutLeadInput
+  agreementDocument?: Prisma.AgreementDocumentCreateNestedOneWithoutLeadInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftCreateNestedOneWithoutLeadInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftCreateNestedOneWithoutLeadInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftCreateNestedOneWithoutLeadInput
+  transactions?: Prisma.TransactionCreateNestedManyWithoutLeadInput
+  visits?: Prisma.VisitCreateNestedManyWithoutLeadInput
+  vendorAgreements?: Prisma.VendorAgreementCreateNestedManyWithoutLeadInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutLeadInput
+  materialRequisitions?: Prisma.MaterialRequisitionCreateNestedManyWithoutLeadInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionCreateNestedManyWithoutLeadInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutSimpleRequisitionsInput = {
+  id?: string
+  name: string
+  clientId?: string | null
+  phone?: string | null
+  email?: string | null
+  assignedTo?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  budget?: number | null
+  location?: string | null
+  remarks?: string | null
+  source?: string | null
+  stage?: $Enums.LeadStage
+  subStatus?: $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: $Enums.LeadPrimaryOwnerDepartment | null
+  primaryOwnerUserId?: string | null
+  quotationType?: string | null
+  agreementType?: string | null
+  agreementValue?: number | null
+  accountStatus?: $Enums.AccountStatus | null
+  isInstantQuotation?: boolean
+  agreementSqft?: number | null
+  initialAgreementValue?: number | null
+  sentiment?: $Enums.ClientSentiment | null
+  objection?: $Enums.ClientObjection | null
+  objectionNote?: string | null
+  lastContactedAt?: Date | string | null
+  activities?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutLeadInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedCreateNestedManyWithoutLeadInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutLeadInput
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  attachments?: Prisma.LeadAttachmentUncheckedCreateNestedManyWithoutLeadInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedCreateNestedManyWithoutLeadInput
+  meetingEvents?: Prisma.LeadMeetingEventUncheckedCreateNestedManyWithoutLeadInput
+  phaseTasks?: Prisma.LeadPhaseTaskUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutLeadInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLeadInput
+  quotationDrafts?: Prisma.QuotationDraftUncheckedCreateNestedManyWithoutLeadInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedCreateNestedManyWithoutLeadInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedCreateNestedManyWithoutLeadInput
+  agreementDocument?: Prisma.AgreementDocumentUncheckedCreateNestedOneWithoutLeadInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUncheckedCreateNestedOneWithoutLeadInput
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutLeadInput
+  visits?: Prisma.VisitUncheckedCreateNestedManyWithoutLeadInput
+  vendorAgreements?: Prisma.VendorAgreementUncheckedCreateNestedManyWithoutLeadInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLeadInput
+  materialRequisitions?: Prisma.MaterialRequisitionUncheckedCreateNestedManyWithoutLeadInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedCreateNestedManyWithoutLeadInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedCreateNestedManyWithoutLeadInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutSimpleRequisitionsInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedCreateWithoutSimpleRequisitionsInput>
+}
+
+export type LeadUpsertWithoutSimpleRequisitionsInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedUpdateWithoutSimpleRequisitionsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedCreateWithoutSimpleRequisitionsInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutSimpleRequisitionsInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutSimpleRequisitionsInput, Prisma.LeadUncheckedUpdateWithoutSimpleRequisitionsInput>
+}
+
+export type LeadUpdateWithoutSimpleRequisitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  budget?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumLeadStageFieldUpdateOperationsInput | $Enums.LeadStage
+  subStatus?: Prisma.NullableEnumLeadSubStatusFieldUpdateOperationsInput | $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: Prisma.NullableEnumLeadPrimaryOwnerDepartmentFieldUpdateOperationsInput | $Enums.LeadPrimaryOwnerDepartment | null
+  quotationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountStatus?: Prisma.NullableEnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus | null
+  isInstantQuotation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  agreementSqft?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  initialAgreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sentiment?: Prisma.NullableEnumClientSentimentFieldUpdateOperationsInput | $Enums.ClientSentiment | null
+  objection?: Prisma.NullableEnumClientObjectionFieldUpdateOperationsInput | $Enums.ClientObjection | null
+  objectionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUpdateManyWithoutLeadNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUpdateManyWithoutLeadNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.FollowUpUpdateManyWithoutLeadNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutLeadsNestedInput
+  primaryOwner?: Prisma.UserUpdateOneWithoutPrimaryOwnedLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  attachments?: Prisma.LeadAttachmentUpdateManyWithoutLeadNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUpdateManyWithoutLeadNestedInput
+  meetingEvents?: Prisma.LeadMeetingEventUpdateManyWithoutLeadNestedInput
+  phaseTasks?: Prisma.LeadPhaseTaskUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutLeadNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutLeadNestedInput
+  quotationDrafts?: Prisma.QuotationDraftUpdateManyWithoutLeadNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUpdateManyWithoutLeadNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUpdateManyWithoutLeadNestedInput
+  agreementDocument?: Prisma.AgreementDocumentUpdateOneWithoutLeadNestedInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUpdateOneWithoutLeadNestedInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUpdateOneWithoutLeadNestedInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUpdateOneWithoutLeadNestedInput
+  transactions?: Prisma.TransactionUpdateManyWithoutLeadNestedInput
+  visits?: Prisma.VisitUpdateManyWithoutLeadNestedInput
+  vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
+  materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutSimpleRequisitionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  budget?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumLeadStageFieldUpdateOperationsInput | $Enums.LeadStage
+  subStatus?: Prisma.NullableEnumLeadSubStatusFieldUpdateOperationsInput | $Enums.LeadSubStatus | null
+  primaryOwnerDepartment?: Prisma.NullableEnumLeadPrimaryOwnerDepartmentFieldUpdateOperationsInput | $Enums.LeadPrimaryOwnerDepartment | null
+  primaryOwnerUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quotationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountStatus?: Prisma.NullableEnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus | null
+  isInstantQuotation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  agreementSqft?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  initialAgreementValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sentiment?: Prisma.NullableEnumClientSentimentFieldUpdateOperationsInput | $Enums.ClientSentiment | null
+  objection?: Prisma.NullableEnumClientObjectionFieldUpdateOperationsInput | $Enums.ClientObjection | null
+  objectionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activities?: Prisma.ActivityLogUncheckedUpdateManyWithoutLeadNestedInput
+  agreementValueLogs?: Prisma.AgreementValueLogUncheckedUpdateManyWithoutLeadNestedInput
+  cadWorkSubmissions?: Prisma.CadWorkSubmissionUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.FollowUpUncheckedUpdateManyWithoutLeadNestedInput
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  attachments?: Prisma.LeadAttachmentUncheckedUpdateManyWithoutLeadNestedInput
+  jrArchitectRequests?: Prisma.LeadJrArchitectRequestUncheckedUpdateManyWithoutLeadNestedInput
+  meetingEvents?: Prisma.LeadMeetingEventUncheckedUpdateManyWithoutLeadNestedInput
+  phaseTasks?: Prisma.LeadPhaseTaskUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutLeadNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLeadNestedInput
+  quotationDrafts?: Prisma.QuotationDraftUncheckedUpdateManyWithoutLeadNestedInput
+  quotationDailyWorkReports?: Prisma.QuotationDailyWorkReportUncheckedUpdateManyWithoutLeadNestedInput
+  quotationWorkActivityLogs?: Prisma.QuotationWorkActivityLogUncheckedUpdateManyWithoutLeadNestedInput
+  agreementDocument?: Prisma.AgreementDocumentUncheckedUpdateOneWithoutLeadNestedInput
+  furnitureQuotationDraft?: Prisma.FurnitureQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  electricalQuotationDraft?: Prisma.ElectricalQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  partialQuotationDraft?: Prisma.PartialQuotationDraftUncheckedUpdateOneWithoutLeadNestedInput
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutLeadNestedInput
+  visits?: Prisma.VisitUncheckedUpdateManyWithoutLeadNestedInput
+  vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
+  materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
+  siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateManyAssigneeInput = {
@@ -8115,8 +8865,10 @@ export type LeadUpdateWithoutAssigneeInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAssigneeInput = {
@@ -8170,8 +8922,10 @@ export type LeadUncheckedUpdateWithoutAssigneeInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateManyWithoutAssigneeInput = {
@@ -8254,8 +9008,10 @@ export type LeadUpdateWithoutPrimaryOwnerInput = {
   vendorAgreements?: Prisma.VendorAgreementUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutPrimaryOwnerInput = {
@@ -8309,8 +9065,10 @@ export type LeadUncheckedUpdateWithoutPrimaryOwnerInput = {
   vendorAgreements?: Prisma.VendorAgreementUncheckedUpdateManyWithoutLeadNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutLeadNestedInput
   materialRequisitions?: Prisma.MaterialRequisitionUncheckedUpdateManyWithoutLeadNestedInput
+  simpleRequisitions?: Prisma.SimpleRequisitionUncheckedUpdateManyWithoutLeadNestedInput
   procurementWalletTransactions?: Prisma.ProcurementWalletTransactionUncheckedUpdateManyWithoutLeadNestedInput
   siteDeliveryLogs?: Prisma.SiteDeliveryLogUncheckedUpdateManyWithoutLeadNestedInput
+  virtualDebitCardTxs?: Prisma.VirtualDebitCardTransactionUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateManyWithoutPrimaryOwnerInput = {
@@ -8368,8 +9126,10 @@ export type LeadCountOutputType = {
   vendorAgreements: number
   stockMovements: number
   materialRequisitions: number
+  simpleRequisitions: number
   procurementWalletTransactions: number
   siteDeliveryLogs: number
+  virtualDebitCardTxs: number
 }
 
 export type LeadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8393,8 +9153,10 @@ export type LeadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   vendorAgreements?: boolean | LeadCountOutputTypeCountVendorAgreementsArgs
   stockMovements?: boolean | LeadCountOutputTypeCountStockMovementsArgs
   materialRequisitions?: boolean | LeadCountOutputTypeCountMaterialRequisitionsArgs
+  simpleRequisitions?: boolean | LeadCountOutputTypeCountSimpleRequisitionsArgs
   procurementWalletTransactions?: boolean | LeadCountOutputTypeCountProcurementWalletTransactionsArgs
   siteDeliveryLogs?: boolean | LeadCountOutputTypeCountSiteDeliveryLogsArgs
+  virtualDebitCardTxs?: boolean | LeadCountOutputTypeCountVirtualDebitCardTxsArgs
 }
 
 /**
@@ -8550,6 +9312,13 @@ export type LeadCountOutputTypeCountMaterialRequisitionsArgs<ExtArgs extends run
 /**
  * LeadCountOutputType without action
  */
+export type LeadCountOutputTypeCountSimpleRequisitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SimpleRequisitionWhereInput
+}
+
+/**
+ * LeadCountOutputType without action
+ */
 export type LeadCountOutputTypeCountProcurementWalletTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProcurementWalletTransactionWhereInput
 }
@@ -8559,6 +9328,13 @@ export type LeadCountOutputTypeCountProcurementWalletTransactionsArgs<ExtArgs ex
  */
 export type LeadCountOutputTypeCountSiteDeliveryLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SiteDeliveryLogWhereInput
+}
+
+/**
+ * LeadCountOutputType without action
+ */
+export type LeadCountOutputTypeCountVirtualDebitCardTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
 }
 
 
@@ -8616,8 +9392,10 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   vendorAgreements?: boolean | Prisma.Lead$vendorAgreementsArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Lead$stockMovementsArgs<ExtArgs>
   materialRequisitions?: boolean | Prisma.Lead$materialRequisitionsArgs<ExtArgs>
+  simpleRequisitions?: boolean | Prisma.Lead$simpleRequisitionsArgs<ExtArgs>
   procurementWalletTransactions?: boolean | Prisma.Lead$procurementWalletTransactionsArgs<ExtArgs>
   siteDeliveryLogs?: boolean | Prisma.Lead$siteDeliveryLogsArgs<ExtArgs>
+  virtualDebitCardTxs?: boolean | Prisma.Lead$virtualDebitCardTxsArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
@@ -8743,8 +9521,10 @@ export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   vendorAgreements?: boolean | Prisma.Lead$vendorAgreementsArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Lead$stockMovementsArgs<ExtArgs>
   materialRequisitions?: boolean | Prisma.Lead$materialRequisitionsArgs<ExtArgs>
+  simpleRequisitions?: boolean | Prisma.Lead$simpleRequisitionsArgs<ExtArgs>
   procurementWalletTransactions?: boolean | Prisma.Lead$procurementWalletTransactionsArgs<ExtArgs>
   siteDeliveryLogs?: boolean | Prisma.Lead$siteDeliveryLogsArgs<ExtArgs>
+  virtualDebitCardTxs?: boolean | Prisma.Lead$virtualDebitCardTxsArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LeadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8785,8 +9565,10 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     vendorAgreements: Prisma.$VendorAgreementPayload<ExtArgs>[]
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     materialRequisitions: Prisma.$MaterialRequisitionPayload<ExtArgs>[]
+    simpleRequisitions: Prisma.$SimpleRequisitionPayload<ExtArgs>[]
     procurementWalletTransactions: Prisma.$ProcurementWalletTransactionPayload<ExtArgs>[]
     siteDeliveryLogs: Prisma.$SiteDeliveryLogPayload<ExtArgs>[]
+    virtualDebitCardTxs: Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -9236,8 +10018,10 @@ export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Typ
   vendorAgreements<T extends Prisma.Lead$vendorAgreementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$vendorAgreementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockMovements<T extends Prisma.Lead$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialRequisitions<T extends Prisma.Lead$materialRequisitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$materialRequisitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialRequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  simpleRequisitions<T extends Prisma.Lead$simpleRequisitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$simpleRequisitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SimpleRequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   procurementWalletTransactions<T extends Prisma.Lead$procurementWalletTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$procurementWalletTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProcurementWalletTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   siteDeliveryLogs<T extends Prisma.Lead$siteDeliveryLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$siteDeliveryLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SiteDeliveryLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virtualDebitCardTxs<T extends Prisma.Lead$virtualDebitCardTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$virtualDebitCardTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10284,6 +11068,30 @@ export type Lead$materialRequisitionsArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * Lead.simpleRequisitions
+ */
+export type Lead$simpleRequisitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SimpleRequisition
+   */
+  select?: Prisma.SimpleRequisitionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SimpleRequisition
+   */
+  omit?: Prisma.SimpleRequisitionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SimpleRequisitionInclude<ExtArgs> | null
+  where?: Prisma.SimpleRequisitionWhereInput
+  orderBy?: Prisma.SimpleRequisitionOrderByWithRelationInput | Prisma.SimpleRequisitionOrderByWithRelationInput[]
+  cursor?: Prisma.SimpleRequisitionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SimpleRequisitionScalarFieldEnum | Prisma.SimpleRequisitionScalarFieldEnum[]
+}
+
+/**
  * Lead.procurementWalletTransactions
  */
 export type Lead$procurementWalletTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10329,6 +11137,30 @@ export type Lead$siteDeliveryLogsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.SiteDeliveryLogScalarFieldEnum | Prisma.SiteDeliveryLogScalarFieldEnum[]
+}
+
+/**
+ * Lead.virtualDebitCardTxs
+ */
+export type Lead$virtualDebitCardTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VirtualDebitCardTransaction
+   */
+  select?: Prisma.VirtualDebitCardTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VirtualDebitCardTransaction
+   */
+  omit?: Prisma.VirtualDebitCardTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VirtualDebitCardTransactionInclude<ExtArgs> | null
+  where?: Prisma.VirtualDebitCardTransactionWhereInput
+  orderBy?: Prisma.VirtualDebitCardTransactionOrderByWithRelationInput | Prisma.VirtualDebitCardTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.VirtualDebitCardTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VirtualDebitCardTransactionScalarFieldEnum | Prisma.VirtualDebitCardTransactionScalarFieldEnum[]
 }
 
 /**

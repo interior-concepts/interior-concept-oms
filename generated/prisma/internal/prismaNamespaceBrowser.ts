@@ -131,7 +131,12 @@ export const ModelName = {
   AdvanceStaffMember: 'AdvanceStaffMember',
   AdvanceTransaction: 'AdvanceTransaction',
   InterAccountTransfer: 'InterAccountTransfer',
-  FinanceCategory: 'FinanceCategory'
+  FinanceCategory: 'FinanceCategory',
+  VirtualDebitCard: 'VirtualDebitCard',
+  VirtualDebitCardTransaction: 'VirtualDebitCardTransaction',
+  FinanceWeeklyClose: 'FinanceWeeklyClose',
+  SimpleRequisition: 'SimpleRequisition',
+  SimpleRequisitionItem: 'SimpleRequisitionItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -256,7 +261,8 @@ export const UserScalarFieldEnum = {
   clerkUserId: 'clerkUserId',
   isActive: 'isActive',
   approvedById: 'approvedById',
-  approvedAt: 'approvedAt'
+  approvedAt: 'approvedAt',
+  financeJournalColumns: 'financeJournalColumns'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -811,7 +817,8 @@ export const TransactionScalarFieldEnum = {
   visitId: 'visitId',
   collectedById: 'collectedById',
   financeAccountId: 'financeAccountId',
-  imageUrl: 'imageUrl'
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
@@ -820,6 +827,7 @@ export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[key
 export const ConveyanceRequestScalarFieldEnum = {
   id: 'id',
   requesterId: 'requesterId',
+  category: 'category',
   amount: 'amount',
   clientName: 'clientName',
   clientLocation: 'clientLocation',
@@ -829,6 +837,8 @@ export const ConveyanceRequestScalarFieldEnum = {
   accountsNote: 'accountsNote',
   reviewedById: 'reviewedById',
   reviewedAt: 'reviewedAt',
+  financeAccountId: 'financeAccountId',
+  transactionId: 'transactionId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -844,6 +854,10 @@ export const ConveyanceBillScalarFieldEnum = {
   to: 'to',
   mode: 'mode',
   purpose: 'purpose',
+  mealTime: 'mealTime',
+  snacks: 'snacks',
+  phoneNumber: 'phoneNumber',
+  mobileType: 'mobileType',
   amount: 'amount',
   createdAt: 'createdAt'
 } as const
@@ -1476,6 +1490,98 @@ export const FinanceCategoryScalarFieldEnum = {
 } as const
 
 export type FinanceCategoryScalarFieldEnum = (typeof FinanceCategoryScalarFieldEnum)[keyof typeof FinanceCategoryScalarFieldEnum]
+
+
+export const VirtualDebitCardScalarFieldEnum = {
+  id: 'id',
+  cardNumber: 'cardNumber',
+  cardName: 'cardName',
+  userId: 'userId',
+  isActive: 'isActive',
+  balance: 'balance',
+  totalLoaded: 'totalLoaded',
+  totalSpent: 'totalSpent',
+  totalReturned: 'totalReturned',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VirtualDebitCardScalarFieldEnum = (typeof VirtualDebitCardScalarFieldEnum)[keyof typeof VirtualDebitCardScalarFieldEnum]
+
+
+export const VirtualDebitCardTransactionScalarFieldEnum = {
+  id: 'id',
+  cardId: 'cardId',
+  type: 'type',
+  amount: 'amount',
+  date: 'date',
+  particular: 'particular',
+  category: 'category',
+  categoryLabel: 'categoryLabel',
+  leadId: 'leadId',
+  financeAccountId: 'financeAccountId',
+  transactionId: 'transactionId',
+  receiptUrl: 'receiptUrl',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type VirtualDebitCardTransactionScalarFieldEnum = (typeof VirtualDebitCardTransactionScalarFieldEnum)[keyof typeof VirtualDebitCardTransactionScalarFieldEnum]
+
+
+export const FinanceWeeklyCloseScalarFieldEnum = {
+  id: 'id',
+  weekStart: 'weekStart',
+  weekEnd: 'weekEnd',
+  weekLabel: 'weekLabel',
+  openingBalance: 'openingBalance',
+  totalInflow: 'totalInflow',
+  totalOutflow: 'totalOutflow',
+  closingBalance: 'closingBalance',
+  actualClosing: 'actualClosing',
+  variance: 'variance',
+  accountSnapshots: 'accountSnapshots',
+  notes: 'notes',
+  isLocked: 'isLocked',
+  closedById: 'closedById',
+  closedAt: 'closedAt',
+  reopenedById: 'reopenedById',
+  reopenedAt: 'reopenedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceWeeklyCloseScalarFieldEnum = (typeof FinanceWeeklyCloseScalarFieldEnum)[keyof typeof FinanceWeeklyCloseScalarFieldEnum]
+
+
+export const SimpleRequisitionScalarFieldEnum = {
+  id: 'id',
+  requisitionNo: 'requisitionNo',
+  leadId: 'leadId',
+  createdById: 'createdById',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SimpleRequisitionScalarFieldEnum = (typeof SimpleRequisitionScalarFieldEnum)[keyof typeof SimpleRequisitionScalarFieldEnum]
+
+
+export const SimpleRequisitionItemScalarFieldEnum = {
+  id: 'id',
+  simpleRequisitionId: 'simpleRequisitionId',
+  category: 'category',
+  itemName: 'itemName',
+  specification: 'specification',
+  quantity: 'quantity',
+  unit: 'unit',
+  remarks: 'remarks',
+  sortOrder: 'sortOrder'
+} as const
+
+export type SimpleRequisitionItemScalarFieldEnum = (typeof SimpleRequisitionItemScalarFieldEnum)[keyof typeof SimpleRequisitionItemScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -422,3 +422,28 @@ export type InterAccountTransfer = Prisma.InterAccountTransferModel
  * 
  */
 export type FinanceCategory = Prisma.FinanceCategoryModel
+/**
+ * Model VirtualDebitCard
+ * 
+ */
+export type VirtualDebitCard = Prisma.VirtualDebitCardModel
+/**
+ * Model VirtualDebitCardTransaction
+ * 
+ */
+export type VirtualDebitCardTransaction = Prisma.VirtualDebitCardTransactionModel
+/**
+ * Model FinanceWeeklyClose
+ * 
+ */
+export type FinanceWeeklyClose = Prisma.FinanceWeeklyCloseModel
+/**
+ * Model SimpleRequisition
+ * 
+ */
+export type SimpleRequisition = Prisma.SimpleRequisitionModel
+/**
+ * Model SimpleRequisitionItem
+ * 
+ */
+export type SimpleRequisitionItem = Prisma.SimpleRequisitionItemModel

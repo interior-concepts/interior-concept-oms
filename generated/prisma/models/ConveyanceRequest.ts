@@ -39,6 +39,7 @@ export type ConveyanceRequestSumAggregateOutputType = {
 export type ConveyanceRequestMinAggregateOutputType = {
   id: string | null
   requesterId: string | null
+  category: $Enums.ConveyanceCategory | null
   amount: number | null
   clientName: string | null
   clientLocation: string | null
@@ -48,6 +49,8 @@ export type ConveyanceRequestMinAggregateOutputType = {
   accountsNote: string | null
   reviewedById: string | null
   reviewedAt: Date | null
+  financeAccountId: string | null
+  transactionId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -55,6 +58,7 @@ export type ConveyanceRequestMinAggregateOutputType = {
 export type ConveyanceRequestMaxAggregateOutputType = {
   id: string | null
   requesterId: string | null
+  category: $Enums.ConveyanceCategory | null
   amount: number | null
   clientName: string | null
   clientLocation: string | null
@@ -64,6 +68,8 @@ export type ConveyanceRequestMaxAggregateOutputType = {
   accountsNote: string | null
   reviewedById: string | null
   reviewedAt: Date | null
+  financeAccountId: string | null
+  transactionId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,6 +77,7 @@ export type ConveyanceRequestMaxAggregateOutputType = {
 export type ConveyanceRequestCountAggregateOutputType = {
   id: number
   requesterId: number
+  category: number
   amount: number
   clientName: number
   clientLocation: number
@@ -80,6 +87,8 @@ export type ConveyanceRequestCountAggregateOutputType = {
   accountsNote: number
   reviewedById: number
   reviewedAt: number
+  financeAccountId: number
+  transactionId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -99,6 +108,7 @@ export type ConveyanceRequestSumAggregateInputType = {
 export type ConveyanceRequestMinAggregateInputType = {
   id?: true
   requesterId?: true
+  category?: true
   amount?: true
   clientName?: true
   clientLocation?: true
@@ -108,6 +118,8 @@ export type ConveyanceRequestMinAggregateInputType = {
   accountsNote?: true
   reviewedById?: true
   reviewedAt?: true
+  financeAccountId?: true
+  transactionId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -115,6 +127,7 @@ export type ConveyanceRequestMinAggregateInputType = {
 export type ConveyanceRequestMaxAggregateInputType = {
   id?: true
   requesterId?: true
+  category?: true
   amount?: true
   clientName?: true
   clientLocation?: true
@@ -124,6 +137,8 @@ export type ConveyanceRequestMaxAggregateInputType = {
   accountsNote?: true
   reviewedById?: true
   reviewedAt?: true
+  financeAccountId?: true
+  transactionId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -131,6 +146,7 @@ export type ConveyanceRequestMaxAggregateInputType = {
 export type ConveyanceRequestCountAggregateInputType = {
   id?: true
   requesterId?: true
+  category?: true
   amount?: true
   clientName?: true
   clientLocation?: true
@@ -140,6 +156,8 @@ export type ConveyanceRequestCountAggregateInputType = {
   accountsNote?: true
   reviewedById?: true
   reviewedAt?: true
+  financeAccountId?: true
+  transactionId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -234,6 +252,7 @@ export type ConveyanceRequestGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type ConveyanceRequestGroupByOutputType = {
   id: string
   requesterId: string
+  category: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -243,6 +262,8 @@ export type ConveyanceRequestGroupByOutputType = {
   accountsNote: string | null
   reviewedById: string | null
   reviewedAt: Date | null
+  financeAccountId: string | null
+  transactionId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ConveyanceRequestCountAggregateOutputType | null
@@ -273,6 +294,7 @@ export type ConveyanceRequestWhereInput = {
   NOT?: Prisma.ConveyanceRequestWhereInput | Prisma.ConveyanceRequestWhereInput[]
   id?: Prisma.StringFilter<"ConveyanceRequest"> | string
   requesterId?: Prisma.StringFilter<"ConveyanceRequest"> | string
+  category?: Prisma.EnumConveyanceCategoryFilter<"ConveyanceRequest"> | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFilter<"ConveyanceRequest"> | number
   clientName?: Prisma.StringFilter<"ConveyanceRequest"> | string
   clientLocation?: Prisma.StringFilter<"ConveyanceRequest"> | string
@@ -282,16 +304,21 @@ export type ConveyanceRequestWhereInput = {
   accountsNote?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ConveyanceRequest"> | Date | string | null
+  financeAccountId?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
+  transactionId?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
   requester?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  financeAccount?: Prisma.XOR<Prisma.FinanceAccountNullableScalarRelationFilter, Prisma.FinanceAccountWhereInput> | null
+  transaction?: Prisma.XOR<Prisma.TransactionNullableScalarRelationFilter, Prisma.TransactionWhereInput> | null
   bills?: Prisma.ConveyanceBillListRelationFilter
 }
 
 export type ConveyanceRequestOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   requesterId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientLocation?: Prisma.SortOrder
@@ -301,20 +328,26 @@ export type ConveyanceRequestOrderByWithRelationInput = {
   accountsNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  financeAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requester?: Prisma.UserOrderByWithRelationInput
   reviewedBy?: Prisma.UserOrderByWithRelationInput
+  financeAccount?: Prisma.FinanceAccountOrderByWithRelationInput
+  transaction?: Prisma.TransactionOrderByWithRelationInput
   bills?: Prisma.ConveyanceBillOrderByRelationAggregateInput
 }
 
 export type ConveyanceRequestWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   voucherNo?: string
+  transactionId?: string
   AND?: Prisma.ConveyanceRequestWhereInput | Prisma.ConveyanceRequestWhereInput[]
   OR?: Prisma.ConveyanceRequestWhereInput[]
   NOT?: Prisma.ConveyanceRequestWhereInput | Prisma.ConveyanceRequestWhereInput[]
   requesterId?: Prisma.StringFilter<"ConveyanceRequest"> | string
+  category?: Prisma.EnumConveyanceCategoryFilter<"ConveyanceRequest"> | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFilter<"ConveyanceRequest"> | number
   clientName?: Prisma.StringFilter<"ConveyanceRequest"> | string
   clientLocation?: Prisma.StringFilter<"ConveyanceRequest"> | string
@@ -323,16 +356,20 @@ export type ConveyanceRequestWhereUniqueInput = Prisma.AtLeast<{
   accountsNote?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ConveyanceRequest"> | Date | string | null
+  financeAccountId?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
   requester?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  financeAccount?: Prisma.XOR<Prisma.FinanceAccountNullableScalarRelationFilter, Prisma.FinanceAccountWhereInput> | null
+  transaction?: Prisma.XOR<Prisma.TransactionNullableScalarRelationFilter, Prisma.TransactionWhereInput> | null
   bills?: Prisma.ConveyanceBillListRelationFilter
-}, "id" | "voucherNo">
+}, "id" | "voucherNo" | "transactionId">
 
 export type ConveyanceRequestOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   requesterId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientLocation?: Prisma.SortOrder
@@ -342,6 +379,8 @@ export type ConveyanceRequestOrderByWithAggregationInput = {
   accountsNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  financeAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ConveyanceRequestCountOrderByAggregateInput
@@ -357,6 +396,7 @@ export type ConveyanceRequestScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ConveyanceRequestScalarWhereWithAggregatesInput | Prisma.ConveyanceRequestScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ConveyanceRequest"> | string
   requesterId?: Prisma.StringWithAggregatesFilter<"ConveyanceRequest"> | string
+  category?: Prisma.EnumConveyanceCategoryWithAggregatesFilter<"ConveyanceRequest"> | $Enums.ConveyanceCategory
   amount?: Prisma.FloatWithAggregatesFilter<"ConveyanceRequest"> | number
   clientName?: Prisma.StringWithAggregatesFilter<"ConveyanceRequest"> | string
   clientLocation?: Prisma.StringWithAggregatesFilter<"ConveyanceRequest"> | string
@@ -366,12 +406,15 @@ export type ConveyanceRequestScalarWhereWithAggregatesInput = {
   accountsNote?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceRequest"> | string | null
   reviewedById?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ConveyanceRequest"> | Date | string | null
+  financeAccountId?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceRequest"> | string | null
+  transactionId?: Prisma.StringNullableWithAggregatesFilter<"ConveyanceRequest"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ConveyanceRequest"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ConveyanceRequest"> | Date | string
 }
 
 export type ConveyanceRequestCreateInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -384,12 +427,15 @@ export type ConveyanceRequestCreateInput = {
   updatedAt?: Date | string
   requester: Prisma.UserCreateNestedOneWithoutConveyanceRequestsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutConveyanceReviewedInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput
+  transaction?: Prisma.TransactionCreateNestedOneWithoutConveyanceRequestInput
   bills?: Prisma.ConveyanceBillCreateNestedManyWithoutRequestInput
 }
 
 export type ConveyanceRequestUncheckedCreateInput = {
   id?: string
   requesterId: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -399,6 +445,8 @@ export type ConveyanceRequestUncheckedCreateInput = {
   accountsNote?: string | null
   reviewedById?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bills?: Prisma.ConveyanceBillUncheckedCreateNestedManyWithoutRequestInput
@@ -406,6 +454,7 @@ export type ConveyanceRequestUncheckedCreateInput = {
 
 export type ConveyanceRequestUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -418,12 +467,15 @@ export type ConveyanceRequestUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requester?: Prisma.UserUpdateOneRequiredWithoutConveyanceRequestsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutConveyanceReviewedNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput
+  transaction?: Prisma.TransactionUpdateOneWithoutConveyanceRequestNestedInput
   bills?: Prisma.ConveyanceBillUpdateManyWithoutRequestNestedInput
 }
 
 export type ConveyanceRequestUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -433,6 +485,8 @@ export type ConveyanceRequestUncheckedUpdateInput = {
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
@@ -441,6 +495,7 @@ export type ConveyanceRequestUncheckedUpdateInput = {
 export type ConveyanceRequestCreateManyInput = {
   id?: string
   requesterId: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -450,12 +505,15 @@ export type ConveyanceRequestCreateManyInput = {
   accountsNote?: string | null
   reviewedById?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ConveyanceRequestUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -471,6 +529,7 @@ export type ConveyanceRequestUpdateManyMutationInput = {
 export type ConveyanceRequestUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -480,6 +539,8 @@ export type ConveyanceRequestUncheckedUpdateManyInput = {
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -494,9 +555,15 @@ export type ConveyanceRequestOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ConveyanceRequestNullableScalarRelationFilter = {
+  is?: Prisma.ConveyanceRequestWhereInput | null
+  isNot?: Prisma.ConveyanceRequestWhereInput | null
+}
+
 export type ConveyanceRequestCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requesterId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientLocation?: Prisma.SortOrder
@@ -506,6 +573,8 @@ export type ConveyanceRequestCountOrderByAggregateInput = {
   accountsNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
+  financeAccountId?: Prisma.SortOrder
+  transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -518,6 +587,7 @@ export type ConveyanceRequestAvgOrderByAggregateInput = {
 export type ConveyanceRequestMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requesterId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientLocation?: Prisma.SortOrder
@@ -527,6 +597,8 @@ export type ConveyanceRequestMaxOrderByAggregateInput = {
   accountsNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
+  financeAccountId?: Prisma.SortOrder
+  transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -534,6 +606,7 @@ export type ConveyanceRequestMaxOrderByAggregateInput = {
 export type ConveyanceRequestMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requesterId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientLocation?: Prisma.SortOrder
@@ -543,6 +616,8 @@ export type ConveyanceRequestMinOrderByAggregateInput = {
   accountsNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
+  financeAccountId?: Prisma.SortOrder
+  transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -641,6 +716,84 @@ export type ConveyanceRequestUncheckedUpdateManyWithoutReviewedByNestedInput = {
   deleteMany?: Prisma.ConveyanceRequestScalarWhereInput | Prisma.ConveyanceRequestScalarWhereInput[]
 }
 
+export type ConveyanceRequestCreateNestedManyWithoutFinanceAccountInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput> | Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput[] | Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput[]
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput | Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput[]
+  createMany?: Prisma.ConveyanceRequestCreateManyFinanceAccountInputEnvelope
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+}
+
+export type ConveyanceRequestUncheckedCreateNestedManyWithoutFinanceAccountInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput> | Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput[] | Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput[]
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput | Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput[]
+  createMany?: Prisma.ConveyanceRequestCreateManyFinanceAccountInputEnvelope
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+}
+
+export type ConveyanceRequestUpdateManyWithoutFinanceAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput> | Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput[] | Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput[]
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput | Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput[]
+  upsert?: Prisma.ConveyanceRequestUpsertWithWhereUniqueWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpsertWithWhereUniqueWithoutFinanceAccountInput[]
+  createMany?: Prisma.ConveyanceRequestCreateManyFinanceAccountInputEnvelope
+  set?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  disconnect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  delete?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  update?: Prisma.ConveyanceRequestUpdateWithWhereUniqueWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpdateWithWhereUniqueWithoutFinanceAccountInput[]
+  updateMany?: Prisma.ConveyanceRequestUpdateManyWithWhereWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpdateManyWithWhereWithoutFinanceAccountInput[]
+  deleteMany?: Prisma.ConveyanceRequestScalarWhereInput | Prisma.ConveyanceRequestScalarWhereInput[]
+}
+
+export type ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput> | Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput[] | Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput[]
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput | Prisma.ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput[]
+  upsert?: Prisma.ConveyanceRequestUpsertWithWhereUniqueWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpsertWithWhereUniqueWithoutFinanceAccountInput[]
+  createMany?: Prisma.ConveyanceRequestCreateManyFinanceAccountInputEnvelope
+  set?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  disconnect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  delete?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput | Prisma.ConveyanceRequestWhereUniqueInput[]
+  update?: Prisma.ConveyanceRequestUpdateWithWhereUniqueWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpdateWithWhereUniqueWithoutFinanceAccountInput[]
+  updateMany?: Prisma.ConveyanceRequestUpdateManyWithWhereWithoutFinanceAccountInput | Prisma.ConveyanceRequestUpdateManyWithWhereWithoutFinanceAccountInput[]
+  deleteMany?: Prisma.ConveyanceRequestScalarWhereInput | Prisma.ConveyanceRequestScalarWhereInput[]
+}
+
+export type ConveyanceRequestCreateNestedOneWithoutTransactionInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutTransactionInput
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput
+}
+
+export type ConveyanceRequestUncheckedCreateNestedOneWithoutTransactionInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutTransactionInput
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput
+}
+
+export type ConveyanceRequestUpdateOneWithoutTransactionNestedInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutTransactionInput
+  upsert?: Prisma.ConveyanceRequestUpsertWithoutTransactionInput
+  disconnect?: Prisma.ConveyanceRequestWhereInput | boolean
+  delete?: Prisma.ConveyanceRequestWhereInput | boolean
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConveyanceRequestUpdateToOneWithWhereWithoutTransactionInput, Prisma.ConveyanceRequestUpdateWithoutTransactionInput>, Prisma.ConveyanceRequestUncheckedUpdateWithoutTransactionInput>
+}
+
+export type ConveyanceRequestUncheckedUpdateOneWithoutTransactionNestedInput = {
+  create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+  connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutTransactionInput
+  upsert?: Prisma.ConveyanceRequestUpsertWithoutTransactionInput
+  disconnect?: Prisma.ConveyanceRequestWhereInput | boolean
+  delete?: Prisma.ConveyanceRequestWhereInput | boolean
+  connect?: Prisma.ConveyanceRequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConveyanceRequestUpdateToOneWithWhereWithoutTransactionInput, Prisma.ConveyanceRequestUpdateWithoutTransactionInput>, Prisma.ConveyanceRequestUncheckedUpdateWithoutTransactionInput>
+}
+
+export type EnumConveyanceCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.ConveyanceCategory
+}
+
 export type ConveyanceRequestCreateNestedOneWithoutBillsInput = {
   create?: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutBillsInput, Prisma.ConveyanceRequestUncheckedCreateWithoutBillsInput>
   connectOrCreate?: Prisma.ConveyanceRequestCreateOrConnectWithoutBillsInput
@@ -657,6 +810,7 @@ export type ConveyanceRequestUpdateOneRequiredWithoutBillsNestedInput = {
 
 export type ConveyanceRequestCreateWithoutRequesterInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -668,11 +822,14 @@ export type ConveyanceRequestCreateWithoutRequesterInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviewedBy?: Prisma.UserCreateNestedOneWithoutConveyanceReviewedInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput
+  transaction?: Prisma.TransactionCreateNestedOneWithoutConveyanceRequestInput
   bills?: Prisma.ConveyanceBillCreateNestedManyWithoutRequestInput
 }
 
 export type ConveyanceRequestUncheckedCreateWithoutRequesterInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -682,6 +839,8 @@ export type ConveyanceRequestUncheckedCreateWithoutRequesterInput = {
   accountsNote?: string | null
   reviewedById?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bills?: Prisma.ConveyanceBillUncheckedCreateNestedManyWithoutRequestInput
@@ -699,6 +858,7 @@ export type ConveyanceRequestCreateManyRequesterInputEnvelope = {
 
 export type ConveyanceRequestCreateWithoutReviewedByInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -710,12 +870,15 @@ export type ConveyanceRequestCreateWithoutReviewedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requester: Prisma.UserCreateNestedOneWithoutConveyanceRequestsInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput
+  transaction?: Prisma.TransactionCreateNestedOneWithoutConveyanceRequestInput
   bills?: Prisma.ConveyanceBillCreateNestedManyWithoutRequestInput
 }
 
 export type ConveyanceRequestUncheckedCreateWithoutReviewedByInput = {
   id?: string
   requesterId: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -724,6 +887,8 @@ export type ConveyanceRequestUncheckedCreateWithoutReviewedByInput = {
   approvedAmount?: number | null
   accountsNote?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bills?: Prisma.ConveyanceBillUncheckedCreateNestedManyWithoutRequestInput
@@ -761,6 +926,7 @@ export type ConveyanceRequestScalarWhereInput = {
   NOT?: Prisma.ConveyanceRequestScalarWhereInput | Prisma.ConveyanceRequestScalarWhereInput[]
   id?: Prisma.StringFilter<"ConveyanceRequest"> | string
   requesterId?: Prisma.StringFilter<"ConveyanceRequest"> | string
+  category?: Prisma.EnumConveyanceCategoryFilter<"ConveyanceRequest"> | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFilter<"ConveyanceRequest"> | number
   clientName?: Prisma.StringFilter<"ConveyanceRequest"> | string
   clientLocation?: Prisma.StringFilter<"ConveyanceRequest"> | string
@@ -770,6 +936,8 @@ export type ConveyanceRequestScalarWhereInput = {
   accountsNote?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"ConveyanceRequest"> | Date | string | null
+  financeAccountId?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
+  transactionId?: Prisma.StringNullableFilter<"ConveyanceRequest"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ConveyanceRequest"> | Date | string
 }
@@ -790,8 +958,9 @@ export type ConveyanceRequestUpdateManyWithWhereWithoutReviewedByInput = {
   data: Prisma.XOR<Prisma.ConveyanceRequestUpdateManyMutationInput, Prisma.ConveyanceRequestUncheckedUpdateManyWithoutReviewedByInput>
 }
 
-export type ConveyanceRequestCreateWithoutBillsInput = {
+export type ConveyanceRequestCreateWithoutFinanceAccountInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -804,11 +973,14 @@ export type ConveyanceRequestCreateWithoutBillsInput = {
   updatedAt?: Date | string
   requester: Prisma.UserCreateNestedOneWithoutConveyanceRequestsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutConveyanceReviewedInput
+  transaction?: Prisma.TransactionCreateNestedOneWithoutConveyanceRequestInput
+  bills?: Prisma.ConveyanceBillCreateNestedManyWithoutRequestInput
 }
 
-export type ConveyanceRequestUncheckedCreateWithoutBillsInput = {
+export type ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput = {
   id?: string
   requesterId: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -818,6 +990,164 @@ export type ConveyanceRequestUncheckedCreateWithoutBillsInput = {
   accountsNote?: string | null
   reviewedById?: string | null
   reviewedAt?: Date | string | null
+  transactionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bills?: Prisma.ConveyanceBillUncheckedCreateNestedManyWithoutRequestInput
+}
+
+export type ConveyanceRequestCreateOrConnectWithoutFinanceAccountInput = {
+  where: Prisma.ConveyanceRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput>
+}
+
+export type ConveyanceRequestCreateManyFinanceAccountInputEnvelope = {
+  data: Prisma.ConveyanceRequestCreateManyFinanceAccountInput | Prisma.ConveyanceRequestCreateManyFinanceAccountInput[]
+  skipDuplicates?: boolean
+}
+
+export type ConveyanceRequestUpsertWithWhereUniqueWithoutFinanceAccountInput = {
+  where: Prisma.ConveyanceRequestWhereUniqueInput
+  update: Prisma.XOR<Prisma.ConveyanceRequestUpdateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedUpdateWithoutFinanceAccountInput>
+  create: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedCreateWithoutFinanceAccountInput>
+}
+
+export type ConveyanceRequestUpdateWithWhereUniqueWithoutFinanceAccountInput = {
+  where: Prisma.ConveyanceRequestWhereUniqueInput
+  data: Prisma.XOR<Prisma.ConveyanceRequestUpdateWithoutFinanceAccountInput, Prisma.ConveyanceRequestUncheckedUpdateWithoutFinanceAccountInput>
+}
+
+export type ConveyanceRequestUpdateManyWithWhereWithoutFinanceAccountInput = {
+  where: Prisma.ConveyanceRequestScalarWhereInput
+  data: Prisma.XOR<Prisma.ConveyanceRequestUpdateManyMutationInput, Prisma.ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountInput>
+}
+
+export type ConveyanceRequestCreateWithoutTransactionInput = {
+  id?: string
+  category?: $Enums.ConveyanceCategory
+  amount: number
+  clientName: string
+  clientLocation: string
+  status?: string
+  voucherNo?: string | null
+  approvedAmount?: number | null
+  accountsNote?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requester: Prisma.UserCreateNestedOneWithoutConveyanceRequestsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutConveyanceReviewedInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput
+  bills?: Prisma.ConveyanceBillCreateNestedManyWithoutRequestInput
+}
+
+export type ConveyanceRequestUncheckedCreateWithoutTransactionInput = {
+  id?: string
+  requesterId: string
+  category?: $Enums.ConveyanceCategory
+  amount: number
+  clientName: string
+  clientLocation: string
+  status?: string
+  voucherNo?: string | null
+  approvedAmount?: number | null
+  accountsNote?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bills?: Prisma.ConveyanceBillUncheckedCreateNestedManyWithoutRequestInput
+}
+
+export type ConveyanceRequestCreateOrConnectWithoutTransactionInput = {
+  where: Prisma.ConveyanceRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+}
+
+export type ConveyanceRequestUpsertWithoutTransactionInput = {
+  update: Prisma.XOR<Prisma.ConveyanceRequestUpdateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedUpdateWithoutTransactionInput>
+  create: Prisma.XOR<Prisma.ConveyanceRequestCreateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedCreateWithoutTransactionInput>
+  where?: Prisma.ConveyanceRequestWhereInput
+}
+
+export type ConveyanceRequestUpdateToOneWithWhereWithoutTransactionInput = {
+  where?: Prisma.ConveyanceRequestWhereInput
+  data: Prisma.XOR<Prisma.ConveyanceRequestUpdateWithoutTransactionInput, Prisma.ConveyanceRequestUncheckedUpdateWithoutTransactionInput>
+}
+
+export type ConveyanceRequestUpdateWithoutTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requester?: Prisma.UserUpdateOneRequiredWithoutConveyanceRequestsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutConveyanceReviewedNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput
+  bills?: Prisma.ConveyanceBillUpdateManyWithoutRequestNestedInput
+}
+
+export type ConveyanceRequestUncheckedUpdateWithoutTransactionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
+}
+
+export type ConveyanceRequestCreateWithoutBillsInput = {
+  id?: string
+  category?: $Enums.ConveyanceCategory
+  amount: number
+  clientName: string
+  clientLocation: string
+  status?: string
+  voucherNo?: string | null
+  approvedAmount?: number | null
+  accountsNote?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requester: Prisma.UserCreateNestedOneWithoutConveyanceRequestsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutConveyanceReviewedInput
+  financeAccount?: Prisma.FinanceAccountCreateNestedOneWithoutConveyanceRequestsInput
+  transaction?: Prisma.TransactionCreateNestedOneWithoutConveyanceRequestInput
+}
+
+export type ConveyanceRequestUncheckedCreateWithoutBillsInput = {
+  id?: string
+  requesterId: string
+  category?: $Enums.ConveyanceCategory
+  amount: number
+  clientName: string
+  clientLocation: string
+  status?: string
+  voucherNo?: string | null
+  approvedAmount?: number | null
+  accountsNote?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -840,6 +1170,7 @@ export type ConveyanceRequestUpdateToOneWithWhereWithoutBillsInput = {
 
 export type ConveyanceRequestUpdateWithoutBillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -852,11 +1183,14 @@ export type ConveyanceRequestUpdateWithoutBillsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requester?: Prisma.UserUpdateOneRequiredWithoutConveyanceRequestsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutConveyanceReviewedNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput
+  transaction?: Prisma.TransactionUpdateOneWithoutConveyanceRequestNestedInput
 }
 
 export type ConveyanceRequestUncheckedUpdateWithoutBillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -866,12 +1200,15 @@ export type ConveyanceRequestUncheckedUpdateWithoutBillsInput = {
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ConveyanceRequestCreateManyRequesterInput = {
   id?: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -881,6 +1218,8 @@ export type ConveyanceRequestCreateManyRequesterInput = {
   accountsNote?: string | null
   reviewedById?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -888,6 +1227,7 @@ export type ConveyanceRequestCreateManyRequesterInput = {
 export type ConveyanceRequestCreateManyReviewedByInput = {
   id?: string
   requesterId: string
+  category?: $Enums.ConveyanceCategory
   amount: number
   clientName: string
   clientLocation: string
@@ -896,12 +1236,15 @@ export type ConveyanceRequestCreateManyReviewedByInput = {
   approvedAmount?: number | null
   accountsNote?: string | null
   reviewedAt?: Date | string | null
+  financeAccountId?: string | null
+  transactionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ConveyanceRequestUpdateWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -913,11 +1256,14 @@ export type ConveyanceRequestUpdateWithoutRequesterInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviewedBy?: Prisma.UserUpdateOneWithoutConveyanceReviewedNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput
+  transaction?: Prisma.TransactionUpdateOneWithoutConveyanceRequestNestedInput
   bills?: Prisma.ConveyanceBillUpdateManyWithoutRequestNestedInput
 }
 
 export type ConveyanceRequestUncheckedUpdateWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -927,6 +1273,8 @@ export type ConveyanceRequestUncheckedUpdateWithoutRequesterInput = {
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
@@ -934,6 +1282,7 @@ export type ConveyanceRequestUncheckedUpdateWithoutRequesterInput = {
 
 export type ConveyanceRequestUncheckedUpdateManyWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -943,12 +1292,15 @@ export type ConveyanceRequestUncheckedUpdateManyWithoutRequesterInput = {
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ConveyanceRequestUpdateWithoutReviewedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -960,12 +1312,69 @@ export type ConveyanceRequestUpdateWithoutReviewedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requester?: Prisma.UserUpdateOneRequiredWithoutConveyanceRequestsNestedInput
+  financeAccount?: Prisma.FinanceAccountUpdateOneWithoutConveyanceRequestsNestedInput
+  transaction?: Prisma.TransactionUpdateOneWithoutConveyanceRequestNestedInput
   bills?: Prisma.ConveyanceBillUpdateManyWithoutRequestNestedInput
 }
 
 export type ConveyanceRequestUncheckedUpdateWithoutReviewedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
+}
+
+export type ConveyanceRequestUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  financeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ConveyanceRequestCreateManyFinanceAccountInput = {
+  id?: string
+  requesterId: string
+  category?: $Enums.ConveyanceCategory
+  amount: number
+  clientName: string
+  clientLocation: string
+  status?: string
+  voucherNo?: string | null
+  approvedAmount?: number | null
+  accountsNote?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  transactionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ConveyanceRequestUpdateWithoutFinanceAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -976,12 +1385,16 @@ export type ConveyanceRequestUncheckedUpdateWithoutReviewedByInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
+  requester?: Prisma.UserUpdateOneRequiredWithoutConveyanceRequestsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutConveyanceReviewedNestedInput
+  transaction?: Prisma.TransactionUpdateOneWithoutConveyanceRequestNestedInput
+  bills?: Prisma.ConveyanceBillUpdateManyWithoutRequestNestedInput
 }
 
-export type ConveyanceRequestUncheckedUpdateManyWithoutReviewedByInput = {
+export type ConveyanceRequestUncheckedUpdateWithoutFinanceAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
   amount?: Prisma.FloatFieldUpdateOperationsInput | number
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
@@ -989,7 +1402,28 @@ export type ConveyanceRequestUncheckedUpdateManyWithoutReviewedByInput = {
   voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bills?: Prisma.ConveyanceBillUncheckedUpdateManyWithoutRequestNestedInput
+}
+
+export type ConveyanceRequestUncheckedUpdateManyWithoutFinanceAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  requesterId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumConveyanceCategoryFieldUpdateOperationsInput | $Enums.ConveyanceCategory
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientLocation?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voucherNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  accountsNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1028,6 +1462,7 @@ export type ConveyanceRequestCountOutputTypeCountBillsArgs<ExtArgs extends runti
 export type ConveyanceRequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   requesterId?: boolean
+  category?: boolean
   amount?: boolean
   clientName?: boolean
   clientLocation?: boolean
@@ -1037,10 +1472,14 @@ export type ConveyanceRequestSelect<ExtArgs extends runtime.Types.Extensions.Int
   accountsNote?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
+  financeAccountId?: boolean
+  transactionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
   bills?: boolean | Prisma.ConveyanceRequest$billsArgs<ExtArgs>
   _count?: boolean | Prisma.ConveyanceRequestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["conveyanceRequest"]>
@@ -1048,6 +1487,7 @@ export type ConveyanceRequestSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type ConveyanceRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   requesterId?: boolean
+  category?: boolean
   amount?: boolean
   clientName?: boolean
   clientLocation?: boolean
@@ -1057,15 +1497,20 @@ export type ConveyanceRequestSelectCreateManyAndReturn<ExtArgs extends runtime.T
   accountsNote?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
+  financeAccountId?: boolean
+  transactionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
 }, ExtArgs["result"]["conveyanceRequest"]>
 
 export type ConveyanceRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   requesterId?: boolean
+  category?: boolean
   amount?: boolean
   clientName?: boolean
   clientLocation?: boolean
@@ -1075,15 +1520,20 @@ export type ConveyanceRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   accountsNote?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
+  financeAccountId?: boolean
+  transactionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
 }, ExtArgs["result"]["conveyanceRequest"]>
 
 export type ConveyanceRequestSelectScalar = {
   id?: boolean
   requesterId?: boolean
+  category?: boolean
   amount?: boolean
   clientName?: boolean
   clientLocation?: boolean
@@ -1093,24 +1543,32 @@ export type ConveyanceRequestSelectScalar = {
   accountsNote?: boolean
   reviewedById?: boolean
   reviewedAt?: boolean
+  financeAccountId?: boolean
+  transactionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConveyanceRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requesterId" | "amount" | "clientName" | "clientLocation" | "status" | "voucherNo" | "approvedAmount" | "accountsNote" | "reviewedById" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["conveyanceRequest"]>
+export type ConveyanceRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requesterId" | "category" | "amount" | "clientName" | "clientLocation" | "status" | "voucherNo" | "approvedAmount" | "accountsNote" | "reviewedById" | "reviewedAt" | "financeAccountId" | "transactionId" | "createdAt" | "updatedAt", ExtArgs["result"]["conveyanceRequest"]>
 export type ConveyanceRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
   bills?: boolean | Prisma.ConveyanceRequest$billsArgs<ExtArgs>
   _count?: boolean | Prisma.ConveyanceRequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ConveyanceRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
 }
 export type ConveyanceRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requester?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>
+  financeAccount?: boolean | Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>
+  transaction?: boolean | Prisma.ConveyanceRequest$transactionArgs<ExtArgs>
 }
 
 export type $ConveyanceRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1118,11 +1576,14 @@ export type $ConveyanceRequestPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     requester: Prisma.$UserPayload<ExtArgs>
     reviewedBy: Prisma.$UserPayload<ExtArgs> | null
+    financeAccount: Prisma.$FinanceAccountPayload<ExtArgs> | null
+    transaction: Prisma.$TransactionPayload<ExtArgs> | null
     bills: Prisma.$ConveyanceBillPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     requesterId: string
+    category: $Enums.ConveyanceCategory
     amount: number
     clientName: string
     clientLocation: string
@@ -1132,6 +1593,8 @@ export type $ConveyanceRequestPayload<ExtArgs extends runtime.Types.Extensions.I
     accountsNote: string | null
     reviewedById: string | null
     reviewedAt: Date | null
+    financeAccountId: string | null
+    transactionId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["conveyanceRequest"]>
@@ -1530,6 +1993,8 @@ export interface Prisma__ConveyanceRequestClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   requester<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reviewedBy<T extends Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConveyanceRequest$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  financeAccount<T extends Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConveyanceRequest$financeAccountArgs<ExtArgs>>): Prisma.Prisma__FinanceAccountClient<runtime.Types.Result.GetResult<Prisma.$FinanceAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  transaction<T extends Prisma.ConveyanceRequest$transactionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConveyanceRequest$transactionArgs<ExtArgs>>): Prisma.Prisma__TransactionClient<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bills<T extends Prisma.ConveyanceRequest$billsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConveyanceRequest$billsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConveyanceBillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1562,6 +2027,7 @@ export interface Prisma__ConveyanceRequestClient<T, Null = never, ExtArgs extend
 export interface ConveyanceRequestFieldRefs {
   readonly id: Prisma.FieldRef<"ConveyanceRequest", 'String'>
   readonly requesterId: Prisma.FieldRef<"ConveyanceRequest", 'String'>
+  readonly category: Prisma.FieldRef<"ConveyanceRequest", 'ConveyanceCategory'>
   readonly amount: Prisma.FieldRef<"ConveyanceRequest", 'Float'>
   readonly clientName: Prisma.FieldRef<"ConveyanceRequest", 'String'>
   readonly clientLocation: Prisma.FieldRef<"ConveyanceRequest", 'String'>
@@ -1571,6 +2037,8 @@ export interface ConveyanceRequestFieldRefs {
   readonly accountsNote: Prisma.FieldRef<"ConveyanceRequest", 'String'>
   readonly reviewedById: Prisma.FieldRef<"ConveyanceRequest", 'String'>
   readonly reviewedAt: Prisma.FieldRef<"ConveyanceRequest", 'DateTime'>
+  readonly financeAccountId: Prisma.FieldRef<"ConveyanceRequest", 'String'>
+  readonly transactionId: Prisma.FieldRef<"ConveyanceRequest", 'String'>
   readonly createdAt: Prisma.FieldRef<"ConveyanceRequest", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ConveyanceRequest", 'DateTime'>
 }
@@ -1985,6 +2453,44 @@ export type ConveyanceRequest$reviewedByArgs<ExtArgs extends runtime.Types.Exten
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * ConveyanceRequest.financeAccount
+ */
+export type ConveyanceRequest$financeAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceAccount
+   */
+  select?: Prisma.FinanceAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceAccount
+   */
+  omit?: Prisma.FinanceAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceAccountInclude<ExtArgs> | null
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+/**
+ * ConveyanceRequest.transaction
+ */
+export type ConveyanceRequest$transactionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transaction
+   */
+  select?: Prisma.TransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transaction
+   */
+  omit?: Prisma.TransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionInclude<ExtArgs> | null
+  where?: Prisma.TransactionWhereInput
 }
 
 /**

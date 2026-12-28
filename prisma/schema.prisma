@@ -61,6 +61,7 @@ model Lead {
   vendorAgreements       VendorAgreement[]
   stockMovements         StockMovement[]
   materialRequisitions   MaterialRequisition[]
+  simpleRequisitions     SimpleRequisition[]
   procurementWalletTransactions ProcurementWalletTransaction[]
   siteDeliveryLogs       SiteDeliveryLog[]
   virtualDebitCardTxs    VirtualDebitCardTransaction[]
@@ -207,6 +208,7 @@ model User {
   stockMovements              StockMovement[]
   stockReceived               StockMovement[]            @relation("StockMovementRecipient")
   materialRequisitionsCreated MaterialRequisition[]      @relation("MaterialRequisitionCreatedBy")
+  simpleRequisitionsCreated   SimpleRequisition[]        @relation("SimpleRequisitionCreatedBy")
   conveyanceRequests          ConveyanceRequest[]         @relation("ConveyanceRequester")
   conveyanceReviewed          ConveyanceRequest[]         @relation("ConveyanceReviewer")
   requisitionAmendmentsRequested RequisitionAmendment[]  @relation("RequisitionAmendmentRequestedBy")
@@ -2150,4 +2152,53 @@ model FinanceWeeklyClose {
 
   @@index([weekEnd])
   @@index([isLocked])
+}
+
+enum SimpleRequisitionCategory {
+  WALL_PANELLING
+  CABINETS
+}
+
+enum SimpleRequisitionStatus {
+  DRAFT
+  SUBMITTED
+  FULFILLED
+  CANCELLED
+}
+
+model SimpleRequisition {
+  id            String                    @id @default(cuid())
+  requisitionNo String                    @unique
+  leadId        String
+  createdById   String
+  status        SimpleRequisitionStatus   @default(DRAFT)
+  notes         String?
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+
+  lead          Lead                      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdBy     User                      @relation("SimpleRequisitionCreatedBy", fields: [createdById], references: [id])
+  items         SimpleRequisitionItem[]
+
+  @@index([leadId])
+  @@index([createdById])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model SimpleRequisitionItem {
+  id                  String                    @id @default(cuid())
+  simpleRequisitionId String
+  category            SimpleRequisitionCategory @default(WALL_PANELLING)
+  itemName            String
+  specification       String?
+  quantity            Float                     @default(1)
+  unit                String                    @default("Pcs")
+  remarks             String?
+  sortOrder           Int                       @default(0)
+
+  simpleRequisition   SimpleRequisition         @relation(fields: [simpleRequisitionId], references: [id], onDelete: Cascade)
+
+  @@index([simpleRequisitionId])
+  @@index([category])
 }

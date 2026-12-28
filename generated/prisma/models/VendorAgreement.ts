@@ -222,7 +222,7 @@ export type VendorAgreementGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type VendorAgreementGroupByOutputType = {
   id: string
   vendorId: string
-  leadId: string
+  leadId: string | null
   agreementValue: number
   workScope: string | null
   workStatus: $Enums.VendorWorkStatus
@@ -259,7 +259,7 @@ export type VendorAgreementWhereInput = {
   NOT?: Prisma.VendorAgreementWhereInput | Prisma.VendorAgreementWhereInput[]
   id?: Prisma.StringFilter<"VendorAgreement"> | string
   vendorId?: Prisma.StringFilter<"VendorAgreement"> | string
-  leadId?: Prisma.StringFilter<"VendorAgreement"> | string
+  leadId?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   agreementValue?: Prisma.FloatFilter<"VendorAgreement"> | number
   workScope?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFilter<"VendorAgreement"> | $Enums.VendorWorkStatus
@@ -269,7 +269,7 @@ export type VendorAgreementWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"VendorAgreement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VendorAgreement"> | Date | string
   vendor?: Prisma.XOR<Prisma.VendorScalarRelationFilter, Prisma.VendorWhereInput>
-  lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
+  lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   revisions?: Prisma.VendorAgreementRevisionListRelationFilter
   milestones?: Prisma.VendorPaymentMilestoneListRelationFilter
   payments?: Prisma.VendorPaymentListRelationFilter
@@ -278,7 +278,7 @@ export type VendorAgreementWhereInput = {
 export type VendorAgreementOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   vendorId?: Prisma.SortOrder
-  leadId?: Prisma.SortOrder
+  leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   agreementValue?: Prisma.SortOrder
   workScope?: Prisma.SortOrderInput | Prisma.SortOrder
   workStatus?: Prisma.SortOrder
@@ -300,7 +300,7 @@ export type VendorAgreementWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.VendorAgreementWhereInput[]
   NOT?: Prisma.VendorAgreementWhereInput | Prisma.VendorAgreementWhereInput[]
   vendorId?: Prisma.StringFilter<"VendorAgreement"> | string
-  leadId?: Prisma.StringFilter<"VendorAgreement"> | string
+  leadId?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   agreementValue?: Prisma.FloatFilter<"VendorAgreement"> | number
   workScope?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFilter<"VendorAgreement"> | $Enums.VendorWorkStatus
@@ -310,7 +310,7 @@ export type VendorAgreementWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"VendorAgreement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VendorAgreement"> | Date | string
   vendor?: Prisma.XOR<Prisma.VendorScalarRelationFilter, Prisma.VendorWhereInput>
-  lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
+  lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   revisions?: Prisma.VendorAgreementRevisionListRelationFilter
   milestones?: Prisma.VendorPaymentMilestoneListRelationFilter
   payments?: Prisma.VendorPaymentListRelationFilter
@@ -319,7 +319,7 @@ export type VendorAgreementWhereUniqueInput = Prisma.AtLeast<{
 export type VendorAgreementOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   vendorId?: Prisma.SortOrder
-  leadId?: Prisma.SortOrder
+  leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   agreementValue?: Prisma.SortOrder
   workScope?: Prisma.SortOrderInput | Prisma.SortOrder
   workStatus?: Prisma.SortOrder
@@ -341,7 +341,7 @@ export type VendorAgreementScalarWhereWithAggregatesInput = {
   NOT?: Prisma.VendorAgreementScalarWhereWithAggregatesInput | Prisma.VendorAgreementScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"VendorAgreement"> | string
   vendorId?: Prisma.StringWithAggregatesFilter<"VendorAgreement"> | string
-  leadId?: Prisma.StringWithAggregatesFilter<"VendorAgreement"> | string
+  leadId?: Prisma.StringNullableWithAggregatesFilter<"VendorAgreement"> | string | null
   agreementValue?: Prisma.FloatWithAggregatesFilter<"VendorAgreement"> | number
   workScope?: Prisma.StringNullableWithAggregatesFilter<"VendorAgreement"> | string | null
   workStatus?: Prisma.EnumVendorWorkStatusWithAggregatesFilter<"VendorAgreement"> | $Enums.VendorWorkStatus
@@ -363,7 +363,7 @@ export type VendorAgreementCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   vendor: Prisma.VendorCreateNestedOneWithoutAgreementsInput
-  lead: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
   revisions?: Prisma.VendorAgreementRevisionCreateNestedManyWithoutAgreementInput
   milestones?: Prisma.VendorPaymentMilestoneCreateNestedManyWithoutAgreementInput
   payments?: Prisma.VendorPaymentCreateNestedManyWithoutAgreementInput
@@ -372,7 +372,7 @@ export type VendorAgreementCreateInput = {
 export type VendorAgreementUncheckedCreateInput = {
   id?: string
   vendorId: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -397,7 +397,7 @@ export type VendorAgreementUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendor?: Prisma.VendorUpdateOneRequiredWithoutAgreementsNestedInput
-  lead?: Prisma.LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutVendorAgreementsNestedInput
   revisions?: Prisma.VendorAgreementRevisionUpdateManyWithoutAgreementNestedInput
   milestones?: Prisma.VendorPaymentMilestoneUpdateManyWithoutAgreementNestedInput
   payments?: Prisma.VendorPaymentUpdateManyWithoutAgreementNestedInput
@@ -406,7 +406,7 @@ export type VendorAgreementUpdateInput = {
 export type VendorAgreementUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vendorId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -423,7 +423,7 @@ export type VendorAgreementUncheckedUpdateInput = {
 export type VendorAgreementCreateManyInput = {
   id?: string
   vendorId: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -449,7 +449,7 @@ export type VendorAgreementUpdateManyMutationInput = {
 export type VendorAgreementUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vendorId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -721,7 +721,7 @@ export type VendorAgreementScalarWhereInput = {
   NOT?: Prisma.VendorAgreementScalarWhereInput | Prisma.VendorAgreementScalarWhereInput[]
   id?: Prisma.StringFilter<"VendorAgreement"> | string
   vendorId?: Prisma.StringFilter<"VendorAgreement"> | string
-  leadId?: Prisma.StringFilter<"VendorAgreement"> | string
+  leadId?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   agreementValue?: Prisma.FloatFilter<"VendorAgreement"> | number
   workScope?: Prisma.StringNullableFilter<"VendorAgreement"> | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFilter<"VendorAgreement"> | $Enums.VendorWorkStatus
@@ -742,7 +742,7 @@ export type VendorAgreementCreateWithoutVendorInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  lead: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
   revisions?: Prisma.VendorAgreementRevisionCreateNestedManyWithoutAgreementInput
   milestones?: Prisma.VendorPaymentMilestoneCreateNestedManyWithoutAgreementInput
   payments?: Prisma.VendorPaymentCreateNestedManyWithoutAgreementInput
@@ -750,7 +750,7 @@ export type VendorAgreementCreateWithoutVendorInput = {
 
 export type VendorAgreementUncheckedCreateWithoutVendorInput = {
   id?: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -801,7 +801,7 @@ export type VendorAgreementCreateWithoutRevisionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   vendor: Prisma.VendorCreateNestedOneWithoutAgreementsInput
-  lead: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
   milestones?: Prisma.VendorPaymentMilestoneCreateNestedManyWithoutAgreementInput
   payments?: Prisma.VendorPaymentCreateNestedManyWithoutAgreementInput
 }
@@ -809,7 +809,7 @@ export type VendorAgreementCreateWithoutRevisionsInput = {
 export type VendorAgreementUncheckedCreateWithoutRevisionsInput = {
   id?: string
   vendorId: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -849,7 +849,7 @@ export type VendorAgreementUpdateWithoutRevisionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendor?: Prisma.VendorUpdateOneRequiredWithoutAgreementsNestedInput
-  lead?: Prisma.LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutVendorAgreementsNestedInput
   milestones?: Prisma.VendorPaymentMilestoneUpdateManyWithoutAgreementNestedInput
   payments?: Prisma.VendorPaymentUpdateManyWithoutAgreementNestedInput
 }
@@ -857,7 +857,7 @@ export type VendorAgreementUpdateWithoutRevisionsInput = {
 export type VendorAgreementUncheckedUpdateWithoutRevisionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vendorId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -881,7 +881,7 @@ export type VendorAgreementCreateWithoutMilestonesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   vendor: Prisma.VendorCreateNestedOneWithoutAgreementsInput
-  lead: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
   revisions?: Prisma.VendorAgreementRevisionCreateNestedManyWithoutAgreementInput
   payments?: Prisma.VendorPaymentCreateNestedManyWithoutAgreementInput
 }
@@ -889,7 +889,7 @@ export type VendorAgreementCreateWithoutMilestonesInput = {
 export type VendorAgreementUncheckedCreateWithoutMilestonesInput = {
   id?: string
   vendorId: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -929,7 +929,7 @@ export type VendorAgreementUpdateWithoutMilestonesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendor?: Prisma.VendorUpdateOneRequiredWithoutAgreementsNestedInput
-  lead?: Prisma.LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutVendorAgreementsNestedInput
   revisions?: Prisma.VendorAgreementRevisionUpdateManyWithoutAgreementNestedInput
   payments?: Prisma.VendorPaymentUpdateManyWithoutAgreementNestedInput
 }
@@ -937,7 +937,7 @@ export type VendorAgreementUpdateWithoutMilestonesInput = {
 export type VendorAgreementUncheckedUpdateWithoutMilestonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vendorId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -961,7 +961,7 @@ export type VendorAgreementCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   vendor: Prisma.VendorCreateNestedOneWithoutAgreementsInput
-  lead: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
+  lead?: Prisma.LeadCreateNestedOneWithoutVendorAgreementsInput
   revisions?: Prisma.VendorAgreementRevisionCreateNestedManyWithoutAgreementInput
   milestones?: Prisma.VendorPaymentMilestoneCreateNestedManyWithoutAgreementInput
 }
@@ -969,7 +969,7 @@ export type VendorAgreementCreateWithoutPaymentsInput = {
 export type VendorAgreementUncheckedCreateWithoutPaymentsInput = {
   id?: string
   vendorId: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -1009,7 +1009,7 @@ export type VendorAgreementUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendor?: Prisma.VendorUpdateOneRequiredWithoutAgreementsNestedInput
-  lead?: Prisma.LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutVendorAgreementsNestedInput
   revisions?: Prisma.VendorAgreementRevisionUpdateManyWithoutAgreementNestedInput
   milestones?: Prisma.VendorPaymentMilestoneUpdateManyWithoutAgreementNestedInput
 }
@@ -1017,7 +1017,7 @@ export type VendorAgreementUpdateWithoutPaymentsInput = {
 export type VendorAgreementUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vendorId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -1090,7 +1090,7 @@ export type VendorAgreementUncheckedUpdateManyWithoutLeadInput = {
 
 export type VendorAgreementCreateManyVendorInput = {
   id?: string
-  leadId: string
+  leadId?: string | null
   agreementValue: number
   workScope?: string | null
   workStatus?: $Enums.VendorWorkStatus
@@ -1111,7 +1111,7 @@ export type VendorAgreementUpdateWithoutVendorInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lead?: Prisma.LeadUpdateOneRequiredWithoutVendorAgreementsNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutVendorAgreementsNestedInput
   revisions?: Prisma.VendorAgreementRevisionUpdateManyWithoutAgreementNestedInput
   milestones?: Prisma.VendorPaymentMilestoneUpdateManyWithoutAgreementNestedInput
   payments?: Prisma.VendorPaymentUpdateManyWithoutAgreementNestedInput
@@ -1119,7 +1119,7 @@ export type VendorAgreementUpdateWithoutVendorInput = {
 
 export type VendorAgreementUncheckedUpdateWithoutVendorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -1135,7 +1135,7 @@ export type VendorAgreementUncheckedUpdateWithoutVendorInput = {
 
 export type VendorAgreementUncheckedUpdateManyWithoutVendorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agreementValue?: Prisma.FloatFieldUpdateOperationsInput | number
   workScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workStatus?: Prisma.EnumVendorWorkStatusFieldUpdateOperationsInput | $Enums.VendorWorkStatus
@@ -1208,7 +1208,7 @@ export type VendorAgreementSelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdAt?: boolean
   updatedAt?: boolean
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
   revisions?: boolean | Prisma.VendorAgreement$revisionsArgs<ExtArgs>
   milestones?: boolean | Prisma.VendorAgreement$milestonesArgs<ExtArgs>
   payments?: boolean | Prisma.VendorAgreement$paymentsArgs<ExtArgs>
@@ -1228,7 +1228,7 @@ export type VendorAgreementSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
 }, ExtArgs["result"]["vendorAgreement"]>
 
 export type VendorAgreementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1244,7 +1244,7 @@ export type VendorAgreementSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   createdAt?: boolean
   updatedAt?: boolean
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
 }, ExtArgs["result"]["vendorAgreement"]>
 
 export type VendorAgreementSelectScalar = {
@@ -1264,7 +1264,7 @@ export type VendorAgreementSelectScalar = {
 export type VendorAgreementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "vendorId" | "leadId" | "agreementValue" | "workScope" | "workStatus" | "retentionPercent" | "retentionReleased" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["vendorAgreement"]>
 export type VendorAgreementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
   revisions?: boolean | Prisma.VendorAgreement$revisionsArgs<ExtArgs>
   milestones?: boolean | Prisma.VendorAgreement$milestonesArgs<ExtArgs>
   payments?: boolean | Prisma.VendorAgreement$paymentsArgs<ExtArgs>
@@ -1272,18 +1272,18 @@ export type VendorAgreementInclude<ExtArgs extends runtime.Types.Extensions.Inte
 }
 export type VendorAgreementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
 }
 export type VendorAgreementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   vendor?: boolean | Prisma.VendorDefaultArgs<ExtArgs>
-  lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
+  lead?: boolean | Prisma.VendorAgreement$leadArgs<ExtArgs>
 }
 
 export type $VendorAgreementPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "VendorAgreement"
   objects: {
     vendor: Prisma.$VendorPayload<ExtArgs>
-    lead: Prisma.$LeadPayload<ExtArgs>
+    lead: Prisma.$LeadPayload<ExtArgs> | null
     revisions: Prisma.$VendorAgreementRevisionPayload<ExtArgs>[]
     milestones: Prisma.$VendorPaymentMilestonePayload<ExtArgs>[]
     payments: Prisma.$VendorPaymentPayload<ExtArgs>[]
@@ -1291,7 +1291,7 @@ export type $VendorAgreementPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     vendorId: string
-    leadId: string
+    leadId: string | null
     agreementValue: number
     workScope: string | null
     workStatus: $Enums.VendorWorkStatus
@@ -1695,7 +1695,7 @@ readonly fields: VendorAgreementFieldRefs;
 export interface Prisma__VendorAgreementClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   vendor<T extends Prisma.VendorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VendorDefaultArgs<ExtArgs>>): Prisma.Prisma__VendorClient<runtime.Types.Result.GetResult<Prisma.$VendorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  lead<T extends Prisma.LeadDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadDefaultArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  lead<T extends Prisma.VendorAgreement$leadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VendorAgreement$leadArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   revisions<T extends Prisma.VendorAgreement$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VendorAgreement$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorAgreementRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   milestones<T extends Prisma.VendorAgreement$milestonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VendorAgreement$milestonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorPaymentMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.VendorAgreement$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VendorAgreement$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2132,6 +2132,25 @@ export type VendorAgreementDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many VendorAgreements to delete.
    */
   limit?: number
+}
+
+/**
+ * VendorAgreement.lead
+ */
+export type VendorAgreement$leadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lead
+   */
+  select?: Prisma.LeadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lead
+   */
+  omit?: Prisma.LeadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadInclude<ExtArgs> | null
+  where?: Prisma.LeadWhereInput
 }
 
 /**

@@ -464,7 +464,12 @@ export const ModelName = {
   AdvanceStaffMember: 'AdvanceStaffMember',
   AdvanceTransaction: 'AdvanceTransaction',
   InterAccountTransfer: 'InterAccountTransfer',
-  FinanceCategory: 'FinanceCategory'
+  FinanceCategory: 'FinanceCategory',
+  VirtualDebitCard: 'VirtualDebitCard',
+  VirtualDebitCardTransaction: 'VirtualDebitCardTransaction',
+  FinanceWeeklyClose: 'FinanceWeeklyClose',
+  SimpleRequisition: 'SimpleRequisition',
+  SimpleRequisitionItem: 'SimpleRequisitionItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -480,7 +485,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceStaffMember" | "advanceTransaction" | "interAccountTransfer" | "financeCategory"
+    modelProps: "lead" | "leadAssignment" | "leadStatusHistory" | "activityLog" | "followUp" | "note" | "user" | "deviceToken" | "agreementValueLog" | "leadPhaseTask" | "leadJrArchitectRequest" | "leadPhaseReview" | "leadMeetingEvent" | "cadWorkSubmission" | "quotationDraft" | "agreementDocument" | "furnitureQuotationDraft" | "furnitureQuotationSavedItem" | "electricalQuotationDraft" | "partialQuotationDraft" | "cadWorkSubmissionFile" | "visit" | "visitUpdateRequest" | "visitResult" | "visitSupportAssignment" | "visitSupportResult" | "attachment" | "leadAttachment" | "supportAttachment" | "notification" | "facebookSyncControl" | "instagramSyncControl" | "whatsAppWebhookControl" | "whatsAppProcessedMessage" | "visitWorkflowControl" | "jrArchitectWorkflowControl" | "whatsAppWebhookEvent" | "role" | "department" | "userRole" | "userDepartment" | "financeAccount" | "transaction" | "conveyanceRequest" | "conveyanceBill" | "cashFlowDaily" | "websiteProject" | "websiteProjectImage" | "websiteVideo" | "websiteTestimonial" | "websiteTeamMember" | "quotationTemplateOverride" | "jrArchitectPerformance" | "quotationUserPerformance" | "visitMemberMonthlyAssessment" | "departmentMemberMonthlySetting" | "vendorTypeOption" | "vendor" | "vendorBankAccount" | "vendorAgreement" | "vendorAgreementRevision" | "vendorPaymentMilestone" | "vendorPayment" | "stockItem" | "stockMovement" | "materialRequisition" | "materialRequisitionItem" | "boqSavedAccessoryItem" | "boqSavedApplianceItem" | "requisitionAmendment" | "supplier" | "procurementWallet" | "procurementWalletTransaction" | "siteDeliveryLog" | "quotationDailyWorkReport" | "quotationWorkActivityLog" | "advanceAccount" | "advanceStaffMember" | "advanceTransaction" | "interAccountTransfer" | "financeCategory" | "virtualDebitCard" | "virtualDebitCardTransaction" | "financeWeeklyClose" | "simpleRequisition" | "simpleRequisitionItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6478,6 +6483,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VirtualDebitCard: {
+      payload: Prisma.$VirtualDebitCardPayload<ExtArgs>
+      fields: Prisma.VirtualDebitCardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VirtualDebitCardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VirtualDebitCardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        findFirst: {
+          args: Prisma.VirtualDebitCardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VirtualDebitCardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        findMany: {
+          args: Prisma.VirtualDebitCardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>[]
+        }
+        create: {
+          args: Prisma.VirtualDebitCardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        createMany: {
+          args: Prisma.VirtualDebitCardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VirtualDebitCardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>[]
+        }
+        delete: {
+          args: Prisma.VirtualDebitCardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        update: {
+          args: Prisma.VirtualDebitCardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        deleteMany: {
+          args: Prisma.VirtualDebitCardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VirtualDebitCardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VirtualDebitCardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>[]
+        }
+        upsert: {
+          args: Prisma.VirtualDebitCardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardPayload>
+        }
+        aggregate: {
+          args: Prisma.VirtualDebitCardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVirtualDebitCard>
+        }
+        groupBy: {
+          args: Prisma.VirtualDebitCardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VirtualDebitCardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VirtualDebitCardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VirtualDebitCardCountAggregateOutputType> | number
+        }
+      }
+    }
+    VirtualDebitCardTransaction: {
+      payload: Prisma.$VirtualDebitCardTransactionPayload<ExtArgs>
+      fields: Prisma.VirtualDebitCardTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VirtualDebitCardTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VirtualDebitCardTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.VirtualDebitCardTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VirtualDebitCardTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.VirtualDebitCardTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.VirtualDebitCardTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.VirtualDebitCardTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VirtualDebitCardTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.VirtualDebitCardTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        update: {
+          args: Prisma.VirtualDebitCardTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.VirtualDebitCardTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VirtualDebitCardTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VirtualDebitCardTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.VirtualDebitCardTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VirtualDebitCardTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.VirtualDebitCardTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVirtualDebitCardTransaction>
+        }
+        groupBy: {
+          args: Prisma.VirtualDebitCardTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VirtualDebitCardTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VirtualDebitCardTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VirtualDebitCardTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    FinanceWeeklyClose: {
+      payload: Prisma.$FinanceWeeklyClosePayload<ExtArgs>
+      fields: Prisma.FinanceWeeklyCloseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinanceWeeklyCloseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinanceWeeklyCloseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        findFirst: {
+          args: Prisma.FinanceWeeklyCloseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinanceWeeklyCloseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        findMany: {
+          args: Prisma.FinanceWeeklyCloseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>[]
+        }
+        create: {
+          args: Prisma.FinanceWeeklyCloseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        createMany: {
+          args: Prisma.FinanceWeeklyCloseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinanceWeeklyCloseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>[]
+        }
+        delete: {
+          args: Prisma.FinanceWeeklyCloseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        update: {
+          args: Prisma.FinanceWeeklyCloseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        deleteMany: {
+          args: Prisma.FinanceWeeklyCloseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinanceWeeklyCloseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinanceWeeklyCloseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>[]
+        }
+        upsert: {
+          args: Prisma.FinanceWeeklyCloseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceWeeklyClosePayload>
+        }
+        aggregate: {
+          args: Prisma.FinanceWeeklyCloseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinanceWeeklyClose>
+        }
+        groupBy: {
+          args: Prisma.FinanceWeeklyCloseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceWeeklyCloseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinanceWeeklyCloseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceWeeklyCloseCountAggregateOutputType> | number
+        }
+      }
+    }
+    SimpleRequisition: {
+      payload: Prisma.$SimpleRequisitionPayload<ExtArgs>
+      fields: Prisma.SimpleRequisitionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SimpleRequisitionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SimpleRequisitionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        findFirst: {
+          args: Prisma.SimpleRequisitionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SimpleRequisitionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        findMany: {
+          args: Prisma.SimpleRequisitionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>[]
+        }
+        create: {
+          args: Prisma.SimpleRequisitionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        createMany: {
+          args: Prisma.SimpleRequisitionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SimpleRequisitionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>[]
+        }
+        delete: {
+          args: Prisma.SimpleRequisitionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        update: {
+          args: Prisma.SimpleRequisitionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SimpleRequisitionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SimpleRequisitionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SimpleRequisitionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SimpleRequisitionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionPayload>
+        }
+        aggregate: {
+          args: Prisma.SimpleRequisitionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSimpleRequisition>
+        }
+        groupBy: {
+          args: Prisma.SimpleRequisitionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SimpleRequisitionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SimpleRequisitionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SimpleRequisitionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SimpleRequisitionItem: {
+      payload: Prisma.$SimpleRequisitionItemPayload<ExtArgs>
+      fields: Prisma.SimpleRequisitionItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SimpleRequisitionItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SimpleRequisitionItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        findFirst: {
+          args: Prisma.SimpleRequisitionItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SimpleRequisitionItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        findMany: {
+          args: Prisma.SimpleRequisitionItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>[]
+        }
+        create: {
+          args: Prisma.SimpleRequisitionItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        createMany: {
+          args: Prisma.SimpleRequisitionItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SimpleRequisitionItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>[]
+        }
+        delete: {
+          args: Prisma.SimpleRequisitionItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        update: {
+          args: Prisma.SimpleRequisitionItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.SimpleRequisitionItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SimpleRequisitionItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SimpleRequisitionItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.SimpleRequisitionItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SimpleRequisitionItemPayload>
+        }
+        aggregate: {
+          args: Prisma.SimpleRequisitionItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSimpleRequisitionItem>
+        }
+        groupBy: {
+          args: Prisma.SimpleRequisitionItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SimpleRequisitionItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SimpleRequisitionItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SimpleRequisitionItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -6623,7 +6998,8 @@ export const UserScalarFieldEnum = {
   clerkUserId: 'clerkUserId',
   isActive: 'isActive',
   approvedById: 'approvedById',
-  approvedAt: 'approvedAt'
+  approvedAt: 'approvedAt',
+  financeJournalColumns: 'financeJournalColumns'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -7178,7 +7554,8 @@ export const TransactionScalarFieldEnum = {
   visitId: 'visitId',
   collectedById: 'collectedById',
   financeAccountId: 'financeAccountId',
-  imageUrl: 'imageUrl'
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
@@ -7187,6 +7564,7 @@ export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[key
 export const ConveyanceRequestScalarFieldEnum = {
   id: 'id',
   requesterId: 'requesterId',
+  category: 'category',
   amount: 'amount',
   clientName: 'clientName',
   clientLocation: 'clientLocation',
@@ -7196,6 +7574,8 @@ export const ConveyanceRequestScalarFieldEnum = {
   accountsNote: 'accountsNote',
   reviewedById: 'reviewedById',
   reviewedAt: 'reviewedAt',
+  financeAccountId: 'financeAccountId',
+  transactionId: 'transactionId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -7211,6 +7591,10 @@ export const ConveyanceBillScalarFieldEnum = {
   to: 'to',
   mode: 'mode',
   purpose: 'purpose',
+  mealTime: 'mealTime',
+  snacks: 'snacks',
+  phoneNumber: 'phoneNumber',
+  mobileType: 'mobileType',
   amount: 'amount',
   createdAt: 'createdAt'
 } as const
@@ -7845,6 +8229,98 @@ export const FinanceCategoryScalarFieldEnum = {
 export type FinanceCategoryScalarFieldEnum = (typeof FinanceCategoryScalarFieldEnum)[keyof typeof FinanceCategoryScalarFieldEnum]
 
 
+export const VirtualDebitCardScalarFieldEnum = {
+  id: 'id',
+  cardNumber: 'cardNumber',
+  cardName: 'cardName',
+  userId: 'userId',
+  isActive: 'isActive',
+  balance: 'balance',
+  totalLoaded: 'totalLoaded',
+  totalSpent: 'totalSpent',
+  totalReturned: 'totalReturned',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VirtualDebitCardScalarFieldEnum = (typeof VirtualDebitCardScalarFieldEnum)[keyof typeof VirtualDebitCardScalarFieldEnum]
+
+
+export const VirtualDebitCardTransactionScalarFieldEnum = {
+  id: 'id',
+  cardId: 'cardId',
+  type: 'type',
+  amount: 'amount',
+  date: 'date',
+  particular: 'particular',
+  category: 'category',
+  categoryLabel: 'categoryLabel',
+  leadId: 'leadId',
+  financeAccountId: 'financeAccountId',
+  transactionId: 'transactionId',
+  receiptUrl: 'receiptUrl',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type VirtualDebitCardTransactionScalarFieldEnum = (typeof VirtualDebitCardTransactionScalarFieldEnum)[keyof typeof VirtualDebitCardTransactionScalarFieldEnum]
+
+
+export const FinanceWeeklyCloseScalarFieldEnum = {
+  id: 'id',
+  weekStart: 'weekStart',
+  weekEnd: 'weekEnd',
+  weekLabel: 'weekLabel',
+  openingBalance: 'openingBalance',
+  totalInflow: 'totalInflow',
+  totalOutflow: 'totalOutflow',
+  closingBalance: 'closingBalance',
+  actualClosing: 'actualClosing',
+  variance: 'variance',
+  accountSnapshots: 'accountSnapshots',
+  notes: 'notes',
+  isLocked: 'isLocked',
+  closedById: 'closedById',
+  closedAt: 'closedAt',
+  reopenedById: 'reopenedById',
+  reopenedAt: 'reopenedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceWeeklyCloseScalarFieldEnum = (typeof FinanceWeeklyCloseScalarFieldEnum)[keyof typeof FinanceWeeklyCloseScalarFieldEnum]
+
+
+export const SimpleRequisitionScalarFieldEnum = {
+  id: 'id',
+  requisitionNo: 'requisitionNo',
+  leadId: 'leadId',
+  createdById: 'createdById',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SimpleRequisitionScalarFieldEnum = (typeof SimpleRequisitionScalarFieldEnum)[keyof typeof SimpleRequisitionScalarFieldEnum]
+
+
+export const SimpleRequisitionItemScalarFieldEnum = {
+  id: 'id',
+  simpleRequisitionId: 'simpleRequisitionId',
+  category: 'category',
+  itemName: 'itemName',
+  specification: 'specification',
+  quantity: 'quantity',
+  unit: 'unit',
+  remarks: 'remarks',
+  sortOrder: 'sortOrder'
+} as const
+
+export type SimpleRequisitionItemScalarFieldEnum = (typeof SimpleRequisitionItemScalarFieldEnum)[keyof typeof SimpleRequisitionItemScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8313,6 +8789,20 @@ export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'ConveyanceCategory'
+ */
+export type EnumConveyanceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConveyanceCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'ConveyanceCategory[]'
+ */
+export type ListEnumConveyanceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConveyanceCategory[]'>
+    
+
+
+/**
  * Reference to a field of type 'VendorStatus'
  */
 export type EnumVendorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VendorStatus'>
@@ -8507,6 +8997,48 @@ export type EnumAdvanceTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInpu
 export type ListEnumAdvanceTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdvanceTransactionType[]'>
     
 
+
+/**
+ * Reference to a field of type 'VirtualDebitCardTxType'
+ */
+export type EnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VirtualDebitCardTxType'>
+    
+
+
+/**
+ * Reference to a field of type 'VirtualDebitCardTxType[]'
+ */
+export type ListEnumVirtualDebitCardTxTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VirtualDebitCardTxType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SimpleRequisitionStatus'
+ */
+export type EnumSimpleRequisitionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SimpleRequisitionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SimpleRequisitionStatus[]'
+ */
+export type ListEnumSimpleRequisitionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SimpleRequisitionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SimpleRequisitionCategory'
+ */
+export type EnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SimpleRequisitionCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'SimpleRequisitionCategory[]'
+ */
+export type ListEnumSimpleRequisitionCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SimpleRequisitionCategory[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -8683,6 +9215,11 @@ export type GlobalOmitConfig = {
   advanceTransaction?: Prisma.AdvanceTransactionOmit
   interAccountTransfer?: Prisma.InterAccountTransferOmit
   financeCategory?: Prisma.FinanceCategoryOmit
+  virtualDebitCard?: Prisma.VirtualDebitCardOmit
+  virtualDebitCardTransaction?: Prisma.VirtualDebitCardTransactionOmit
+  financeWeeklyClose?: Prisma.FinanceWeeklyCloseOmit
+  simpleRequisition?: Prisma.SimpleRequisitionOmit
+  simpleRequisitionItem?: Prisma.SimpleRequisitionItemOmit
 }
 
 /* Types for Logging */
