@@ -180,7 +180,6 @@ import {
   GRID_TH,
   GRID_TD,
 } from './constants/boq-grid-styles'
-import { QuotationProductsDrawer } from './drawer/quotation-products-drawer'
 import { UsedMaterialsPalette } from './palette/used-materials-palette'
 import { EdgingTapeInput } from './inputs/edging-tape-input'
 import { BoardDatalists } from './inputs/board-datalists'
@@ -220,14 +219,11 @@ import { AddSectionForm, AddSectionModal, ScheduleSelection } from './sections/a
 /* ─────────────────────────────────────────────
    Sub-component: Material row table
 ───────────────────────────────────────────── */
-import { QuotationLineItemCard } from './sections/quotation-line-item-card'
-import { ExtraCard } from './sections/extra-card'
 import { MaterialRowsTable } from './sections/material-rows-table'
 import { SectionBlock } from './sections/section-block'
 
 export function RequisitionBuilderClient({
   lead,
-  detailQuotation,
   existingRequisition,
 }: Props) {
   const router = useRouter()
@@ -260,180 +256,30 @@ export function RequisitionBuilderClient({
   const [sectionsMap, setSectionsMap] = useState<SectionsMap>(() => computeInitialState(existingRequisition).sectionsMap)
   const [itemsMap, setItemsMap] = useState<ItemsMap>(() => computeInitialState(existingRequisition).itemsMap)
 
-  // ── Parse quotation content ──
-  const quotation = useMemo<QuotationDraftContent | null>(() => {
-    if (!detailQuotation?.content) return null
-    try {
-      const c = detailQuotation.content
-      return typeof c === 'string' ? (JSON.parse(c) as QuotationDraftContent) : (c as QuotationDraftContent)
-    } catch {
-      return null
-    }
-  }, [detailQuotation])
-
-  const sections = useMemo<QuotationSection[]>(() => quotation?.sections ?? [], [quotation])
-  const areas = useMemo<QuotationArea[]>(() => quotation?.areas ?? [], [quotation])
-  const lineItems = useMemo<QuotationLineItem[]>(
-    () => (quotation?.lineItems ?? []).filter((li) => li.included),
-    [quotation]
-  )
-
-  const areaMap = useMemo(() => {
-    const m = new Map<string, QuotationArea>()
-    for (const a of areas) m.set(a.id, a)
-    return m
-  }, [areas])
-
-  // ── Product slides for Level 1 focus view ──
-  const productSlides = useMemo(() => {
-    const slides: {
-      id: string
-      type: 'LINE_ITEM' | 'EXTRA'
-      index: number
-      title: string
-      floorId?: string
-      areaId?: string
-      areaName?: string
-      sectionName?: string
-      amount: number
-      quantity?: number
-      unit?: string
-      materials?: string | null
-      item?: QuotationLineItem
-    }[] = []
-
-    let idx = 1
-    for (const s of sections) {
-      const sItems = lineItems.filter((li) => li.sectionId === s.id)
-      for (const li of sItems) {
-        const area = li.areaId ? areaMap.get(li.areaId) : undefined
-        slides.push({
-          id: li.id,
-          type: 'LINE_ITEM',
-          index: idx++,
-          title: li.description,
-          floorId: s.id,
-          areaId: li.areaId,
-          areaName: area?.name,
-          sectionName: s.name,
-          amount: li.amount,
-          quantity: li.quantity,
-          unit: li.unit,
-          materials: li.materials,
-          item: li,
-        })
-      }
-    }
-
-    // Include line items without matching section if any
-    const assignedIds = new Set(slides.map((s) => s.id))
-    for (const li of lineItems) {
-      if (!assignedIds.has(li.id)) {
-        const area = li.areaId ? areaMap.get(li.areaId) : undefined
-        slides.push({
-          id: li.id,
-          type: 'LINE_ITEM',
-          index: idx++,
-          title: li.description,
-          floorId: li.sectionId,
-          areaId: li.areaId,
-          areaName: area?.name,
-          sectionName: 'General',
-          amount: li.amount,
-          quantity: li.quantity,
-          unit: li.unit,
-          materials: li.materials,
-          item: li,
-        })
-      }
-    }
-
-    // Always include Extra & General Materials as the last slide
-    slides.push({
-      id: EXTRA_KEY,
-      type: 'EXTRA',
-      index: idx,
-      title: 'Extra & General Materials',
-      sectionName: 'Site Supplies & Sundries',
-      amount: 0,
-    })
-
-    return slides
-  }, [sections, lineItems, areaMap])
-
-  // ── Slide view and drawer navigation state (persisted across refresh) ──
-  const [activeSlideIndex, setActiveSlideIndex] = useState(() => {
-    if (typeof window === 'undefined') return 0
-    try {
-      const sp = new URLSearchParams(window.location.search)
-      const slideParam = sp.get('slide')
-      if (slideParam !== null) {
-        const parsed = parseInt(slideParam, 10)
-        if (!isNaN(parsed) && parsed >= 0) return parsed
-      }
-      const stored = localStorage.getItem(`boq_active_slide_${lead.id}`)
-      if (stored !== null) {
-        const parsed = parseInt(stored, 10)
-        if (!isNaN(parsed) && parsed >= 0) return parsed
-      }
-    } catch {
-      // ignore
-    }
-    return 0
-  })
-  const [slideDirection, setSlideDirection] = useState<'left' | 'right'>('right')
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  const [viewModePreference, setViewModePreference] = useState<'SLIDE' | 'ALL'>('SLIDE')
   const [isAddSectionModalOpen, setIsAddSectionModalOpen] = useState(false)
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false)
   const [isUsedPaletteOpen, setIsUsedPaletteOpen] = useState(false)
 
-  // Helper: navigate slides with direction tracking
-  const goToSlide = useCallback((indexOrUpdater: number | ((prev: number) => number)) => {
-    setActiveSlideIndex((prev) => {
-      const next = typeof indexOrUpdater === 'function' ? indexOrUpdater(prev) : indexOrUpdater
-      const clamped = Math.min(Math.max(0, next), Math.max(0, productSlides.length - 1))
-      setSlideDirection(clamped >= prev ? 'right' : 'left')
-      return clamped
-    })
-  }, [productSlides.length])
-
-  const safeSlideIndex = Math.min(Math.max(0, activeSlideIndex), Math.max(0, productSlides.length - 1))
-  const currentSlide = productSlides[safeSlideIndex] ?? productSlides[0]
-  const currentCardKey = currentSlide?.id ?? EXTRA_KEY
+  // Unified lead-level workspace (no floor/room/quotation grouping)
+  const currentCardKey = EXTRA_KEY
   const currentSlideSections = sectionsMap[currentCardKey] ?? []
-
-  // Restore slide by product ID if products reordered or on fresh mount
-  useEffect(() => {
-    try {
-      const storedProdId = localStorage.getItem(`boq_active_product_${lead.id}`)
-      if (storedProdId) {
-        const idx = productSlides.findIndex((s) => s.id === storedProdId)
-        if (idx !== -1 && idx !== activeSlideIndex) {
-          setActiveSlideIndex(idx)
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }, [lead.id, productSlides])
-
-  // Sync active slide to localStorage & URL query param so refresh stays on this exact product
-  useEffect(() => {
-    try {
-      localStorage.setItem(`boq_active_slide_${lead.id}`, String(safeSlideIndex))
-      if (currentSlide?.id) {
-        localStorage.setItem(`boq_active_product_${lead.id}`, currentSlide.id)
-      }
-      const url = new URL(window.location.href)
-      if (url.searchParams.get('slide') !== String(safeSlideIndex)) {
-        url.searchParams.set('slide', String(safeSlideIndex))
-        window.history.replaceState({}, '', url.toString())
-      }
-    } catch {
-      // ignore
-    }
-  }, [safeSlideIndex, currentSlide?.id, lead.id])
+  const productSlides = useMemo(
+    () => [
+      {
+        id: EXTRA_KEY,
+        type: 'EXTRA' as const,
+        index: 1,
+        title: `${lead.name} — Requisition`,
+        sectionName: 'All Materials',
+        amount: 0,
+      },
+    ],
+    [lead.name]
+  )
+  const currentSlide = productSlides[0]
+  const safeSlideIndex = 0
+  const lineItems = useMemo<QuotationLineItem[]>(() => [], [])
+  const areas = useMemo<QuotationArea[]>(() => [], [])
 
   // ── Active section detection for bottom smart action bar (IntersectionObserver) ──
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
@@ -471,7 +317,7 @@ export function RequisitionBuilderClient({
     return () => {
       observer.disconnect()
     }
-  }, [sectionsMap, safeSlideIndex, viewModePreference])
+  }, [sectionsMap])
 
   const effectiveActiveSectionId = useMemo(() => {
     if (activeSectionId && currentSlideSections.some((s) => s.id === activeSectionId)) {
@@ -511,17 +357,8 @@ export function RequisitionBuilderClient({
         return
       }
 
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault()
-        goToSlide((prev) => Math.max(0, prev - 1))
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault()
-        goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))
-      } else if (event.key === 'Escape') {
-        if (isDrawerOpen) {
-          event.preventDefault()
-          setIsDrawerOpen(false)
-        } else if (isUsedPaletteOpen) {
+      if (event.key === 'Escape') {
+        if (isUsedPaletteOpen) {
           event.preventDefault()
           setIsUsedPaletteOpen(false)
         }
@@ -530,7 +367,7 @@ export function RequisitionBuilderClient({
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [productSlides.length, isDrawerOpen, isUsedPaletteOpen, isAddSectionModalOpen, isPdfModalOpen, isAmendmentModalOpen, isSavedDialogVisible, goToSlide])
+  }, [isUsedPaletteOpen, isAddSectionModalOpen, isPdfModalOpen, isAmendmentModalOpen, isSavedDialogVisible])
 
   // ── Section helpers ──
   const getSectionsForCard = (cardKey: string): CardSection[] => sectionsMap[cardKey] ?? []
@@ -892,14 +729,7 @@ export function RequisitionBuilderClient({
   // ── Summary counts ──
   const requisitionItems = useMemo(() => flattenItems(itemsMap), [itemsMap])
   const totalMaterialRows = requisitionItems.length
-  const coveredLineItems = useMemo(
-    () => lineItems.filter((li) => (sectionsMap[li.id] ?? []).some((s) => (itemsMap[sectionItemKey(li.id, s.id)]?.length ?? 0) > 0)).length,
-    [lineItems, sectionsMap, itemsMap]
-  )
-  const extraRowCount = useMemo(
-    () => (sectionsMap[EXTRA_KEY] ?? []).reduce((sum, s) => sum + (itemsMap[sectionItemKey(EXTRA_KEY, s.id)]?.length ?? 0), 0),
-    [sectionsMap, itemsMap]
-  )
+  const extraRowCount = totalMaterialRows
   const categorySummary = useMemo(() => {
     const summary: Partial<Record<RequisitionWorkCategory, number>> = {}
     for (const item of requisitionItems) {
@@ -910,7 +740,6 @@ export function RequisitionBuilderClient({
       .map(([category, count]) => `${getWorkCategoryLabel(category)}: ${count}`)
       .join('  |  ')
   }, [requisitionItems])
-  const coveragePct = lineItems.length > 0 ? Math.round((coveredLineItems / lineItems.length) * 100) : 0
 
   // ── Auto-save: debounced background save 30s after last change ──
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -931,7 +760,6 @@ export function RequisitionBuilderClient({
       try {
         const res = await saveMaterialRequisition({
           leadId: lead.id,
-          quotationDraftId: detailQuotation?.id,
           status: 'DRAFT',
           notes,
           items: requisitionItems,
@@ -954,7 +782,7 @@ export function RequisitionBuilderClient({
     return () => {
       if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current)
     }
-  }, [requisitionItems, notes, lead.id, detailQuotation?.id, lastSavedStatus])
+  }, [requisitionItems, notes, lead.id, lastSavedStatus])
 
   // ── Save / Submit ──
   const saveRequisition = useCallback(async (status: SaveStatus = 'DRAFT', successMessage?: string) => {
@@ -963,7 +791,6 @@ export function RequisitionBuilderClient({
     try {
       const res = await saveMaterialRequisition({
         leadId: lead.id,
-        quotationDraftId: detailQuotation?.id,
         status,
         notes,
         items: requisitionItems,
@@ -995,7 +822,7 @@ export function RequisitionBuilderClient({
       setSaveError(error instanceof Error ? error.message : 'Failed to save material requisition.')
       return false
     }
-  }, [detailQuotation?.id, lead.id, notes, requisitionItems, router])
+  }, [lead.id, notes, requisitionItems, router])
 
   const handleSave = useCallback((status: SaveStatus = 'DRAFT') => {
     if (status === 'SUBMITTED') {
@@ -1132,8 +959,8 @@ export function RequisitionBuilderClient({
         doc.text(`Phone: ${safePdfText(lead.phone)}`, marginX + 6, cursorY + 18)
         doc.text(`Location: ${safePdfText(lead.location)}`, marginX + 6, cursorY + 23)
         doc.text(`Status: ${lastSavedStatus === 'SUBMITTED' ? 'Submitted' : 'Draft'}`, pageW / 2 + 6, cursorY + 13)
-        doc.text(`Approved Quotation: ${safePdfText(formatBdtRounded(detailQuotation?.grandTotal ?? 0))}`, pageW / 2 + 6, cursorY + 18)
-        doc.text(`Coverage: ${coveredLineItems}/${lineItems.length} products | Material Rows: ${totalMaterialRows}`, pageW / 2 + 6, cursorY + 23)
+        doc.text(`Sections: ${currentSlideSections.length}`, pageW / 2 + 6, cursorY + 18)
+        doc.text(`Total Material Rows: ${totalMaterialRows}`, pageW / 2 + 6, cursorY + 23)
         cursorY += 33
 
         doc.setFillColor(239, 246, 255)
@@ -1142,7 +969,7 @@ export function RequisitionBuilderClient({
         doc.setFont('helvetica', 'bold')
         doc.setFontSize(7)
         doc.setTextColor(30, 64, 175)
-        doc.text('PDF hierarchy: Quotation product -> Requisition section type -> Material rows', marginX + 5, cursorY + 5)
+        doc.text('Requisition Breakdown by Category', marginX + 5, cursorY + 5)
         doc.setFont('helvetica', 'normal')
         doc.setTextColor(71, 85, 105)
         doc.text(safePdfText(categorySummary || 'No category rows'), marginX + 5, cursorY + 10)
@@ -1225,26 +1052,9 @@ export function RequisitionBuilderClient({
 
       drawSummary()
 
-      lineItems.forEach((item, itemIndex) => {
-        const cardSections = sectionsMap[item.id] ?? []
-        const hasRows = cardSections.some((section) => (itemsMap[sectionItemKey(item.id, section.id)] ?? []).length > 0)
-        if (!hasRows) return
-        const sourceArea = item.areaId ? areaMap.get(item.areaId) : null
-        drawProductHeader(
-          item.description,
-          `${sourceArea ? `${sourceArea.name} | ` : ''}${item.quantity} ${item.unit}`,
-          item.amount,
-          itemIndex + 1,
-        )
-        cardSections.forEach((section) => {
-          drawSection(section, itemsMap[sectionItemKey(item.id, section.id)] ?? [])
-        })
-      })
-
       const extraSections = sectionsMap[EXTRA_KEY] ?? []
       const hasExtraRows = extraSections.some((section) => (itemsMap[sectionItemKey(EXTRA_KEY, section.id)] ?? []).length > 0)
       if (hasExtraRows) {
-        drawProductHeader('Unlinked site supplies, hardware, and sundries', `${extraRowCount} general rows`, 0, 0, true)
         extraSections.forEach((section) => {
           drawSection(section, itemsMap[sectionItemKey(EXTRA_KEY, section.id)] ?? [])
         })
@@ -1270,10 +1080,8 @@ export function RequisitionBuilderClient({
       setIsPdfGenerating(false)
     }
   }, [
-    areaMap,
     categorySummary,
-    coveredLineItems,
-    detailQuotation?.grandTotal,
+    currentSlideSections.length,
     existingRequisition?.requisitionNo,
     extraRowCount,
     lastSavedStatus,
@@ -1417,73 +1225,50 @@ export function RequisitionBuilderClient({
         </div>
       )}
 
-      {/* ── Executive KPI Summary Strip (Compact) ── */}
-      {detailQuotation ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          {/* KPI 1: Requisition Coverage Progress - Compact */}
-          <div className="rounded-lg border border-blue-500/25 bg-blue-500/[0.04] px-3.5 py-2 flex items-center justify-between gap-3 shadow-2xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-6 h-6 rounded-md bg-blue-500/15 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
-                <Layers className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-950 dark:text-blue-200">
-                    Line Item Coverage
-                  </span>
-                  <span className="text-[10px] font-bold text-blue-800 dark:text-blue-200 bg-blue-500/15 px-1.5 py-0.5 rounded">
-                    {coveragePct}%
-                  </span>
-                </div>
-                <div className="w-32 sm:w-44 bg-blue-100 dark:bg-blue-950/50 rounded-full h-1.5 overflow-hidden border border-blue-200/50 dark:border-blue-800/40 mt-1">
-                  <div
-                    className="h-full transition-all duration-500 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full"
-                    style={{ width: `${coveragePct}%` }}
-                  />
-                </div>
-              </div>
+      {/* ── Unified Lead Requisition Summary Strip ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <div className="rounded-lg border border-blue-500/25 bg-blue-500/[0.04] px-3.5 py-2 flex items-center justify-between gap-3 shadow-2xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-6 h-6 rounded-md bg-blue-500/15 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+              <Layers className="w-3.5 h-3.5" />
             </div>
-            <div className="text-right shrink-0">
-              <span className="text-sm font-black text-blue-950 dark:text-blue-100">
-                {coveredLineItems} <span className="text-xs font-normal text-muted-foreground">/ {lineItems.length}</span>
+            <div className="min-w-0">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-950 dark:text-blue-200 block">
+                Standalone Lead Requisition
               </span>
-              <span className="block text-[10px] text-muted-foreground">
-                {lineItems.length - coveredLineItems} remaining
+              <span className="text-[10px] text-blue-700/80 dark:text-blue-300/80 font-medium truncate block">
+                All materials together — no floor or quotation grouping
               </span>
             </div>
           </div>
+          <div className="text-right shrink-0">
+            <span className="text-sm font-black text-blue-950 dark:text-blue-100">
+              {currentSlideSections.length} <span className="text-xs font-normal text-muted-foreground">sections</span>
+            </span>
+          </div>
+        </div>
 
-          {/* KPI 2: Active Material Rows - Compact */}
-          <div className="rounded-lg border border-purple-500/25 bg-purple-500/[0.04] px-3.5 py-2 flex items-center justify-between gap-3 shadow-2xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-6 h-6 rounded-md bg-purple-500/15 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0">
-                <Package className="w-3.5 h-3.5" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-purple-950 dark:text-purple-200 block">
-                  Material Specs
-                </span>
-                <span className="text-[10px] text-purple-700/80 dark:text-purple-300/80 font-medium truncate block">
-                  {totalMaterialRows - extraRowCount} linked · {extraRowCount} general
-                </span>
-              </div>
+        <div className="rounded-lg border border-purple-500/25 bg-purple-500/[0.04] px-3.5 py-2 flex items-center justify-between gap-3 shadow-2xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-6 h-6 rounded-md bg-purple-500/15 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0">
+              <Package className="w-3.5 h-3.5" />
             </div>
-            <div className="text-right shrink-0">
-              <span className="text-sm font-black text-purple-950 dark:text-purple-100">
-                {totalMaterialRows} <span className="text-xs font-normal text-muted-foreground">rows</span>
+            <div className="min-w-0">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-950 dark:text-purple-200 block">
+                Total Material Specs
               </span>
-              <span className="block text-[10px] text-muted-foreground">
-                Active specs
+              <span className="text-[10px] text-purple-700/80 dark:text-purple-300/80 font-medium truncate block">
+                {categorySummary || 'Add sections below to begin'}
               </span>
             </div>
           </div>
+          <div className="text-right shrink-0">
+            <span className="text-sm font-black text-purple-950 dark:text-purple-100">
+              {totalMaterialRows} <span className="text-xs font-normal text-muted-foreground">rows</span>
+            </span>
+          </div>
         </div>
-      ) : (
-        <div className="rounded-xl border bg-amber-500/10 border-amber-500/30 p-4 text-amber-800 dark:text-amber-200 text-xs flex items-center gap-2">
-          <HelpCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
-          No approved detail quotation found for this lead. You can still add materials in the Extra / General section below.
-        </div>
-      )}
+      </div>
 
 
       {/* ── Saved Successfully Timed Alert Dialog (Portaled to document.body for full-screen coverage) ── */}
@@ -1522,8 +1307,8 @@ export function RequisitionBuilderClient({
       <AddSectionModal
         isOpen={isAddSectionModalOpen}
         onClose={() => setIsAddSectionModalOpen(false)}
-        productTitle={currentSlide?.title ?? 'Quotation Product'}
-        lineItem={currentSlide?.type === 'LINE_ITEM' ? currentSlide.item : undefined}
+        productTitle={currentSlide?.title ?? 'Lead Requisition'}
+        lineItem={undefined}
         onAdd={(cat, wpSub, cabSub, accSub, appSub, ceilSub, includeSchedule) => {
           addSection(
             currentCardKey,
@@ -1533,7 +1318,7 @@ export function RequisitionBuilderClient({
             accSub,
             appSub,
             ceilSub,
-            currentSlide?.type === 'LINE_ITEM' ? currentSlide.item?.id : undefined,
+            undefined,
             includeSchedule
           )
         }}
@@ -1626,29 +1411,6 @@ export function RequisitionBuilderClient({
         document.body
       )}
 
-      {/* ── Left Product Drawer ── */}
-      <QuotationProductsDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        productSlides={productSlides}
-        currentSlideId={currentSlide?.id ?? ''}
-        onSelectSlide={(slideId) => {
-          const targetIdx = productSlides.findIndex((s) => s.id === slideId)
-          if (targetIdx !== -1) {
-            goToSlide(targetIdx)
-            setViewModePreference('SLIDE')
-          }
-        }}
-        sections={sections}
-        sectionsMap={sectionsMap}
-        itemsMap={itemsMap}
-        lineItemsCount={lineItems.length}
-        coveredLineItems={coveredLineItems}
-        coveragePct={coveragePct}
-        getSectionsForCard={getSectionsForCard}
-        getRowsForSection={getRowsForSection}
-      />
-
       {/* ── Used Materials Palette (Project Scope Reuse with Drag & Drop) ── */}
       <UsedMaterialsPalette
         isOpen={isUsedPaletteOpen}
@@ -1662,42 +1424,15 @@ export function RequisitionBuilderClient({
         onInsertItem={(item, targetSectionId) => handlePasteItemToSection(item, targetSectionId)}
       />
 
-      {/* ── Floating Side Navigation Chevrons (Desktop & Tablet) ── */}
-      {viewModePreference === 'SLIDE' && (
-        <>
-          {safeSlideIndex > 0 && (
-            <button
-              onClick={() => goToSlide((prev) => Math.max(0, prev - 1))}
-              className="fixed left-2 xl:left-4 top-1/2 -translate-y-1/2 z-20 hidden md:flex h-11 w-11 xl:h-12 xl:w-12 items-center justify-center rounded-full border border-border/80 bg-background/95 text-foreground shadow-2xl backdrop-blur-md transition-all hover:scale-110 hover:border-primary hover:bg-primary hover:text-primary-foreground active:scale-95 cursor-pointer"
-              title={`Previous Quotation: ${productSlides[safeSlideIndex - 1]?.title} (Left Arrow)`}
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-          )}
-          {safeSlideIndex < productSlides.length - 1 && (
-            <button
-              onClick={() => goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))}
-              className="fixed right-2 xl:right-4 top-1/2 -translate-y-1/2 z-20 hidden md:flex h-11 w-11 xl:h-12 xl:w-12 items-center justify-center rounded-full border border-border/80 bg-background/95 text-foreground shadow-2xl backdrop-blur-md transition-all hover:scale-110 hover:border-primary hover:bg-primary hover:text-primary-foreground active:scale-95 cursor-pointer"
-              title={`Next Quotation: ${productSlides[safeSlideIndex + 1]?.title} (Right Arrow)`}
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          )}
-        </>
-      )}
-
-      {/* ── Product Navigation Bar (Slide Stepper & Drawer Trigger) ── */}
+      {/* ── Quick Actions Bar ── */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card p-3 shadow-xs">
-        {/* Left: Product list drawer trigger & Used Materials Palette trigger */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setIsDrawerOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary shadow-2xs hover:bg-primary/20 transition-colors cursor-pointer"
-            title="Open Product Navigator"
+            onClick={() => setIsAddSectionModalOpen(true)}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-2xs hover:bg-primary/90 transition-colors cursor-pointer"
           >
-            <Layers className="w-4 h-4" />
-            <span>Product List ({safeSlideIndex + 1}/{productSlides.length})</span>
-            <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+            <Plus className="w-4 h-4" />
+            <span>Add Section (Wall Panelling, Cabinets, Hardware...)</span>
           </button>
 
           <button
@@ -1710,374 +1445,63 @@ export function RequisitionBuilderClient({
           </button>
         </div>
 
-        {/* Center: Slide Stepper Navigation */}
-        <div className="flex items-center rounded-xl border border-border/80 bg-muted/40 p-1 shadow-2xs">
-          <button
-            onClick={() => goToSlide((prev) => Math.max(0, prev - 1))}
-            disabled={safeSlideIndex === 0}
-            className="flex items-center gap-1 px-3 py-1 text-xs font-bold text-foreground rounded-lg hover:bg-background disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-            title="Previous Quotation (Left Arrow)"
-          >
-            <ChevronLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Prev</span>
-          </button>
-
-          <span className="px-3 text-xs font-black text-foreground border-x border-border/60">
-            Slide {safeSlideIndex + 1} of {productSlides.length}
-          </span>
-
-          <button
-            onClick={() => goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))}
-            disabled={safeSlideIndex === productSlides.length - 1}
-            className="flex items-center gap-1 px-3 py-1 text-xs font-bold text-foreground rounded-lg hover:bg-background disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-            title="Next Quotation (Right Arrow)"
-          >
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Right: View mode toggle */}
-        <div className="flex items-center rounded-lg border border-border/70 bg-card p-0.5 text-xs">
-          <button
-            onClick={() => setViewModePreference('SLIDE')}
-            className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-              viewModePreference === 'SLIDE'
-                ? 'bg-primary text-primary-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Slide View
-          </button>
-          <button
-            onClick={() => setViewModePreference('ALL')}
-            className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-              viewModePreference === 'ALL'
-                ? 'bg-primary text-primary-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            All Products
-          </button>
+        <div className="text-xs text-muted-foreground font-medium">
+          {currentSlideSections.length} section{currentSlideSections.length === 1 ? '' : 's'} • {totalMaterialRows} material row{totalMaterialRows === 1 ? '' : 's'}
         </div>
       </div>
 
-      {/* ── Main Canvas ── */}
-      {/* Slide animation keyframes injected once */}
-      <style>{`
-        @keyframes slideInRight { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: translateX(0); } }
-        .slide-in-right { animation: slideInRight 0.32s cubic-bezier(0.22,1,0.36,1) both; }
-        .slide-in-left  { animation: slideInLeft  0.32s cubic-bezier(0.22,1,0.36,1) both; }
-      `}</style>
-      {viewModePreference === 'SLIDE' ? (
-        <div className="space-y-6">
-          {/* Animated slide wrapper — key forces remount on slide change */}
-          <div
-            key={safeSlideIndex}
-            className={slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'}
+      {/* ── Unified Lead Requisition Canvas ── */}
+      <div className="space-y-5">
+        {currentSlideSections.length === 0 ? (
+          <div className="rounded-2xl border-2 border-dashed border-border/80 bg-card/50 p-10 text-center space-y-3">
+            <Package className="w-9 h-9 mx-auto text-muted-foreground/40" />
+            <div>
+              <h4 className="text-sm font-bold text-foreground">No material sections added yet for {lead.name}.</h4>
+              <p className="text-xs text-muted-foreground mt-1">
+                Add Wall Panelling (boards, louvers, hardware, adhesives), Cabinets, Accessories, or any other category together in one place.
+              </p>
+            </div>
+            <button
+              onClick={() => setIsAddSectionModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors shadow-sm cursor-pointer"
+            >
+              <Plus className="w-4 h-4" /> Add First Section
+            </button>
+          </div>
+        ) : (
+          currentSlideSections.map((section) => (
+            <SectionBlock
+              key={section.id}
+              section={section}
+              rows={getRowsForSection(currentCardKey, section.id)}
+              onChange={(ri, field, val) => updateRow(currentCardKey, section.id, ri, field, val)}
+              onUpdateVariant={(ri, field, val) => updateVariant(currentCardKey, section.id, ri, field, val)}
+              onAddRow={() => addRow(currentCardKey, section.id, undefined)}
+              onRemoveRow={(ri) => removeRow(currentCardKey, section.id, ri)}
+              onLoadPreset={(subType) => loadPresetForSection(currentCardKey, section.id, subType, undefined)}
+              onLoadCabinetPreset={(subType) => loadCabinetPresetForSection(currentCardKey, section.id, subType, undefined)}
+              onLoadAccessoryPreset={(subType) => loadAccessoryPresetForSection(currentCardKey, section.id, subType, undefined)}
+              onLoadAppliancePreset={(subType) => loadAppliancePresetForSection(currentCardKey, section.id, subType, undefined)}
+              onLoadCeilingPreset={(subType) => loadCeilingPresetForSection(currentCardKey, section.id, subType, undefined)}
+              onToggleCollapse={() => toggleSectionCollapse(currentCardKey, section.id)}
+              onRemove={() => removeSection(currentCardKey, section.id)}
+              boqSavedAccessories={boqSavedAccessories}
+              onSelectSavedAccessory={(ri, item) => handleSelectSavedAccessory(currentCardKey, section.id, ri, item)}
+              onSaveNewSavedAccessory={handleSaveNewAccessory}
+              onPasteItem={(item) => handlePasteItemToSection(item, section.id, currentCardKey)}
+            />
+          ))
+        )}
+
+        <div className="rounded-xl border border-dashed border-border/80 bg-card/60 p-4 text-center">
+          <button
+            onClick={() => setIsAddSectionModalOpen(true)}
+            className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-primary/80 transition-colors cursor-pointer"
           >
-          {currentSlide.type === 'LINE_ITEM' && currentSlide.item ? (
-            <div className="space-y-6">
-              {/* Level 1 Hero Banner */}
-              <div className="rounded-2xl border-2 border-primary/25 bg-gradient-to-br from-primary/[0.04] via-card to-primary/[0.02] p-5 md:p-6 shadow-sm">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="space-y-2.5 flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-primary">
-                        Quotation Product
-                      </span>
-                      <div className="inline-flex items-center rounded-md border border-border bg-muted/60 overflow-hidden shadow-2xs">
-                        <button
-                          type="button"
-                          onClick={() => goToSlide((prev) => Math.max(0, prev - 1))}
-                          disabled={safeSlideIndex === 0}
-                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-background/80 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-                          title="Previous Quotation (Left Arrow)"
-                        >
-                          <ChevronLeft className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="px-2.5 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-x border-border/60">
-                          Slide {safeSlideIndex + 1} of {productSlides.length}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))}
-                          disabled={safeSlideIndex === productSlides.length - 1}
-                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-background/80 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-                          title="Next Quotation (Right Arrow)"
-                        >
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      {currentSlide.sectionName && (
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/90 px-3 py-1 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">Floor:</span>
-                          <span>{currentSlide.sectionName}</span>
-                        </span>
-                      )}
-                      {currentSlide.areaName && (
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-400/40 bg-blue-500/10 px-3 py-1 text-xs font-bold text-blue-700 dark:text-blue-300 shadow-2xs">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600/70 dark:text-blue-400/70">Area:</span>
-                          <span>{currentSlide.areaName}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <h2 className="text-2xl md:text-3xl font-black text-foreground tracking-tight leading-snug">
-                      {currentSlide.title}
-                    </h2>
-                  </div>
-
-                  {/* Right: Quantity / Sqft display (replaces quotation budget in the same design) */}
-                  {currentSlide.quantity != null && (
-                    <div className="lg:text-right shrink-0 bg-background/60 lg:bg-transparent p-3 lg:p-0 rounded-xl border lg:border-none border-border/60">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                        Quantity / Sqft
-                      </span>
-                      <span className="text-2xl md:text-3xl font-black text-foreground tracking-tight">
-                        {currentSlide.quantity} <span className="text-base md:text-lg font-bold text-muted-foreground">{currentSlide.unit || 'Sqft'}</span>
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Level 2 Requisition Sections for this active product */}
-              <div className="space-y-5">
-                {currentSlideSections.length === 0 ? (
-                  <div className="rounded-2xl border-2 border-dashed border-border/80 bg-card/50 p-8 text-center space-y-3">
-                    <Package className="w-8 h-8 mx-auto text-muted-foreground/40" />
-                    <div>
-                      <h4 className="text-sm font-bold text-foreground">No material sections configured for this quotation item.</h4>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Add a section (Core Structural Boards, Fasteners, Hardware, etc.) to start specifying required materials.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setIsAddSectionModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors shadow-sm"
-                    >
-                      <Plus className="w-4 h-4" /> Add First Section
-                    </button>
-                  </div>
-                ) : (
-                  currentSlideSections.map((section) => (
-                    <SectionBlock
-                      key={section.id}
-                      section={section}
-                      rows={getRowsForSection(currentCardKey, section.id)}
-                      onChange={(ri, field, val) => updateRow(currentCardKey, section.id, ri, field, val)}
-                      onUpdateVariant={(ri, field, val) => updateVariant(currentCardKey, section.id, ri, field, val)}
-                      onAddRow={() => addRow(currentCardKey, section.id, currentSlide.item?.id)}
-                      onRemoveRow={(ri) => removeRow(currentCardKey, section.id, ri)}
-                      onLoadPreset={(subType) => loadPresetForSection(currentCardKey, section.id, subType, currentSlide.item?.id)}
-                      onLoadCabinetPreset={(subType) => loadCabinetPresetForSection(currentCardKey, section.id, subType, currentSlide.item?.id)}
-                      onLoadAccessoryPreset={(subType) => loadAccessoryPresetForSection(currentCardKey, section.id, subType, currentSlide.item?.id)}
-                      onLoadAppliancePreset={(subType) => loadAppliancePresetForSection(currentCardKey, section.id, subType, currentSlide.item?.id)}
-                      onLoadCeilingPreset={(subType) => loadCeilingPresetForSection(currentCardKey, section.id, subType, currentSlide.item?.id)}
-                      onToggleCollapse={() => toggleSectionCollapse(currentCardKey, section.id)}
-                      onRemove={() => removeSection(currentCardKey, section.id)}
-                      boqSavedAccessories={boqSavedAccessories}
-                      onSelectSavedAccessory={(ri, item) => handleSelectSavedAccessory(currentCardKey, section.id, ri, item)}
-                      onSaveNewSavedAccessory={handleSaveNewAccessory}
-                      onPasteItem={(item) => handlePasteItemToSection(item, section.id, currentCardKey)}
-                    />
-                  ))
-                )}
-
-                {/* Inline Add Section trigger */}
-                <div className="rounded-xl border border-dashed border-border/80 bg-card/60 p-4 text-center">
-                  <button
-                    onClick={() => setIsAddSectionModalOpen(true)}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-primary/80 transition-colors"
-                  >
-                    <Plus className="w-4 h-4" /> Add Another Section to {currentSlide.title}
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Extra & General Materials Slide */
-            <div className="space-y-6">
-              <div className="rounded-2xl border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-amber-500/5 p-5 shadow-sm">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="space-y-1.5 flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                        Extra & General Materials
-                      </span>
-                      <div className="inline-flex items-center rounded-md border border-border bg-muted/60 overflow-hidden shadow-2xs">
-                        <button
-                          type="button"
-                          onClick={() => goToSlide((prev) => Math.max(0, prev - 1))}
-                          disabled={safeSlideIndex === 0}
-                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-background/80 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-                          title="Previous Quotation (Left Arrow)"
-                        >
-                          <ChevronLeft className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="px-2.5 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-x border-border/60">
-                          Slide {safeSlideIndex + 1} of {productSlides.length}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))}
-                          disabled={safeSlideIndex === productSlides.length - 1}
-                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-background/80 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer"
-                          title="Next Quotation (Right Arrow)"
-                        >
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                    <h2 className="text-xl md:text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
-                      <Sparkles className="w-6 h-6 text-amber-500" />
-                      Extra & General Materials
-                    </h2>
-                    <p className="text-xs text-muted-foreground">
-                      Site supplies, general hardware, adhesives, and sundries not linked to a specific quotation product.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                {currentSlideSections.length === 0 ? (
-                  <div className="rounded-2xl border-2 border-dashed border-amber-500/30 bg-card/50 p-8 text-center space-y-3">
-                    <Package className="w-8 h-8 mx-auto text-amber-500/40" />
-                    <div>
-                      <h4 className="text-sm font-bold text-foreground">No general sections added yet.</h4>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Add a Wall Paneling, Closet/Cabinet, Accessories, or Appliance section to specify site supplies.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setIsAddSectionModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors shadow-sm"
-                    >
-                      <Plus className="w-4 h-4" /> Add General Section
-                    </button>
-                  </div>
-                ) : (
-                  currentSlideSections.map((section) => (
-                    <SectionBlock
-                      key={section.id}
-                      section={section}
-                      rows={getRowsForSection(EXTRA_KEY, section.id)}
-                      onChange={(ri, field, val) => updateRow(EXTRA_KEY, section.id, ri, field, val)}
-                      onUpdateVariant={(ri, field, val) => updateVariant(EXTRA_KEY, section.id, ri, field, val)}
-                      onAddRow={() => addRow(EXTRA_KEY, section.id, undefined)}
-                      onRemoveRow={(ri) => removeRow(EXTRA_KEY, section.id, ri)}
-                      onLoadPreset={(subType) => loadPresetForSection(EXTRA_KEY, section.id, subType, undefined)}
-                      onLoadCabinetPreset={(subType) => loadCabinetPresetForSection(EXTRA_KEY, section.id, subType, undefined)}
-                      onLoadAccessoryPreset={(subType) => loadAccessoryPresetForSection(EXTRA_KEY, section.id, subType, undefined)}
-                      onLoadAppliancePreset={(subType) => loadAppliancePresetForSection(EXTRA_KEY, section.id, subType, undefined)}
-                      onLoadCeilingPreset={(subType) => loadCeilingPresetForSection(EXTRA_KEY, section.id, subType, undefined)}
-                      onToggleCollapse={() => toggleSectionCollapse(EXTRA_KEY, section.id)}
-                      onRemove={() => removeSection(EXTRA_KEY, section.id)}
-                      boqSavedAccessories={boqSavedAccessories}
-                      onSelectSavedAccessory={(ri, item) => handleSelectSavedAccessory(EXTRA_KEY, section.id, ri, item)}
-                      onSaveNewSavedAccessory={handleSaveNewAccessory}
-                      onPasteItem={(item) => handlePasteItemToSection(item, section.id, EXTRA_KEY)}
-                    />
-                  ))
-                )}
-
-                <div className="rounded-xl border border-dashed border-border/80 bg-card/60 p-4 text-center">
-                  <button
-                    onClick={() => setIsAddSectionModalOpen(true)}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-primary/80 transition-colors"
-                  >
-                    <Plus className="w-4 h-4" /> Add Another Section to Extra & General
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}{/* end slide content conditional */}
-          </div>{/* end animated slide wrapper */}
+            <Plus className="w-4 h-4" /> Add Another Section
+          </button>
         </div>
-      ) : (
-        /* All Products Vertical View */
-        <div className="space-y-8">
-          {quotation && lineItems.length > 0 ? (
-            <div className="space-y-8">
-              {sections.map((section) => {
-                const sectionItems = lineItems.filter((li) => li.sectionId === section.id)
-                if (sectionItems.length === 0) return null
-
-                return (
-                  <div key={section.id} className="space-y-4">
-                    <div className="flex items-center gap-2 border-b border-border/70 bg-muted/10 px-2 pb-3 pt-3">
-                      <div className="p-1.5 rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
-                        <Layers className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Quotation group</p>
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">{section.name}</h2>
-                      </div>
-                      <span className="text-xs font-medium text-muted-foreground ml-auto bg-muted px-2.5 py-0.5 rounded-full border border-border/40">
-                        {sectionItems.length} {sectionItems.length !== 1 ? 'line items' : 'line item'}
-                      </span>
-                    </div>
-
-                    <div className="space-y-3">
-                      {sectionItems.map((li) => {
-                        const area = li.areaId ? areaMap.get(li.areaId) : undefined
-                        return (
-                          <QuotationLineItemCard
-                            key={li.id}
-                            item={li}
-                            area={area}
-                            sections={getSectionsForCard(li.id)}
-                            getRowsForSection={(sectionId) => getRowsForSection(li.id, sectionId)}
-                            onChangeRow={(sectionId, ri, field, val) => updateRow(li.id, sectionId, ri, field, val)}
-                            onUpdateVariant={(sectionId, ri, field, val) => updateVariant(li.id, sectionId, ri, field, val)}
-                            onAddRow={(sectionId) => addRow(li.id, sectionId, li.id)}
-                            onRemoveRow={(sectionId, ri) => removeRow(li.id, sectionId, ri)}
-                            onLoadPreset={(sectionId, subType) => loadPresetForSection(li.id, sectionId, subType, li.id)}
-                            onLoadCabinetPreset={(sectionId, subType) => loadCabinetPresetForSection(li.id, sectionId, subType, li.id)}
-                            onLoadAccessoryPreset={(sectionId, subType) => loadAccessoryPresetForSection(li.id, sectionId, subType, li.id)}
-                            onLoadAppliancePreset={(sectionId, subType) => loadAppliancePresetForSection(li.id, sectionId, subType, li.id)}
-                            onAddSection={(cat, wpSub, cabSub, accSub, appSub, ceilSub, includeSchedule) => addSection(li.id, cat, wpSub, cabSub, accSub, appSub, ceilSub, li.id, includeSchedule)}
-                            onRemoveSection={(sectionId) => removeSection(li.id, sectionId)}
-                            onToggleSectionCollapse={(sectionId) => toggleSectionCollapse(li.id, sectionId)}
-                            boqSavedAccessories={boqSavedAccessories}
-                            onSelectSavedAccessory={(sectionId, ri, item) => handleSelectSavedAccessory(li.id, sectionId, ri, item)}
-                            onSaveNewSavedAccessory={handleSaveNewAccessory}
-                            onPasteItem={(sectionId, pItem) => handlePasteItemToSection(pItem, sectionId, li.id)}
-                          />
-                        )
-                      })}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          ) : null}
-
-          {/* Extra Card in All View */}
-          <ExtraCard
-            sections={getSectionsForCard(EXTRA_KEY)}
-            getRowsForSection={(sectionId) => getRowsForSection(EXTRA_KEY, sectionId)}
-            onChangeRow={(sectionId, ri, field, val) => updateRow(EXTRA_KEY, sectionId, ri, field, val)}
-            onUpdateVariant={(sectionId, ri, field, val) => updateVariant(EXTRA_KEY, sectionId, ri, field, val)}
-            onAddRow={(sectionId) => addRow(EXTRA_KEY, sectionId, undefined)}
-            onRemoveRow={(sectionId, ri) => removeRow(EXTRA_KEY, sectionId, ri)}
-            onLoadPreset={(sectionId, subType) => loadPresetForSection(EXTRA_KEY, sectionId, subType, undefined)}
-            onLoadCabinetPreset={(sectionId, subType) => loadCabinetPresetForSection(EXTRA_KEY, sectionId, subType, undefined)}
-            onLoadAccessoryPreset={(sectionId, subType) => loadAccessoryPresetForSection(EXTRA_KEY, sectionId, subType, undefined)}
-            onLoadAppliancePreset={(sectionId, subType) => loadAppliancePresetForSection(EXTRA_KEY, sectionId, subType, undefined)}
-            onAddSection={(cat, wpSub, cabSub, accSub, appSub, ceilSub, includeSchedule) => addSection(EXTRA_KEY, cat, wpSub, cabSub, accSub, appSub, ceilSub, undefined, includeSchedule)}
-            onRemoveSection={(sectionId) => removeSection(EXTRA_KEY, sectionId)}
-            onToggleSectionCollapse={(sectionId) => toggleSectionCollapse(EXTRA_KEY, sectionId)}
-            boqSavedAccessories={boqSavedAccessories}
-            onSelectSavedAccessory={(sectionId, ri, item) => handleSelectSavedAccessory(EXTRA_KEY, sectionId, ri, item)}
-            onSaveNewSavedAccessory={handleSaveNewAccessory}
-            onPasteItem={(sectionId, pItem) => handlePasteItemToSection(pItem, sectionId, EXTRA_KEY)}
-          />
-        </div>
-      )}
+      </div>
 
       {/* ── Requisition Notes ── */}
       <div className="rounded-xl border border-border/80 bg-card p-4 shadow-xs space-y-2">
@@ -2096,38 +1520,13 @@ export function RequisitionBuilderClient({
       {/* ── Always-visible Bottom Workspace Bar (Contextual Smart Bar) ── */}
       <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-border/80 bg-background/95 px-4 py-2.5 shadow-2xl backdrop-blur-md md:px-6">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-3">
-          {/* Left: Product slide info & Navigator trigger */}
+          {/* Left: Lead Requisition summary */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/20 transition-colors shadow-2xs"
-              title="Open Product List Drawer"
-            >
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs font-bold text-primary shadow-2xs">
               <Layers className="w-3.5 h-3.5" />
-              <span className="font-extrabold">{safeSlideIndex + 1}/{productSlides.length}</span>
-              <span className="hidden sm:inline truncate max-w-[150px] font-semibold">{currentSlide?.title}</span>
-            </button>
-
-            {viewModePreference === 'SLIDE' && (
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => goToSlide((prev) => Math.max(0, prev - 1))}
-                  disabled={safeSlideIndex === 0}
-                  className="p-1.5 rounded-md border border-border bg-card text-foreground hover:bg-muted disabled:opacity-30 transition-colors"
-                  title="Previous Product"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => goToSlide((prev) => Math.min(productSlides.length - 1, prev + 1))}
-                  disabled={safeSlideIndex === productSlides.length - 1}
-                  className="p-1.5 rounded-md border border-border bg-card text-foreground hover:bg-muted disabled:opacity-30 transition-colors"
-                  title="Next Product"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
+              <span className="truncate max-w-[180px] font-semibold">{lead.name}</span>
+              <span className="text-[10px] opacity-80">({totalMaterialRows} rows)</span>
+            </div>
           </div>
 
           {/* Center: Contextual Action Buttons ("Which section it will hit") */}
@@ -2150,7 +1549,7 @@ export function RequisitionBuilderClient({
                       addRow(
                         currentCardKey,
                         activeSectionObj.id,
-                        currentSlide?.type === 'LINE_ITEM' ? currentSlide.item?.id : undefined
+                        undefined
                       )
                       if (activeSectionObj.collapsed) {
                         toggleSectionCollapse(currentCardKey, activeSectionObj.id)

@@ -127,17 +127,6 @@ export async function getBoqAssignedTasks() {
           take: 1,
           include: { user: { select: { id: true, fullName: true, email: true } } },
         },
-        quotationDrafts: {
-          where: { draftKey: { startsWith: 'detail' } },
-          orderBy: { updatedAt: 'desc' },
-          take: 1,
-          select: {
-            id: true,
-            status: true,
-            grandTotal: true,
-            updatedAt: true,
-          },
-        },
         materialRequisitions: {
           take: 1,
           orderBy: { updatedAt: 'desc' },
@@ -149,7 +138,6 @@ export async function getBoqAssignedTasks() {
     })
 
     return leads.map((lead) => {
-      const quotation = lead.quotationDrafts[0] || null
       const requisition = lead.materialRequisitions[0] || null
 
       return {
@@ -160,9 +148,10 @@ export async function getBoqAssignedTasks() {
         stage: lead.stage,
         assigneeName: lead.assignee?.fullName || 'Unassigned',
         boqAssignee: lead.assignments[0]?.user ?? null,
-        quotationStatus: quotation?.status || 'NO_QUOTATION',
-        quotationTotal: quotation?.grandTotal || 0,
+        quotationStatus: 'NONE',
+        quotationTotal: 0,
         requisitionStatus: requisition?.status || 'NOT_STARTED',
+        requisitionNo: requisition?.requisitionNo || null,
         requisitionItemCount: requisition?._count.items || 0,
         requisitionId: requisition?.id || null,
         updatedAt: lead.updated_at,
@@ -180,22 +169,18 @@ export async function getLeadRequisitionData(leadId: string) {
     if (!authResult.ok) return null
     const actorDepartments = new Set(authResult.actor.userDepartments ?? [])
     const actorRoles = new Set(authResult.actorRoles.map((r) => r.trim().toLowerCase()))
-    const actorIsAdmin = actorDepartments.has('ADMIN') || actorRoles.has('admin')
-    if (!actorIsAdmin) {
-      const assigned = await prisma.leadAssignment.findFirst({
-        where: { leadId, department: LeadAssignmentDepartment.BOQ, userId: authResult.actorUserId },
-        select: { id: true },
-      })
-      if (!assigned) return null
+    const canAccessRequisition =
+      actorDepartments.has('ADMIN') ||
+      actorDepartments.has('BOQ') ||
+      actorDepartments.has('SR_CRM') ||
+      actorDepartments.has('PROJECT_COORDINATOR') ||
+      actorRoles.has('admin')
+    if (!canAccessRequisition) {
+      return null
     }
     const lead = await prisma.lead.findUnique({
       where: { id: leadId },
       include: {
-        quotationDrafts: {
-          where: { draftKey: { startsWith: 'detail' } },
-          orderBy: { updatedAt: 'desc' },
-          take: 1,
-        },
         materialRequisitions: {
           take: 1,
           orderBy: { updatedAt: 'desc' },
@@ -216,7 +201,6 @@ export async function getLeadRequisitionData(leadId: string) {
 
     if (!lead) return null
 
-    const detailQuotation = lead.quotationDrafts[0] || null
     const existingRequisition = lead.materialRequisitions[0] || null
 
     return {
@@ -229,15 +213,7 @@ export async function getLeadRequisitionData(leadId: string) {
         budget: lead.budget,
         stage: lead.stage,
       },
-      detailQuotation: detailQuotation
-        ? {
-            id: detailQuotation.id,
-            grandTotal: detailQuotation.grandTotal,
-            projectSqft: detailQuotation.projectSqft,
-            status: detailQuotation.status,
-            content: detailQuotation.content,
-          }
-        : null,
+      detailQuotation: null,
       requisition: existingRequisition
         ? {
             id: existingRequisition.id,
@@ -269,13 +245,14 @@ export async function saveMaterialRequisition(input: {
     if (!authResult.ok) return { success: false, error: 'Unauthorized' }
     const actorDepartments = new Set(authResult.actor.userDepartments ?? [])
     const actorRoles = new Set(authResult.actorRoles.map((r) => r.trim().toLowerCase()))
-    const actorIsAdmin = actorDepartments.has('ADMIN') || actorRoles.has('admin')
-    if (!actorIsAdmin) {
-      const assigned = await prisma.leadAssignment.findFirst({
-        where: { leadId: input.leadId, department: LeadAssignmentDepartment.BOQ, userId: authResult.actorUserId },
-        select: { id: true },
-      })
-      if (!assigned) return { success: false, error: 'This project is not assigned to you.' }
+    const canSaveRequisition =
+      actorDepartments.has('ADMIN') ||
+      actorDepartments.has('BOQ') ||
+      actorDepartments.has('SR_CRM') ||
+      actorDepartments.has('PROJECT_COORDINATOR') ||
+      actorRoles.has('admin')
+    if (!canSaveRequisition) {
+      return { success: false, error: 'You do not have permission to save requisitions.' }
     }
 
     const requisitionNo = `REQ-${Date.now().toString().slice(-6)}`
@@ -297,13 +274,13 @@ export async function saveMaterialRequisition(input: {
         }
       }
 
-      // Update header
+      // Update header (independent of quotation)
       await prisma.materialRequisition.update({
         where: { id: existing.id },
         data: {
           status: input.status || existing.status,
           notes: input.notes,
-          quotationDraftId: input.quotationDraftId || existing.quotationDraftId,
+          quotationDraftId: null,
           ...(input.status === 'SUBMITTED' ? { rejectionReason: null } : {}),
         },
       })
@@ -312,11 +289,11 @@ export async function saveMaterialRequisition(input: {
         where: { requisitionId: existing.id },
       })
     } else {
-      // Create new header
+      // Create new header (independent of quotation)
       const newReq = await prisma.materialRequisition.create({
         data: {
           leadId: input.leadId,
-          quotationDraftId: input.quotationDraftId,
+          quotationDraftId: null,
           requisitionNo,
           status: input.status || 'DRAFT',
           notes: input.notes,
@@ -344,7 +321,7 @@ export async function saveMaterialRequisition(input: {
           const parsedFinalQuantity = Number(item.finalQuantity)
           return {
             requisitionId: requisitionId!,
-            quotationLineItemId: item.quotationLineItemId,
+            quotationLineItemId: null,
             workCategory: item.workCategory,
             materialName: item.materialName,
             specifications: item.specifications,

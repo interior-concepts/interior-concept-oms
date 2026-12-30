@@ -280,9 +280,8 @@ export function seedFromExisting(
           (category === 'ELECTRICAL_WORK' ? 'ELECTRICAL_DEVICES' : 'CEILING_LIGHTING')
         : undefined
 
-    // Determine the cardKey: prefer saved _cardKey, else fall back to quotationLineItemId
-    const savedCardKey = (attrs._cardKey as string | undefined) || it.quotationLineItemId || EXTRA_KEY
-    const cardKey = savedCardKey
+    // Flatten all items into the unified lead-level workspace (no floor/room/quotation grouping)
+    const cardKey = EXTRA_KEY
 
     // Determine the sectionId: prefer the exact saved _sectionId for lossless reconstruction
     let secId: string | undefined = attrs._sectionId as string | undefined
@@ -336,7 +335,7 @@ export function seedFromExisting(
     const { _sectionId: _s, _cardKey: _c, ...cleanAttrs } = attrs as BoardVariantAttributes & { _sectionId?: string; _cardKey?: string }
 
     itemsMap[sKey].push({
-      quotationLineItemId: it.quotationLineItemId ?? undefined,
+      quotationLineItemId: undefined,
       workCategory: category,
       materialName: it.materialName ?? '',
       specifications: it.specifications ?? '',

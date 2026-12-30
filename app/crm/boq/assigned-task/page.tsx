@@ -1,15 +1,12 @@
 import Link from 'next/link'
 import { getBoqAssignedTasks } from '@/lib/boq-service'
+import { LeadRequisitionLauncher } from './_components/lead-requisition-launcher'
 import {
   ClipboardList,
-  Search,
   ArrowRight,
-  FileCheck,
   Building2,
   Phone,
   MapPin,
-  CheckCircle2,
-  Clock,
 } from 'lucide-react'
 
 export const revalidate = 0
@@ -24,14 +21,15 @@ export default async function BoqAssignedTasksPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <ClipboardList className="w-6 h-6 text-primary" />
-            BOQ Assigned Tasks
+            BOQ Requisition Tasks
           </h1>
           <p className="text-sm text-muted-foreground">
-            Only projects personally assigned to you by Admin are shown here.
-            Create or update the Material Requisition Chart from the approved Detail Quotation
+            Build standalone requisitions per lead (all materials together, without floor or quotation grouping) and submit for purchase.
           </p>
         </div>
       </div>
+
+      <LeadRequisitionLauncher />
 
       {/* Task Cards & Table */}
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
@@ -81,10 +79,11 @@ export default async function BoqAssignedTasksPage() {
                       <MapPin className="w-3.5 h-3.5" />
                       {task.location}
                     </span>
-                    <span className="flex items-center gap-1 font-medium text-foreground">
-                      Quotation Total: ৳
-                      {task.quotationTotal.toLocaleString('en-IN')}
-                    </span>
+                    {task.requisitionNo && (
+                      <span className="font-mono font-semibold text-foreground">
+                        {task.requisitionNo}
+                      </span>
+                    )}
                     {task.boqAssignee ? (
                       <span className="flex items-center gap-1">
                         BOQ: {task.boqAssignee.fullName}
